@@ -19,6 +19,7 @@ Each rule is labelled Adopted (two or more repos already do it), In use (one rep
 - [Data](https://qiheme.github.io/handbook/standards/data.md): Supabase, browser-direct versus server-only access, table rules, migrations, connection strings, auth
 - [Architecture](https://qiheme.github.io/handbook/standards/architecture.md): the as-built page, a target page per epic and decision records; when each is required; how a target becomes issues (Proposed)
 - [Security](https://qiheme.github.io/handbook/standards/security.md): where each secret goes, endpoint rules, fetching user-supplied URLs, model providers
+- [Logging](https://qiheme.github.io/handbook/standards/logging.md): three kinds of record (log lines, events, error reports) and the home of each; what is never recorded; one logger per repo; levels; request ids (Proposed)
 - [UI and Cobalt](https://qiheme.github.io/handbook/standards/ui.md): the Cobalt design system, tokens, Tailwind mapping, atomic design, accessibility baseline
 - [Front-end checklist](https://qiheme.github.io/handbook/standards/frontend-checklist.md): frontendchecklist.io as the quality bar; which priorities are required, what is automated, how agents review, known gaps
 - [Agents](https://qiheme.github.io/handbook/standards/agents.md): CLAUDE.md as the rulebook, what every agent must do, skills, cloud sessions, AI features in apps

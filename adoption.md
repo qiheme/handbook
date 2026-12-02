@@ -50,6 +50,7 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | JSDoc on every export, `eslint-plugin-jsdoc` in the lint (D27. `Travel-OS` checked on 2026-11-27) | not checked | not checked | 🔴 plugin not in the lint | not checked | not checked | not checked |
 | `CLAUDE.md` | 🟢 | 🟢 | 🟢 | 🔴 | 🟢 | 🔴 |
 | [Architecture](standards/architecture.md) documents (Proposed, D22. Checked on 2026-11-27 for the two repos marked; the rest not checked) | not checked | not checked | 🟢 | not checked | 🔴 no `docs/` folder | not checked |
+| [Logging](standards/logging.md): one logger module, no `console` call outside it (Proposed, D29. Checked on 2026-12-02 for the two repos marked; the rest not checked) | not checked | not checked | 🔴 tagged `console` lines in five places; no logger module | not checked | 🟢 logs nothing | not checked |
 | Agent pointer files, not copies | 🟡 none | 🔴 a copy | 🔴 a copy | 🔴 none | 🔴 a copy | 🔴 none |
 | `verify` skill | 🟢 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 |
 | Issue forms + PR template | 🟢 | 🟡 forms only | 🔴 | 🔴 | 🟡 PR template only | 🔴 |
