@@ -21,9 +21,19 @@ import {
   parseArgs,
   totalSize,
   readDeviations,
+  summarize,
 } from './audit.mjs'
 
 const json = (value) => JSON.stringify(value, null, 2)
+
+// No rule is Proposed today: the owner decided all of them (#21). The next
+// proposal will be, so these tests mark a decided rule as proposed by hand to
+// keep the path that never fails a run tested.
+const propose = (result, ids) => {
+  const checks = result.checks.map((c) => (ids.includes(c.id) ? { ...c, level: 'proposed' } : c))
+  const summary = summarize(checks)
+  return { ...result, checks, summary, ok: summary.fail === 0 }
+}
 
 const POINTER = '# Agent instructions\n\nRead [`CLAUDE.md`](CLAUDE.md) and follow it.\n'
 
@@ -390,10 +400,24 @@ describe('audit: package.json rules', () => {
 
 describe('audit: what counts and what does not', () => {
   it('a failed proposed rule is reported but does not fail the audit', () => {
-    const result = audit(conformingWebApp({ '.prettierrc.json': null, 'public/_headers': null }))
+    const result = propose(
+      audit(conformingWebApp({ '.prettierrc.json': null, 'public/_headers': null })),
+      ['prettier', 'security-headers'],
+    )
     assert.equal(result.ok, true)
     assert.equal(result.summary.proposed, 2)
     assert.equal(result.summary.fail, 0)
+  })
+
+  it('summarize counts only required failures as failures', () => {
+    const summary = summarize([
+      { level: 'required', status: 'fail' },
+      { level: 'proposed', status: 'fail' },
+      { level: 'proposed', status: 'pass' },
+      { level: 'required', status: 'deviation' },
+      { level: 'required', status: 'na' },
+    ])
+    assert.deepEqual(summary, { pass: 1, fail: 1, proposed: 1, deviation: 1, na: 1 })
   })
 
   it('a failed required rule fails the audit', () => {
@@ -456,18 +480,22 @@ describe('audit: what counts and what does not', () => {
 })
 
 describe('audit: a rule is only as binding as its label in the handbook', () => {
-  // Adopted and In use rules are required. Rules the handbook marks Proposed
-  // are reported and never fail the audit, so installing the audit cannot
-  // force a change the owner has not signed off.
-  const PROPOSED = [
-    'agent-pointers',
-    'node-pin',
-    'engines',
-    'versions',
-    'quality-spec',
-    'security-headers',
-    'prettier',
-    'dependabot',
+  // Adopted, In use and owner-decided rules are required. Rules the handbook
+  // marks Proposed are reported and never fail the audit, so installing the
+  // audit cannot force a change the owner has not signed off. The owner
+  // decided every proposed rule on 2026-12-05 (#21), so none is left.
+  const PROPOSED = []
+
+  // Each was proposed until #21, and fails a repo now.
+  const DECIDED = [
+    ['agent-pointers', () => conformingWebApp({ 'AGENTS.md': null })],
+    ['node-pin', () => conformingWebApp({ '.nvmrc': '22\n' })],
+    ['engines', () => withPackage((pkg) => (pkg.engines.node = '>=22'))],
+    ['versions', () => withPackage((pkg) => (pkg.devDependencies.vitest = '^2.1.9'))],
+    ['quality-spec', () => conformingWebApp({ 'e2e/quality.spec.ts': null })],
+    ['security-headers', () => conformingWebApp({ 'public/_headers': null })],
+    ['prettier', () => conformingWebApp({ '.prettierrc.json': null })],
+    ['dependabot', () => conformingWebApp({ '.github/dependabot.yml': null })],
   ]
 
   it('exactly the proposed rules are marked proposed', () => {
@@ -476,11 +504,23 @@ describe('audit: a rule is only as binding as its label in the handbook', () => 
     assert.deepEqual(proposed.sort(), [...PROPOSED].sort())
   })
 
-  it('a repo on another Node version, pinned exactly, still passes', () => {
+  for (const [id, repo] of DECIDED) {
+    it(`a repo that breaks \`${id}\` fails: the owner decided it`, () => {
+      const result = audit(repo())
+      assert.equal(statusOf(result, id), 'fail')
+      assert.equal(result.checks.find((c) => c.id === id).level, 'required')
+      assert.equal(result.ok, false)
+    })
+  }
+
+  it('a repo on another Node version, pinned exactly, fails the Node rules (D2)', () => {
     const repo = withPackage((pkg) => (pkg.engines.node = '22.12.0'))
     const result = audit(memoryRepo({ ...filesOf(repo), '.nvmrc': '22.12.0\n' }))
-    assert.equal(result.ok, true)
-    assert.equal(result.summary.proposed, 2)
+    assert.equal(result.ok, false)
+    assert.equal(statusOf(result, 'node-pin'), 'fail')
+    assert.equal(statusOf(result, 'engines'), 'fail')
+    assert.equal(result.summary.fail, 2)
+    assert.equal(result.summary.proposed, 0)
   })
 
   it('a repo still on Vercel fails: the host decision (D1) is made', () => {
@@ -569,16 +609,20 @@ describe('deviations listed in CLAUDE.md', () => {
   })
 
   it('a proposed rule can be listed too', () => {
-    const result = audit(
-      conformingWebApp({
-        '.prettierrc.json': null,
-        'CLAUDE.md': rulebook([
-          '| `prettier` | Prettier | None | The formatter decision is still open | |',
-        ]),
-      }),
+    const result = propose(
+      audit(
+        conformingWebApp({
+          '.prettierrc.json': null,
+          'CLAUDE.md': rulebook([
+            '| `prettier` | Prettier | None | The formatter commit is scheduled | |',
+          ]),
+        }),
+      ),
+      ['prettier'],
     )
     assert.equal(statusOf(result, 'prettier'), 'deviation')
     assert.equal(result.summary.proposed, 0)
+    assert.equal(result.ok, true)
   })
 
   it('a listed rule with no reason is not accepted', () => {
@@ -700,7 +744,8 @@ describe('issueDrafts: every finding becomes a tracked issue', () => {
       'CLAUDE.md':
         '# CLAUDE.md\n\n## Deviations\n\n| Rule | Standard | This repo | Reason |\n| --- | --- | --- | --- |\n| `netlify-pipeline` | Netlify | Not deployed | First deploy is tracked |\n',
     })
-  const drafts = () => issueDrafts(audit(repo()), { name: 'my-app', today: TODAY })
+  const drafts = () =>
+    issueDrafts(propose(audit(repo()), ['prettier']), { name: 'my-app', today: TODAY })
 
   it('every rule has guidance: what to do, why it matters, and a size', () => {
     const ids = audit(conformingWebApp())
@@ -804,7 +849,7 @@ describe('issueDrafts: every finding becomes a tracked issue', () => {
   })
 
   it('drafts nothing when no required rule is unmet', () => {
-    const clean = issueDrafts(audit(conformingWebApp({ '.prettierrc.json': null })), {
+    const clean = issueDrafts(propose(audit(conformingWebApp({ '.prettierrc.json': null })), ['prettier']), {
       name: 'x',
       today: TODAY,
     })
@@ -822,7 +867,11 @@ describe('issueDrafts: every finding becomes a tracked issue', () => {
     })
     const printed = JSON.parse(out.join('\n'))
     assert.equal(code, 1)
-    assert.equal(printed.findings.length, 2)
+    // Prettier is decided, so the command line files it too
+    assert.deepEqual(
+      printed.findings.map((f) => f.rule),
+      ['lockfile', 'hooks', 'prettier'],
+    )
     assert.ok(printed.parent.body.includes('Audited on 2026-11-22'))
   })
 })
@@ -830,7 +879,9 @@ describe('issueDrafts: every finding becomes a tracked issue', () => {
 describe('format', () => {
   it('lists failures first, each with the page that states the rule', () => {
     const text = format(
-      audit(conformingWebApp({ 'package-lock.json': null, '.prettierrc.json': null })),
+      propose(audit(conformingWebApp({ 'package-lock.json': null, '.prettierrc.json': null })), [
+        'prettier',
+      ]),
       'my-app',
     )
     assert.match(text, /Handbook audit: my-app/)

@@ -1,6 +1,6 @@
 # Decisions
 
-Every choice in this handbook that is not yet settled, in one place. Each has a recommendation, the runner-up, and what it affects.
+Every choice in this handbook that is not yet settled, and every one the owner has settled, in one place. Each has a recommendation, the runner-up, and what it affects.
 
 - **Proposed** means the handbook already tells new work to do this. Saying yes settles it. Saying no means changing the handbook.
 - **In use** rules (one repo does it, and it works there) are not listed here. They are that repo's own settled choice, and become Adopted when a second repo follows.
@@ -10,29 +10,10 @@ To decide one: comment on the handbook's tracking issue or open a PR that change
 
 ## Needs a yes or no
 
+None. The owner decided every Proposed row on 2026-12-05 (issue #21). A new proposal gets a row here, in this form:
+
 | # | Decision | Recommendation | Runner-up | Why the recommendation | Affects |
 | --- | --- | --- | --- | --- | --- |
-| D2 | Node version | **Node 24**, pinned as the major `24` | Node 26, the newest LTS | Two repos are already on 24 and it is supported until April 2028. Move to 26 after May 2027 | Six repos, the cloud setup script |
-| D4 | Code formatter | **Prettier**: no semicolons, single quotes, width 100 | Biome; or no formatter | The repos disagree on style today and no formatter enforces any. This style matches three of them | Every Node repo: one large formatting commit each |
-| D6 | App releases | **Version bump in the PR, tag on merge**, generated notes | semantic-release, computed from commit messages | Two repos do it this way, with a rollback path. semantic-release would be a second system to learn and maintain | Repos with no release workflow yet |
-| D7 | Public build-time values | **GitHub Actions variables**, for previews and production | Keep production values in Netlify and pull them with `netlify build` | Netlify never builds, so the build's inputs belong where the build runs. One repo does the runner-up for production today, which also works | easy-finances production build |
-| D8 | Styling on content sites | **Tailwind on Cobalt tokens** for new sites | Plain CSS on Cobalt tokens | One approach across every blueprint. Existing plain-CSS sites are not converted | New static sites |
-| D9 | Default branch | **`main`** everywhere | Leave three repos on `master` | The kit's workflows name the branch. One name means no per-repo edits | cloud129-site, portfolio, this repo |
-| D10 | TypeScript for the one JavaScript app | **Migrate**, file by file, pure modules first | Leave it as JavaScript | It is the largest codebase and the only one without types. Large effort; no user-visible change | easy-finances |
-| D11 | Dependency updates | **Dependabot**, weekly, minor and patch grouped | Renovate; or by hand | Vitest is on four majors across the repos. Built into GitHub, no new vendor | Every Node repo |
-| D12 | Protect `main` | **Require the CI check; no direct pushes** | No protection | The gate that cannot be skipped should not be skippable | Every repo |
-| D14 | This handbook is public | **Keep it public**, with stack-level facts only | Make the repo private, or move the handbook to a private repo | Agents and new developers can read it with no access setup. The cost is care about what goes in | This repo |
-| D15 | Front-end quality bar | **Adopt the Front-End Checklist** (frontendchecklist.io). Critical rules block a merge; High rules are required for new work and before launch | Keep the five-line accessibility baseline and nothing else | A maintained, prioritised list that agents can read and audit against. The cost is an audit of each existing site | Every repo with an interface |
-| D16 | Automate the checkable rules | **`quality.spec.ts` in every Playwright suite**, which adds `@axe-core/playwright` as a dev dependency | Rely on agent review alone | A check that runs on every PR does not depend on anyone remembering. One new dependency | Every repo with pages |
-| D17 | Security headers | **A `_headers` file in every Netlify site**, plus a Content-Security-Policy per app | Set headers in `netlify.toml`; or leave Netlify's defaults | A file in `public/` travels with the prebuilt upload, so previews and production get the same headers | Every deployed repo |
-| D18 | Conformance check in CI | **Run `audit.mjs` on every pull request** in each repo, as a required check once that repo's existing gaps are closed or listed as deviations | Run it only on request, through the audit skill | It is what keeps a repo conforming after setup. Turned on too early it fails every pull request | Every repo |
-| D19 | Other agent files | **`AGENTS.md` and Copilot's file are one-line pointers to `CLAUDE.md`** | Keep a full copy of the rules in each file | Three repos keep copies and they have already drifted apart. Agents that read `AGENTS.md` find nothing today | Every repo |
-| D20 | Version rule | **A repo may trail the baseline by one major version; two behind is a Task** | No rule; upgrade when something breaks | Vitest is on four majors across the repos. Without a line, "later" has no meaning | Every Node repo |
-| D22 | Architecture documents | **Three pages in the repo**: `docs/architecture.md` as built, one target page per epic that changes data, server code, hosting, a service or a dependency, written before the first story | A wiki or a design tool outside the repo; or the README alone | In the repo they are reviewed in the pull request and change with the code. The first baseline written this way found a production build seven months behind `main`. Being tried in one repo | Every deployed repo, when it next starts an epic of that kind |
-| D23 | Where a decision is recorded | **One short record per decision** in `docs/decisions/`, with its runner-up and what would reopen it. A new runtime dependency always has one | Record decisions in issue comments and pull request bodies | A comment is found by whoever remembers it exists. A record is found by whoever opens the folder | Every repo with a `docs/` folder |
-| D24 | A table or a JSON column | **A table for anything added one at a time or that must not be lost; one user action is one row write; items in a JSON list carry ids; write the column you changed** | Leave it to each repo | One app stores a trip's details as six JSON documents written whole, which lets two devices overwrite each other. The rule is what its target architecture came to | Browser-direct apps, for new data |
-| D25 | What a write returns | **Every data-layer function returns a result, and the screen shows "saved" only after the server confirms** | Change the screen first and log a failed write | The same rule the handbook already has for server code. A swallowed error is indistinguishable from a save | Web apps |
-| D29 | Logging | **Three kinds of record, each with one home**: log lines to the runtime's own log, usage events to a table in the project's own database, error reports to whatever O6 picks. One logger module per repo, and no `console` call outside it. No record holds what a person typed, a request or response body, a header or a token | Leave it to each repo; or send everything to one hosted service | The one app checked logs through tagged `console` lines in five places, with no rule for what a line may hold. Its plan to log events and calls came to this split. A hosted service is a new vendor, which is O6's question | Every repo with running code. Two kit files change when this is decided: the lint config and the architecture template. See [Logging](standards/logging.md) |
 
 ## Open
 
@@ -41,9 +22,6 @@ To decide one: comment on the handbook's tracking issue or open a PR that change
 | O1 | Auth for server-only (full-stack) apps | Supabase Auth, or Better-Auth | The owner, in the first project that needs it. Until then the handbook leans to Supabase Auth: one sign-in system to run |
 | O2 | Host and pipeline for server-rendered apps | Netlify with Nitro's Netlify preset is the starting point | Whoever ships the first deploy on the full-stack blueprint. It is unproven |
 | O4 | Mobile | Installable web app first; Expo if the device is needed | Decide on the first real mobile project. See [Not built yet](blueprints/other.md#mobile-app) |
-| O6 | Error monitoring in production | A hosted error tracker, or none | The checklist rates it High and no repo has it. A new vendor and a new dependency, so it starts with an issue. [Logging](standards/logging.md#errors) says what to do until then |
-| O7 | Browsers in end-to-end tests | Chromium only, or add Firefox and WebKit | The checklist rates cross-browser testing High. More browsers means slower CI. Decide per project, starting with the public sites |
-| O8 | Performance budget in CI | Lighthouse CI or a bundle-size check, or measure by hand at launch | The checklist rates Core Web Vitals High. Nothing measures them automatically today |
 | O9 | How a web app and its Edge Functions share pure code | One folder both runtimes import, with explicit file extensions; or a copy step; or keep the logic only in `supabase/functions/_shared/` and have the app import from there | The first repo to move a function that shares logic with its app. `Travel-OS` has an issue for it |
 | O10 | What data a pull-request preview uses | The production project through row-level security (what the kit does today); demo mode on fixtures with no database client; or a second project migrated by CI | `Travel-OS` is trying demo mode. Decide here once it has run |
 
@@ -51,6 +29,30 @@ To decide one: comment on the handbook's tracking issue or open a PR that change
 
 **Decided by the owner:**
 
+- **D2, Node version:** Node 24, pinned as the major `24` in `.nvmrc`, with `engines.node` at `>=24`. Two repos are on it and it is supported until April 2028. Revisit after May 2027, when Node 26 has been LTS for long enough. Issue #21.
+- **D4, code formatter:** Prettier, with no semicolons, single quotes and width 100. The style three repos already write. Each Node repo gets one formatting commit. Issue #21.
+- **D6, app releases:** the version is bumped in the PR and the merge is tagged, with generated notes. Two repos do it, with a rollback path. semantic-release would be a second system. Issue #21.
+- **D7, public build-time values:** GitHub Actions variables, for previews and production. The build runs on GitHub, so its inputs live there. `easy-finances` moves its production values out of Netlify. Issue #21.
+- **D8, styling on content sites:** Tailwind on Cobalt tokens for new sites. Existing plain-CSS sites are not converted. Issue #21.
+- **D9, default branch:** `main` everywhere. The kit's workflows name the branch. Three repos are renamed, this one included. Issue #21.
+- **D10, TypeScript in `easy-finances`:** migrate file by file, pure modules first. Issue #21.
+- **D11, dependency updates:** Dependabot, weekly, minor and patch grouped. Built into GitHub. Issue #21.
+- **D12, protect `main`:** the CI check is required and nobody pushes to `main` directly. The gate cannot be skipped. Issue #21.
+- **D14, this handbook is public:** it stays public, with stack-level facts only. Agents and new developers read it with no access setup. Issue #21.
+- **D15, front-end quality bar:** the [Front-End Checklist](standards/frontend-checklist.md). Critical rules block a merge; High rules are required for new work and before launch. Issue #21.
+- **D16, automated checks:** [`quality.spec.ts`](kit/e2e/quality.spec.ts) in every Playwright suite, with `@axe-core/playwright`. A check on every PR does not depend on memory. Issue #21.
+- **D17, security headers:** a `_headers` file in every Netlify site, plus a Content-Security-Policy per app. The file travels with the prebuilt upload. Issue #21.
+- **D18, conformance check in CI:** `audit.mjs` runs on every pull request, and becomes a required check once that repo's gaps are closed or listed as deviations. Issue #21.
+- **D19, other agent files:** `AGENTS.md` and Copilot's file are one-line pointers to `CLAUDE.md`. The copies had already drifted. Issue #21.
+- **D20, version rule:** a repo may trail the baseline by one major version; two behind is a Task. Issue #21.
+- **D22, architecture documents:** three pages in the repo, as [Architecture](standards/architecture.md) describes. Reviewed in the pull request and changed with the code. Issue #21.
+- **D23, decision records:** one short record per decision in `docs/decisions/`, with its runner-up and what would reopen it. A new runtime dependency always has one. Issue #21.
+- **D24, a table or a JSON column:** the rule on [Data](standards/data.md). Whole-document writes let two devices overwrite each other. Issue #21.
+- **D25, what a write returns:** every data-layer function returns a result, and the screen shows "saved" only after the server confirms. Issue #21.
+- **D29, logging:** three kinds of record, each with one home, as [Logging](standards/logging.md) describes. One logger module per repo and no `console` call outside it. Issue #21.
+- **O6, error monitoring:** no error tracker yet. The interim rule on [Logging](standards/logging.md#errors) stands. Reopen when the first app has real users. Issue #21.
+- **O7, browsers in end-to-end tests:** Chromium in every project. Public sites also run WebKit, Safari's engine, which covers iPhone visitors. Apps behind a login stay on Chromium. Issue #21.
+- **O8, performance budget:** three layers. A bundle-size check in CI blocks a merge. Lighthouse CI on the preview reports and only warns, because its scores vary from run to run. A Lighthouse audit by hand before launch. Not yet done in any repo. Issue #21.
 - **D1, one host:** Netlify hosts every site and app, built on GitHub Actions. The two repos on Vercel move. One pipeline to maintain, and tests gate every deploy. Issue #13.
 - **D3, router and server data for new web apps:** TanStack Router and TanStack Query. The same pair as the full-stack blueprint, so an app can grow without a rewrite. An existing React Router app keeps its router. Issue #13.
 - **D5, migrations for browser-direct apps:** Supabase CLI file naming, applied by `supabase db push` in the release workflow. Not yet proven in a repo. The one repo with its own runner keeps it. Issue #13.

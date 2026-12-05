@@ -15,19 +15,20 @@ What every repo contains, and what every repo's commands are called. If these ar
 | `.gitignore` | | [`kit/common/.gitignore`](../kit/common/.gitignore) |
 | `package.json` | Scripts named as below, `engines.node`, `lint-staged` | [`kit/common/package.scripts.json`](../kit/common/package.scripts.json) |
 | `eslint.config.js` | Flat config | [`kit/common/eslint.config.js`](../kit/common/eslint.config.js) |
+| `.prettierrc.json` | The formatter's settings. Node repos (D4) | [`kit/common/.prettierrc.json`](../kit/common/.prettierrc.json) |
 | `vitest.config.ts` | Tests and the 100% thresholds | [`kit/common/vitest.config.ts`](../kit/common/vitest.config.ts) |
 | `.husky/pre-commit`, `.husky/pre-push` | Local gates | [`kit/common/.husky/`](../kit/common/.husky/pre-push) |
-| `e2e/quality.spec.ts` | The automated part of the [Front-end checklist](frontend-checklist.md). Anything with pages (Proposed) | [`kit/e2e/quality.spec.ts`](../kit/e2e/quality.spec.ts) |
-| `public/_headers` | Security headers. Anything deployed to Netlify (Proposed) | [`kit/netlify/_headers`](../kit/netlify/_headers) |
+| `e2e/quality.spec.ts` | The automated part of the [Front-end checklist](frontend-checklist.md). Anything with pages (D16) | [`kit/e2e/quality.spec.ts`](../kit/e2e/quality.spec.ts) |
+| `public/_headers` | Security headers. Anything deployed to Netlify (D17) | [`kit/netlify/_headers`](../kit/netlify/_headers) |
 | `.github/workflows/ci.yml` | CI | [`kit/workflows/ci.yml`](../kit/workflows/ci.yml) |
 | `.github/workflows/deploy-preview.yml`, `release.yml` | Anything that deploys | [`kit/workflows/`](../kit/workflows/release.yml) |
 | `.github/pull_request_template.md` | | [`kit/common/.github/pull_request_template.md`](../kit/common/.github/pull_request_template.md) |
 | `.github/ISSUE_TEMPLATE/` | Feature, Bug, Task forms | [`kit/common/.github/ISSUE_TEMPLATE/`](../kit/common/.github/ISSUE_TEMPLATE/feature.yml) |
-| `.github/dependabot.yml` | Weekly grouped updates (Proposed) | [`kit/common/.github/dependabot.yml`](../kit/common/.github/dependabot.yml) |
+| `.github/dependabot.yml` | Weekly grouped updates (D11) | [`kit/common/.github/dependabot.yml`](../kit/common/.github/dependabot.yml) |
 | `.claude/skills/verify/SKILL.md` | How to prove a change works in the running app | [`kit/common/claude-skill-verify/SKILL.template.md`](../kit/common/claude-skill-verify/SKILL.template.md) |
-| `docs/architecture.md` | The system as built: what runs where, the data model, the pipeline, the gaps. Needed once the README can't hold it. Sections: [Architecture](architecture.md#the-as-built-page) (Proposed) | [`kit/common/docs/architecture.template.md`](../kit/common/docs/architecture.template.md) |
-| `docs/architecture/<issue>-<slug>.md` | The target for one epic that changes data, server code, hosting, a service or a dependency (Proposed) | [`kit/common/docs/architecture-target.template.md`](../kit/common/docs/architecture-target.template.md) |
-| `docs/decisions/<NNNN>-<slug>.md` | One record per architecture decision (Proposed) | [`kit/common/docs/decision.template.md`](../kit/common/docs/decision.template.md) |
+| `docs/architecture.md` | The system as built: what runs where, the data model, the pipeline, the gaps. Needed once the README can't hold it. Sections: [Architecture](architecture.md#the-as-built-page) (D22) | [`kit/common/docs/architecture.template.md`](../kit/common/docs/architecture.template.md) |
+| `docs/architecture/<issue>-<slug>.md` | The target for one epic that changes data, server code, hosting, a service or a dependency (D22) | [`kit/common/docs/architecture-target.template.md`](../kit/common/docs/architecture-target.template.md) |
+| `docs/decisions/<NNNN>-<slug>.md` | One record per architecture decision (D23) | [`kit/common/docs/decision.template.md`](../kit/common/docs/decision.template.md) |
 
 Shell-only and Python-only repos keep the non-Node rows. See [CLI and scripts](../blueprints/cli-and-scripts.md).
 
@@ -73,8 +74,8 @@ Docs parity is a rule: a PR that changes behaviour, structure, setup or conventi
 
 | Setting | Value | Status |
 | --- | --- | --- |
-| Default branch | `main` | Adopted |
-| Branch protection on `main` | Require the CI check. No direct pushes | Proposed |
+| Default branch | `main` | Adopted. Decided by the owner for every repo (D9) |
+| Branch protection on `main` | Require the CI check. No direct pushes | Decided by the owner (D12) |
 | Merge method | Squash merge. The PR title becomes the commit, so it follows conventional commits | Adopted in practice |
 | Issue types | Feature, Bug, Task enabled | Adopted |
 | Actions secret | `COBALT_PACKAGES_TOKEN`: a token with `read:packages`, for installing Cobalt | Adopted. One repo still calls it `NPM_TOKEN` |

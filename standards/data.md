@@ -53,7 +53,7 @@ flowchart LR
 
 ## A table or a JSON column
 
-**Proposed** ([D24](../decisions.md)). Being tried in `Travel-OS`.
+**Decided by the owner** ([D24](../decisions.md)), for new data in browser-direct apps. Being tried in `Travel-OS`.
 
 | Store it as | When |
 | --- | --- |

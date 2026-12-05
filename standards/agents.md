@@ -95,8 +95,8 @@ It needs only Node. It checks about thirty rules a machine can verify (required 
 
 | It prints | When | Fails the run? |
 | --- | --- | --- |
-| `FAIL` | A rule this handbook marks Adopted or In use is not met | Yes |
-| `TODO` | A rule this handbook marks Proposed is not met | No. A proposal is not binding until it is decided |
+| `FAIL` | A rule this handbook marks Adopted, In use or Decided by the owner is not met | Yes |
+| `TODO` | A rule this handbook marks Proposed is not met. None is, since every proposal was decided on 2026-12-05 | No. A proposal is not binding until it is decided |
 | `DEV` | A rule is not met, and the repo's `CLAUDE.md` lists it as a deviation with a reason | No |
 
 **A repo that differs on purpose says so, and the check accepts it.** Add a row to the Deviations table in the repo's `CLAUDE.md`, with the rule id in backticks and the reason:
@@ -136,7 +136,7 @@ Two other routes, for sessions where a repo has no skills yet:
 
 ### Running the check in CI
 
-The kit's [`ci.yml`](../kit/workflows/ci.yml) runs the script when the skill is present. This is the part that keeps a repo conforming after the day it was set up. **Proposed:** it becomes a required check once a repo has closed its gaps or listed them as deviations; until then it would fail every pull request.
+The kit's [`ci.yml`](../kit/workflows/ci.yml) runs the script when the skill is present. This is the part that keeps a repo conforming after the day it was set up. **Decided by the owner** ([D18](../decisions.md)): it runs on every pull request, and becomes a required check once a repo has closed its gaps or listed them as deviations. Required earlier, it would fail every pull request.
 
 ## Skills
 

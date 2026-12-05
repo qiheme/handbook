@@ -40,7 +40,8 @@ The three workflow files are in the kit: [`ci.yml`](../kit/workflows/ci.yml), [`
 | --- | --- | --- | --- |
 | lint-staged | pre-commit | `eslint --fix --max-warnings 0` on staged files | Fast. Never blocks the red commit of a TDD cycle |
 | Quality | pre-push | `npm run typecheck && npm run test:coverage` | Needs green tests, so it cannot run on commit |
-| CI | every PR, every push to `main` | lint → typecheck → coverage → build → end-to-end, plus the migrations job | The gate that cannot be skipped |
+| CI | every PR, every push to `main` | lint → typecheck → coverage → build → end-to-end, plus the migrations job and the [conformance check](agents.md#running-the-check-in-ci). A bundle-size check after the build blocks a merge that goes over the app's budget: decided by the owner ([O8](../decisions.md)), not yet in the kit or any repo | The gate that cannot be skipped. Branch protection on `main` requires it and blocks direct pushes: decided by the owner ([D12](../decisions.md)) |
+| Performance | every preview | Lighthouse CI against the preview URL. It reports and warns; it never blocks | Its scores vary from run to run, so a blocking budget would fail at random. Decided by the owner ([O8](../decisions.md)). Not yet done in any repo |
 | Preview | every PR | The built site on its own URL | A person looks at it before merge |
 | Release | merge to `main`, after CI passes | Tag, then deploy that tag (migrate first in database repos) | A commit that fails CI is never tagged. An untagged commit is never deployed |
 
@@ -140,7 +141,7 @@ Same names in every repo. Set under Settings → Secrets and variables → Actio
 | `NETLIFY_AUTH_TOKEN` | Secret | Netlify personal access token |
 | `NETLIFY_SITE_ID` | Secret | The Netlify project ID |
 | `DIRECT_URL` | Secret, `production` environment | Database connection for migrations: Supabase **session pooler**, port 5432. GitHub's runners are IPv4-only and cannot reach the direct connection |
-| `VITE_*`, `PUBLIC_*` | **Variables**, not secrets | Build-time values that end up in the public bundle anyway: the Supabase URL, the publishable (anon) key, feature flags |
+| `VITE_*`, `PUBLIC_*` | **Variables**, not secrets | Build-time values that end up in the public bundle anyway: the Supabase URL, the publishable (anon) key, feature flags. Set in GitHub, for previews and production, not in Netlify: the build runs on GitHub. Decided by the owner ([D7](../decisions.md)) |
 
 Never put a real secret in a `VITE_*` or `PUBLIC_*` name. Anything with those prefixes is shipped to every browser. More: [Security](security.md).
 
@@ -161,4 +162,4 @@ Never put a real secret in a `VITE_*` or `PUBLIC_*` name. Anything with those pr
 
 ## Dependency updates
 
-**Proposed.** Dependabot, weekly, with minor and patch updates grouped into one PR per repo. Major updates arrive one at a time and are treated as a Task. Config: [`kit/common/.github/dependabot.yml`](../kit/common/.github/dependabot.yml).
+**Decided by the owner** ([D11](../decisions.md)). No repo has it yet. Dependabot, weekly, with minor and patch updates grouped into one PR per repo. Major updates arrive one at a time and are treated as a Task. Config: [`kit/common/.github/dependabot.yml`](../kit/common/.github/dependabot.yml).
