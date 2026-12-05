@@ -29,7 +29,7 @@ Cobalt is published to GitHub Packages, which needs a token even to read.
    ```
 3. `npm install @q-labs/cobalt`.
 
-In CI the token is the `COBALT_PACKAGES_TOKEN` secret. See [CI/CD](ci-cd.md#secrets-and-variables).
+In CI the token is the `COBALT_PACKAGES_TOKEN` secret. See [Secrets and variables](secrets.md#the-registry).
 
 ## Wiring it up
 

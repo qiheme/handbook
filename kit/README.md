@@ -65,9 +65,9 @@ Copying files is not enough. Each of these is a setting somewhere else.
 
 | Where | What |
 | --- | --- |
-| GitHub → Settings → Secrets and variables → Actions → Secrets | `COBALT_PACKAGES_TOKEN`, `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID` |
-| Same place → Variables | The `VITE_*` or `PUBLIC_*` values the build needs |
-| GitHub → Settings → Environments → `production` | Create it. Add `DIRECT_URL` as a secret if there is a database. Optionally add required reviewers |
+| The organization → Settings → Secrets and variables → Actions | Add the new repo to the selected repositories of `COBALT_PACKAGES_TOKEN` and `NETLIFY_AUTH_TOKEN`. A repo the organization cannot share with sets both itself ([Secrets and variables](../standards/secrets.md#which-level-and-what-the-plan-allows)) |
+| The repo → Settings → Secrets and variables → Actions → Variables | `NETLIFY_SITE_ID`, and the `VITE_*` or `PUBLIC_*` values the build needs |
+| GitHub → Settings → Environments → `production` | Create it. Add `DIRECT_URL` as a secret if there is a database. Optionally add required reviewers (private repos: GitHub Enterprise only) |
 | GitHub → Settings → Branches | Protect `main`: require the CI check |
 | GitHub → Settings → General | Enable Issue Types |
 | Netlify → the project → Build & deploy | Stop builds |
