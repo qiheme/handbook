@@ -77,7 +77,7 @@ Decided by the owner ([D32, D33](../decisions.md)). Create a repo in its home fr
 | Kind of repo | Home | Why |
 | --- | --- | --- |
 | A product: anything Cloud 12Nine builds and runs, its own site included | The `Q-Labs` organization, which is Cloud 12Nine's | One owner for the business's code. An organization can share one secret with many repos; a personal account cannot ([CI/CD](ci-cd.md#secrets-and-variables)) |
-| A package the products install, such as Cobalt | `Q-Labs`, even when public | Its npm scope is the organization's name (`@q-labs/...`). Moving it would change every import |
+| A package the products install, such as Cobalt | `Q-Labs`, even when public | Its npm scope is the organization's name (`@q-labs/...`). Moving it would change every import. Cobalt is also a product in its own right |
 | An experiment, an archive, or open source that is not a product dependency | The personal account (`qiheme`) | It does not deploy for the business, so it needs no shared values. This handbook lives there |
 
 A product that is retired is archived where it lived, in `Q-Labs`.
