@@ -32,7 +32,7 @@ kit/                Files other repos copy. Not active in this repo
   e2e/              quality.spec.ts: the automated part of the Front-End Checklist
   netlify/ ui/ db/  Netlify config and headers, the Tailwind + Cobalt stylesheet, SQL for CI
 adoption.md         Where each existing repo stands
-decisions.md        What is proposed or open
+decisions.md        What is proposed, open or settled
 llms.txt            Index for agents
 index.html          The website viewer (Docsify from a CDN). _sidebar.md is its navigation
 viewer.js viewer.css  Its configuration, plugins and styles. No inline script or style in index.html
@@ -44,7 +44,7 @@ viewer.js viewer.css  Its configuration, plugins and styles. No inline script or
 
 1. **Issue first.** Every change starts with an issue in this repo. Commits and the PR reference it; the PR body says `Closes #<n>`.
 2. **The standard changes here, by PR.** A repo that wants to work differently either lists a deviation in its own `CLAUDE.md` or proposes a change to this handbook. It does not just diverge.
-3. **Label every rule.** `Adopted` only when two or more active repos already do it. `In use (one repo)` when exactly one does and it works there. Otherwise `Proposed`, with a row in [`decisions.md`](decisions.md). Never present a recommendation, or one repo's practice, as established everywhere.
+3. **Label every rule.** `Adopted` only when two or more active repos already do it. `In use (one repo)` when exactly one does and it works there. `Decided by the owner (Dn)` when the owner said yes in [`decisions.md`](decisions.md), whether or not a repo does it yet. Otherwise `Proposed`, with a row in [`decisions.md`](decisions.md). Never present a recommendation, or one repo's practice, as established everywhere.
 4. **Say where a fact came from.** Claims about a repo are checked against that repo, not remembered. Claims about tool versions are checked against the registry. If you could not check, say "not verified".
 5. **A rule and its kit file change together.** So do a rule and the rows in [`adoption.md`](adoption.md) it affects.
 6. **Every page is listed** in `README.md`, `_sidebar.md` and `llms.txt`. Add a page to all three or to none.
@@ -53,7 +53,7 @@ viewer.js viewer.css  Its configuration, plugins and styles. No inline script or
 
 ## This repository is public
 
-GitHub Pages publishes whatever is on the default branch. Anything pushed to any branch is public immediately.
+Decided by the owner ([D14](decisions.md)): it stays public, with stack-level facts only. GitHub Pages publishes whatever is on the default branch. Anything pushed to any branch is public immediately.
 
 - **No secret values.** Names of secrets (`NETLIFY_AUTH_TOKEN`) are fine.
 - **No internals of private projects.** Name a private repo and state its stack. Do not describe its features, data model, security design, open decisions, vulnerabilities, project IDs or URLs.
@@ -78,7 +78,7 @@ The readers are a new developer and an agent. Both read every word.
 - Placeholders are written `<LIKE THIS>`.
 - Workflows in `kit/workflows/` must pass `actionlint`. CI checks it.
 - A rule the conformance script checks changes in three places together: the standards page, the script and its test.
-- **A check is only as binding as the rule's label.** Adopted and In use rules are `required` in the script. Proposed rules are `proposed`, which never fails a run. When a decision moves a rule from Proposed to Adopted, change its level in the same PR. A test lists exactly which checks are proposed.
+- **A check is only as binding as the rule's label.** Adopted, In use and owner-decided rules are `required` in the script. Proposed rules are `proposed`, which never fails a run. When a decision moves a rule out of Proposed, change its level in the same PR. A test lists exactly which checks are proposed.
 - Each rule in the conformance script has guidance (what to do, why, a size) in the same file. Issues are written from it, so it is held to the writing rules above.
 - Skills live in `skills/<name>/SKILL.md`, not `.claude/skills/`, so they are not active in this repo. Other repos install them.
 

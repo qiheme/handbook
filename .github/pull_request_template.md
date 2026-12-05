@@ -23,7 +23,7 @@
 
 ## Checklist
 
-- [ ] Every rule is labelled Adopted, In use, Proposed or Open, and every Proposed rule has a row in `decisions.md`
+- [ ] Every rule is labelled Adopted, In use, Decided by the owner, Proposed or Open, and every Proposed rule has a row in `decisions.md`
 - [ ] Claims about a repo were checked against that repo; claims about versions against the registry
 - [ ] A rule, its kit file, the conformance script and `adoption.md` changed together where they apply
 - [ ] New pages are listed in `README.md`, `_sidebar.md` and `llms.txt`

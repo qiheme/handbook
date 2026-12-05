@@ -93,20 +93,26 @@ jobs:
         id: playwright
         run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
 
+      # Public sites run WebKit as well (O7). An app behind a login deletes
+      # webkit here and its project in playwright.config.ts.
+      - name: Choose the browsers
+        id: browsers
+        run: echo "list=chromium webkit" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache@v4
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-${{ steps.browsers.outputs.list }}
 
-      - name: Install Playwright's Chromium
+      - name: Install Playwright's browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps ${{ steps.browsers.outputs.list }}
 
       # The browser binary is cached, but its system libraries aren't.
       - name: Install Playwright's system dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: npx playwright install-deps chromium
+        run: npx playwright install-deps ${{ steps.browsers.outputs.list }}
 
       - name: End-to-end tests
         run: npm run test:e2e

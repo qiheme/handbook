@@ -23,7 +23,7 @@ flowchart LR
 - **The title starts with the kind of work**, in brackets, from the list below: `[UI] Flight detail`. Do not write the issue type in the title. An epic has a plain name and no bracket. Decided by the owner ([D28](../decisions.md)).
 - Attach it to its parent issue as a sub-issue when there is one.
 - **Audit findings are issues.** When an audit of a repo finds a required rule not met, each finding is logged as a Task issue in that repo, as a sub-issue of one tracking issue. The audit skill does this itself. See [Agents](agents.md#auditing-a-repo).
-- **An epic that changes data, server code, hosting, an outside service or a dependency starts with its architecture.** The target page and its decision records come before the first story. Proposed: see [Architecture](architecture.md).
+- **An epic that changes data, server code, hosting, an outside service or a dependency starts with its architecture.** The target page and its decision records come before the first story. Decided by the owner ([D22, D23](../decisions.md)): see [Architecture](architecture.md).
 - **Out-of-scope discoveries are filed, not fixed.** If you find something that should change but is not this task, open an issue and carry on. Reference it in a code comment if it matters right there: `// TODO: see #42`.
 
 ### Kinds of work

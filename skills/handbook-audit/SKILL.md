@@ -37,7 +37,7 @@ It needs only Node and installs nothing. It checks what a machine can check: req
 
 | Label | Meaning | Fails the run? |
 | --- | --- | --- |
-| `FAIL` | A rule the handbook marks Adopted or In use is not met | Yes |
+| `FAIL` | A rule the handbook marks Adopted, In use or Decided by the owner is not met | Yes |
 | `TODO` | A rule the handbook marks Proposed is not met | No |
 | `DEV` | A rule is not met, and the repo lists it as a deviation with a reason | No |
 

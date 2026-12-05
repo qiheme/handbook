@@ -4,7 +4,7 @@ Everything with an interface is built and reviewed against the **Front-End Check
 
 We use someone else's list on purpose. It is maintained, it is prioritised, and agents can read it directly.
 
-**Status: Proposed.** No repo has been audited against it yet. See [Decisions](../decisions.md).
+**Status: Decided by the owner** ([D15](../decisions.md)). Critical rules block a merge. High rules are required for new work and before launch. No repo has been audited against it yet.
 
 ## What it is
 
@@ -107,23 +107,35 @@ Not verified: the MCP server and the skills install were not run when this page 
 
 Before a project's first production release, and after a redesign:
 
-1. Run `audit_url` (or a browser audit such as Lighthouse) on the preview URL.
+1. Run Lighthouse (or `audit_url`) on the preview URL, by hand. This is the third of the three performance checks decided in [O8](../decisions.md); see [Performance budget](#performance-budget) for the two that run in CI and on previews.
 2. Walk the site by keyboard only. Then once with a screen reader.
 3. Check the response headers on the preview URL against the Security rules.
 4. Go through every remaining Critical and High rule that applies.
 5. Record the result in the launch issue: passed, fixed, or filed with an issue number.
 
+## Performance budget
+
+Decided by the owner ([O8](../decisions.md)). Not yet done in any repo. Three layers, each catching what the one before cannot:
+
+| Layer | When | Blocks a merge? | Why |
+| --- | --- | --- | --- |
+| A bundle-size check | CI, after the build | Yes, over the app's budget | Bytes are measured the same way every run, so the result is stable enough to block on |
+| Lighthouse CI | Every preview | No. It reports and warns | It measures real page speed, but its scores vary from run to run. A blocking budget on it would fail at random |
+| Lighthouse by hand | Before launch, after a redesign | It blocks the launch | Step 1 of the [launch audit](#launch-audit) |
+
+The first repo to set this up picks the bundle-size tool, records the choice as a [decision record](architecture.md#decision-records) in its `docs/decisions/`, and adds its config to the [kit](../kit/README.md).
+
 ## Known gaps against High rules
 
-Places where the standard itself does not yet meet the checklist. Each is in [Decisions](../decisions.md).
+Places where the standard itself does not yet meet the checklist, and what the owner decided about each. See [Decisions](../decisions.md).
 
 | High rule | Where we are |
 | --- | --- |
-| Test across all major browsers | End-to-end tests run in Chromium only |
-| Integrate real-time error monitoring in production | No repo has error monitoring |
-| Core Web Vitals and page weight | Not measured in CI. Checked by hand at launch |
+| Test across all major browsers | Chromium everywhere, plus WebKit on public sites ([O7](../decisions.md)). Firefox is not tested |
+| Integrate real-time error monitoring in production | None until the first app has real users ([O6](../decisions.md)). Until then, [Logging](logging.md#errors) |
+| Core Web Vitals and page weight | Decided ([O8](../decisions.md)), not yet done in any repo. See [Performance budget](#performance-budget) |
 | Implement a content security policy | The kit ships a starting point, not a finished policy. Each app writes its own |
-| Audit dependencies for known vulnerabilities | Depends on Dependabot, which is itself Proposed |
+| Audit dependencies for known vulnerabilities | Dependabot, decided by the owner ([D11](../decisions.md)). No repo has it yet |
 | Test with screen readers | Manual, at launch only |
 
 ## Where we differ from the checklist

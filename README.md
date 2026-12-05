@@ -101,12 +101,13 @@ An agent does all six from one request: see [Starting a new project](standards/a
 
 ## How to read a status
 
-Every rule carries one of four labels.
+Every rule carries one of five labels.
 
 | Label | Meaning |
 | --- | --- |
 | **Adopted** | Already how two or more active repos work. Follow it. |
 | **In use** | One repo does it, and it works there. It is the standard for that kind of project until a second project confirms or changes it. |
+| **Decided by the owner** | The owner said yes, so it binds every repo it applies to, even where no repo does it yet. The page says how far along the repos are. |
 | **Proposed** | A recommendation that no repo follows yet, or where the repos disagree. Follow it for new work; it is listed in [Decisions](decisions.md) for sign-off. |
 | **Open** | Not decided. The page says who decides and where it is tracked. |
 
