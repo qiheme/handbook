@@ -38,7 +38,8 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | ESLint flat, zero warnings | 🟢 | 🔴 ESLint 8, legacy config | 🟢 | 🔴 none | 🔴 none | 🔴 none |
 | Hooks: lint on commit, gates on push | 🟢 | 🟡 push runs tests without coverage | 🟡 push only; no lint-staged | 🔴 none | 🔴 none | 🔴 none |
 | CI | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🔴 none |
-| CI secret is `COBALT_PACKAGES_TOKEN` | 🟢 | — | 🟡 `NPM_TOKEN` | 🟢 | — | — |
+| CI secret is `COBALT_PACKAGES_TOKEN` (`Travel-OS` re-checked on 2026-12-05) | 🟢 | — | 🟢 | 🟢 | — | — |
+| [Secret and variable names](standards/secrets.md) (Proposed, D30. Checked on 2026-12-05 with the `config-names` rule; the rest not checked) | not checked | 🟡 site ID is a secret; the migration URL and its certificate have old names | 🟡 site ID is a secret | 🟡 site ID is a secret | 🟢 | not checked |
 | `.npmrc` holds only the registry line | 🟢 | — | 🟢 | 🟡 also an auth line (an env-var reference, no secret) | 🟢 | — |
 | Netlify, built on Actions | 🔴 not deployed | 🟢 reference | 🔴 Vercel | 🟢 reference | — Pages | 🔴 Vercel |
 | PR preview | 🔴 | 🟢 | 🟡 not in the repo; left to Vercel | 🟢 | — | 🟡 not in the repo; left to Vercel |
@@ -56,6 +57,8 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | Issue forms + PR template | 🟢 | 🟡 forms only | 🔴 | 🔴 | 🟡 PR template only | 🔴 |
 | Default branch `main` | 🟢 | 🟢 | 🟢 | 🔴 `master` | 🟢 | 🔴 `master` |
 | Conventional commits with scope | 🟢 | 🟡 not required | 🟡 older `type(#N):` form | 🟡 not required | 🟢 | 🟡 not required |
+
+Two repos are not in the table yet and were checked for this one rule on 2026-12-05: `dragonlily-splash` (🟢 in its workflows; its one build flag, set outside GitHub, uses the `_ENABLED` style instead of `PUBLIC_FLAG_`) and `job-search-finder` (🟡 a switch named `SCAN_ENABLED`, and two non-flag secrets that start with `FLAG_`).
 
 `setup-scripts` meets the shell blueprint: `shellcheck`, `bats`, one `test.sh`, CI on macOS, pure decision functions. It lacks the files every repo needs: a `CLAUDE.md`, agent pointer files, issue forms and a PR template.
 
@@ -85,7 +88,8 @@ Small, mechanical, low risk. One PR per repo.
 | 3 | Hooks from the kit | all but wish-list | XS |
 | 4 | `CLAUDE.md` from the template; replace Copilot copies with pointers; add `AGENTS.md` | all | S |
 | 5 | Issue forms and PR template from the kit | all but wish-list | XS |
-| 6 | Rename the CI secret to `COBALT_PACKAGES_TOKEN`; remove the auth line from the committed `.npmrc` | Travel-OS, cloud129-site | XS |
+| 6 | Remove the auth line from the committed `.npmrc` | cloud129-site | XS |
+| 6a | Rename secrets and variables to the [registry](standards/secrets.md#the-registry) names: set the new name, merge, then delete the old one. Then move the shared tokens to the organization where D31 and the plan allow | easy-finances, Travel-OS, cloud129-site, and the two repos below | XS each |
 | 7 | Rename `master` to `main` | cloud129-site, portfolio, this repo | XS, but update workflow branch names and the CMS config in the same PR |
 | 8 | Update the cloud environment's setup script to install one Node version, and to point every session at this handbook | setup-scripts | XS |
 | 8a | Install the handbook skills and run `/handbook-audit` to get the repo's exact list | all | XS |
