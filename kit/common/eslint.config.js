@@ -43,12 +43,20 @@ export default defineConfig([
       'no-eval': 'error',
       'no-implied-eval': 'error',
       'no-new-func': 'error',
+      // Logging (D29): one module writes records, and nothing else calls
+      // console. The logger's own file is allowed below.
+      'no-console': 'error',
       // A leading underscore marks a deliberately unused name.
       '@typescript-eslint/no-unused-vars': [
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
     },
+  },
+  // The one logger module per repo (D29). Keep only the path this repo has.
+  {
+    files: ['src/lib/log.ts', 'supabase/functions/_shared/log.ts'],
+    rules: { 'no-console': 'off' },
   },
   // Web projects (D27): every export in src/ has a JSDoc comment, with no
   // types in it (TypeScript owns them). Tests, stories and test setup are

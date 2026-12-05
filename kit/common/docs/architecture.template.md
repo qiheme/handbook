@@ -43,6 +43,16 @@ What <PROJECT> is made of today, where each part runs, and why. This page change
 | Service | Used for | Called from | Key | Cost today | What would make it cost money |
 | --- | --- | --- | --- | --- | --- |
 
+## What it records
+
+<!-- Logging: https://qiheme.github.io/handbook/#/standards/logging. A change to any row is a decision record. -->
+
+| Kind | Written by | Goes to | Names | Kept for |
+| --- | --- | --- | --- | --- |
+| Log lines | <path of the logger module> | <the runtime's own log> | <the typed list in the logger's file> | <the host's retention> |
+| Events | <path of the logger module> | <the events table> | <the typed list> | <how long, and whether a person can turn them off> |
+| Error reports | <path> | <none until O6 is reopened, or the tracker> | | |
+
 ## Build, checks and delivery
 
 | Gate | Runs | What it checks |

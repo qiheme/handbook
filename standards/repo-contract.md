@@ -15,19 +15,20 @@ What every repo contains, and what every repo's commands are called. If these ar
 | `.gitignore` | | [`kit/common/.gitignore`](../kit/common/.gitignore) |
 | `package.json` | Scripts named as below, `engines.node`, `lint-staged` | [`kit/common/package.scripts.json`](../kit/common/package.scripts.json) |
 | `eslint.config.js` | Flat config | [`kit/common/eslint.config.js`](../kit/common/eslint.config.js) |
+| `.prettierrc.json` | The formatter's settings. Node repos (D4) | [`kit/common/.prettierrc.json`](../kit/common/.prettierrc.json) |
 | `vitest.config.ts` | Tests and the 100% thresholds | [`kit/common/vitest.config.ts`](../kit/common/vitest.config.ts) |
 | `.husky/pre-commit`, `.husky/pre-push` | Local gates | [`kit/common/.husky/`](../kit/common/.husky/pre-push) |
-| `e2e/quality.spec.ts` | The automated part of the [Front-end checklist](frontend-checklist.md). Anything with pages (Proposed) | [`kit/e2e/quality.spec.ts`](../kit/e2e/quality.spec.ts) |
-| `public/_headers` | Security headers. Anything deployed to Netlify (Proposed) | [`kit/netlify/_headers`](../kit/netlify/_headers) |
+| `e2e/quality.spec.ts` | The automated part of the [Front-end checklist](frontend-checklist.md). Anything with pages (D16) | [`kit/e2e/quality.spec.ts`](../kit/e2e/quality.spec.ts) |
+| `public/_headers` | Security headers. Anything deployed to Netlify (D17) | [`kit/netlify/_headers`](../kit/netlify/_headers) |
 | `.github/workflows/ci.yml` | CI | [`kit/workflows/ci.yml`](../kit/workflows/ci.yml) |
 | `.github/workflows/deploy-preview.yml`, `release.yml` | Anything that deploys | [`kit/workflows/`](../kit/workflows/release.yml) |
 | `.github/pull_request_template.md` | | [`kit/common/.github/pull_request_template.md`](../kit/common/.github/pull_request_template.md) |
 | `.github/ISSUE_TEMPLATE/` | Feature, Bug, Task forms | [`kit/common/.github/ISSUE_TEMPLATE/`](../kit/common/.github/ISSUE_TEMPLATE/feature.yml) |
-| `.github/dependabot.yml` | Weekly grouped updates (Proposed) | [`kit/common/.github/dependabot.yml`](../kit/common/.github/dependabot.yml) |
+| `.github/dependabot.yml` | Weekly grouped updates (D11) | [`kit/common/.github/dependabot.yml`](../kit/common/.github/dependabot.yml) |
 | `.claude/skills/verify/SKILL.md` | How to prove a change works in the running app | [`kit/common/claude-skill-verify/SKILL.template.md`](../kit/common/claude-skill-verify/SKILL.template.md) |
-| `docs/architecture.md` | The system as built: what runs where, the data model, the pipeline, the gaps. Needed once the README can't hold it. Sections: [Architecture](architecture.md#the-as-built-page) (Proposed) | [`kit/common/docs/architecture.template.md`](../kit/common/docs/architecture.template.md) |
-| `docs/architecture/<issue>-<slug>.md` | The target for one epic that changes data, server code, hosting, a service or a dependency (Proposed) | [`kit/common/docs/architecture-target.template.md`](../kit/common/docs/architecture-target.template.md) |
-| `docs/decisions/<NNNN>-<slug>.md` | One record per architecture decision (Proposed) | [`kit/common/docs/decision.template.md`](../kit/common/docs/decision.template.md) |
+| `docs/architecture.md` | The system as built: what runs where, the data model, the pipeline, the gaps. Needed once the README can't hold it. Sections: [Architecture](architecture.md#the-as-built-page) (D22) | [`kit/common/docs/architecture.template.md`](../kit/common/docs/architecture.template.md) |
+| `docs/architecture/<issue>-<slug>.md` | The target for one epic that changes data, server code, hosting, a service or a dependency (D22) | [`kit/common/docs/architecture-target.template.md`](../kit/common/docs/architecture-target.template.md) |
+| `docs/decisions/<NNNN>-<slug>.md` | One record per architecture decision (D23) | [`kit/common/docs/decision.template.md`](../kit/common/docs/decision.template.md) |
 
 Shell-only and Python-only repos keep the non-Node rows. See [CLI and scripts](../blueprints/cli-and-scripts.md).
 
@@ -69,15 +70,31 @@ In this order, so the same thing is always in the same place.
 
 Docs parity is a rule: a PR that changes behaviour, structure, setup or conventions updates the README (and `docs/architecture.md`) in the same PR.
 
+## Where a repo lives
+
+Decided by the owner ([D32, D33](../decisions.md)). Create a repo in its home from the start, and move it when its kind changes.
+
+| Kind of repo | Home | Why |
+| --- | --- | --- |
+| A product: anything Cloud 12Nine builds and runs, its own site included | The `Q-Labs` organization, which is Cloud 12Nine's | One owner for the business's code. An organization can share one secret with many repos; a personal account cannot ([CI/CD](ci-cd.md#secrets-and-variables)) |
+| A package the products install, such as Cobalt | `Q-Labs`, even when public | Its npm scope is the organization's name (`@q-labs/...`). Moving it would change every import. Cobalt is also a product in its own right |
+| An experiment, an archive, or open source that is not a product dependency | The personal account (`qiheme`) | It does not deploy for the business, so it needs no shared values. This handbook lives there |
+
+A product that is retired is archived where it lived, in `Q-Labs`.
+
+The organization keeps the login `Q-Labs`; its profile carries the Cloud 12Nine name (D33). A rename would move Cobalt's package scope, and GitHub Pages addresses do not follow a rename.
+
+Moving a repo between the two is a GitHub transfer, done by the owner. GitHub redirects the old repo URL, but update Netlify's and every clone's remote anyway.
+
 ## Repository settings
 
 | Setting | Value | Status |
 | --- | --- | --- |
-| Default branch | `main` | Adopted |
-| Branch protection on `main` | Require the CI check. No direct pushes | Proposed |
+| Default branch | `main` | Adopted. Decided by the owner for every repo (D9) |
+| Branch protection on `main` | Require the CI check. No direct pushes | Decided by the owner (D12) |
 | Merge method | Squash merge. The PR title becomes the commit, so it follows conventional commits | Adopted in practice |
 | Issue types | Feature, Bug, Task enabled | Adopted |
-| Actions secrets and variables | Named and leveled as [Secrets and variables](secrets.md) says. `COBALT_PACKAGES_TOKEN` is the token for installing Cobalt | Name: Adopted. Organization level: Proposed ([D30](../decisions.md)) |
+| Actions secrets and variables | Named and leveled as [Secrets and variables](secrets.md) says. `COBALT_PACKAGES_TOKEN` is the token for installing Cobalt | Name: Adopted. Organization level: decided by the owner ([D30](../decisions.md)) |
 | Environment `production` | Holds deploy secrets. Add required reviewers to gate production behind a click (a private repo needs GitHub Enterprise for this) | Adopted |
 | Netlify Git integration | Off. Builds are stopped in the Netlify project | Adopted |
 

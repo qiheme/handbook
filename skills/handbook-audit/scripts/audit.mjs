@@ -12,9 +12,9 @@
  * when one is not, 2 on a bad argument.
  *
  * A rule is only as binding as its label in the handbook. Rules the handbook
- * marks Adopted or In use are required. Rules it marks Proposed are reported
- * as TODO and never fail the run: installing this check must not force a
- * change the owner has not signed off.
+ * marks Adopted or In use, or that the owner decided, are required. Rules it
+ * marks Proposed are reported as TODO and never fail the run: installing this
+ * check must not force a change the owner has not signed off.
  *
  * A repo that differs on purpose says so in its own CLAUDE.md: a row in the
  * "Deviations" table whose first cell is the rule id in backticks and whose
@@ -261,7 +261,6 @@ const CHECKS = [
   },
   {
     id: 'agent-pointers',
-    level: 'proposed',
     title: 'Other agent files point to CLAUDE.md instead of copying it',
     page: 'standards/agents.md',
     run: ({ repo }) => {
@@ -285,7 +284,6 @@ const CHECKS = [
   },
   {
     id: 'node-pin',
-    level: 'proposed',
     title: `.nvmrc pins Node ${NODE_MAJOR} by major version`,
     page: 'standards/stack.md',
     node: true,
@@ -299,7 +297,6 @@ const CHECKS = [
   },
   {
     id: 'engines',
-    level: 'proposed',
     title: `package.json engines.node is >=${NODE_MAJOR}`,
     page: 'standards/stack.md',
     node: true,
@@ -479,7 +476,6 @@ const CHECKS = [
   },
   {
     id: 'config-names',
-    level: 'proposed',
     title: 'Secrets and variables use the standard names and kinds',
     page: 'standards/secrets.md',
     run: ({ repo }) => {
@@ -528,7 +524,6 @@ const CHECKS = [
   },
   {
     id: 'versions',
-    level: 'proposed',
     title: 'Frameworks are within one major version of the baseline',
     page: 'standards/stack.md',
     node: true,
@@ -591,7 +586,6 @@ const CHECKS = [
   },
   {
     id: 'quality-spec',
-    level: 'proposed',
     title: 'The Front-End Checklist spec is in the end-to-end suite',
     page: 'standards/frontend-checklist.md',
     blueprints: WITH_PAGES,
@@ -602,7 +596,6 @@ const CHECKS = [
   },
   {
     id: 'security-headers',
-    level: 'proposed',
     title: 'Security headers are set',
     page: 'standards/frontend-checklist.md',
     blueprints: WITH_PAGES,
@@ -616,7 +609,6 @@ const CHECKS = [
   },
   {
     id: 'prettier',
-    level: 'proposed',
     title: 'Prettier is configured',
     page: 'standards/stack.md',
     node: true,
@@ -632,7 +624,6 @@ const CHECKS = [
   },
   {
     id: 'dependabot',
-    level: 'proposed',
     title: 'Dependabot keeps dependencies moving',
     page: 'standards/ci-cd.md',
     node: true,
@@ -646,6 +637,19 @@ function applies(check, { blueprint, pkg }) {
   if (check.blueprints) return check.blueprints.includes(blueprint)
   if (check.node) return pkg !== null
   return true
+}
+
+/** Counts by outcome. Only a required rule that is not met fails the audit. */
+export function summarize(checks) {
+  const count = (level, status) =>
+    checks.filter((c) => c.level === level && c.status === status).length
+  return {
+    pass: checks.filter((c) => c.status === 'pass').length,
+    fail: count('required', 'fail'),
+    proposed: count('proposed', 'fail'),
+    deviation: checks.filter((c) => c.status === 'deviation').length,
+    na: checks.filter((c) => c.status === 'na').length,
+  }
 }
 
 /**
@@ -692,15 +696,7 @@ export function audit(repo, options = {}) {
     ...(problems.length ? fail(`in CLAUDE.md: ${problems.join('; ')}`) : pass()),
   })
 
-  const count = (level, status) =>
-    checks.filter((c) => c.level === level && c.status === status).length
-  const summary = {
-    pass: checks.filter((c) => c.status === 'pass').length,
-    fail: count('required', 'fail'),
-    proposed: count('proposed', 'fail'),
-    deviation: checks.filter((c) => c.status === 'deviation').length,
-    na: checks.filter((c) => c.status === 'na').length,
-  }
+  const summary = summarize(checks)
   return {
     blueprint,
     blueprintSource: options.blueprint ? 'given' : declared ? 'declared' : 'detected',

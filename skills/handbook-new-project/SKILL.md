@@ -109,6 +109,6 @@ The new repo belongs in the handbook's `adoption.md`. That is a separate pull re
 
 ## Stop and ask before
 
-- Creating a repository, a Supabase project, a Netlify project, or anything else that costs money or needs an account.
+- Creating a repository, a Supabase project, a Netlify project, or anything else that costs money or needs an account. When you ask about a repository, say where it belongs: a product in the `Q-Labs` organization, an experiment under the owner's personal account (`standards/repo-contract.md`, "Where a repo lives").
 - Adding a dependency the blueprint does not list.
 - Choosing something the handbook marks **Open** (see `decisions.md`). Name the options and the handbook's leaning; let the owner decide.

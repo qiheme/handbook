@@ -11,7 +11,7 @@ For sites that are mostly content: a studio site, a portfolio, a blog, a landing
 | Framework | Astro, `output: 'static'` | Adopted |
 | Language | TypeScript, `astro/tsconfigs/strict` | Adopted |
 | Design | `@q-labs/cobalt`: tokens always, components rendered to HTML with no client JavaScript | Tokens from the package: In use (one repo). Components in Astro: Proposed, shown working only in Cobalt's own example |
-| Layout CSS | Tailwind v4 on Cobalt tokens for new sites. Plain CSS on tokens is fine where it already exists | Proposed |
+| Layout CSS | Tailwind v4 on Cobalt tokens for new sites. Plain CSS on tokens is fine where it already exists | Decided by the owner (D8) |
 | Interactivity | Vanilla script in `public/` for small things (theme, menu). A React island (`client:*`) only for a real widget | In use (one repo) |
 | Content | Astro content collections: Markdown and YAML in `src/content/`, typed by a schema | In use (one repo) |
 | Editing by non-developers | Sveltia CMS at `/admin/`, committing to Git | In use (one repo). Optional |

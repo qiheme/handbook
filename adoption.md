@@ -39,7 +39,7 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | Hooks: lint on commit, gates on push | 🟢 | 🟡 push runs tests without coverage | 🟡 push only; no lint-staged | 🔴 none | 🔴 none | 🔴 none |
 | CI | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🔴 none |
 | CI secret is `COBALT_PACKAGES_TOKEN` (`Travel-OS` re-checked on 2026-12-05) | 🟢 | — | 🟢 | 🟢 | — | — |
-| [Secret and variable names](standards/secrets.md) (Proposed, D30. Checked on 2026-12-05 with the `config-names` rule; the rest not checked) | not checked | 🟡 site ID is a secret; the migration URL and its certificate have old names | 🟡 site ID is a secret | 🟡 site ID is a secret | 🟢 | not checked |
+| [Secret and variable names](standards/secrets.md) (D30. Checked on 2026-12-05 with the `config-names` rule; the rest not checked) | not checked | 🟡 site ID is a secret; the migration URL and its certificate have old names | 🟡 site ID is a secret | 🟡 site ID is a secret | 🟢 | not checked |
 | `.npmrc` holds only the registry line | 🟢 | — | 🟢 | 🟡 also an auth line (an env-var reference, no secret) | 🟢 | — |
 | Netlify, built on Actions | 🔴 not deployed | 🟢 reference | 🔴 Vercel | 🟢 reference | — Pages | 🔴 Vercel |
 | PR preview | 🔴 | 🟢 | 🟡 not in the repo; left to Vercel | 🟢 | — | 🟡 not in the repo; left to Vercel |
@@ -50,8 +50,13 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | Storybook builds in CI, a story per component (D26. `Travel-OS` checked on 2026-11-27) | not checked | not checked | 🔴 no Storybook, no story file | — static site | 🟡 Storybook 8 | — static site |
 | JSDoc on every export, `eslint-plugin-jsdoc` in the lint (D27. `Travel-OS` checked on 2026-11-27) | not checked | not checked | 🔴 plugin not in the lint | not checked | not checked | not checked |
 | `CLAUDE.md` | 🟢 | 🟢 | 🟢 | 🔴 | 🟢 | 🔴 |
-| [Architecture](standards/architecture.md) documents (Proposed, D22. Checked on 2026-11-27 for the two repos marked; the rest not checked) | not checked | not checked | 🟢 | not checked | 🔴 no `docs/` folder | not checked |
-| [Logging](standards/logging.md): one logger module, no `console` call outside it (Proposed, D29. Checked on 2026-12-02 for the two repos marked; the rest not checked) | not checked | not checked | 🔴 tagged `console` lines in five places; no logger module | not checked | 🟢 logs nothing | not checked |
+| [Architecture](standards/architecture.md) documents (D22. Checked on 2026-11-27 for the two repos marked; the rest not checked) | not checked | not checked | 🟢 | not checked | 🔴 no `docs/` folder | not checked |
+| [Logging](standards/logging.md): one logger module, no `console` call outside it (D29. Checked on 2026-12-02 for the two repos marked; the rest not checked) | not checked | not checked | 🔴 tagged `console` lines in five places; no logger module | not checked | 🟢 logs nothing | not checked |
+| Prettier, the kit's settings (D4. From the 2026-11-21 survey: no active repo had a formatter) | 🔴 none | 🔴 none | 🔴 none | 🔴 none | 🔴 none | 🔴 none |
+| Dependabot, weekly and grouped (D11. From the 2026-11-21 survey) | 🔴 none | 🔴 none | 🔴 none | 🔴 none | 🔴 none | 🔴 none |
+| Public build values are GitHub Actions variables, for production too (D7) | not checked | 🔴 production values in Netlify | not checked | not checked | — | — |
+| End-to-end in WebKit as well as Chromium (O7. Public sites only) | — app | — app | — app | not checked | — | 🔴 no tests |
+| Performance: bundle-size check in CI, Lighthouse CI on previews (O8) | 🔴 | 🔴 | 🔴 | 🔴 | — | 🔴 |
 | Agent pointer files, not copies | 🟡 none | 🔴 a copy | 🔴 a copy | 🔴 none | 🔴 a copy | 🔴 none |
 | `verify` skill | 🟢 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 |
 | Issue forms + PR template | 🟢 | 🟡 forms only | 🔴 | 🔴 | 🟡 PR template only | 🔴 |
@@ -89,8 +94,12 @@ Small, mechanical, low risk. One PR per repo.
 | 4 | `CLAUDE.md` from the template; replace Copilot copies with pointers; add `AGENTS.md` | all | S |
 | 5 | Issue forms and PR template from the kit | all but wish-list | XS |
 | 6 | Remove the auth line from the committed `.npmrc` | cloud129-site | XS |
-| 6a | Rename secrets and variables to the [registry](standards/secrets.md#the-registry) names: set the new name, merge, then delete the old one. Then move the shared tokens to the organization where D31 and the plan allow | easy-finances, Travel-OS, cloud129-site, and the two repos below | XS each |
-| 7 | Rename `master` to `main` | cloud129-site, portfolio, this repo | XS, but update workflow branch names and the CMS config in the same PR |
+| 6a | Rename secrets and variables to the [registry](standards/secrets.md#the-registry) names: set the new name, merge, then delete the old one. Then move the shared tokens to the organization where D32 and the plan allow | easy-finances, Travel-OS, cloud129-site, and the two repos below | XS each |
+| 7 | Rename `master` to `main` (D9) | cloud129-site, portfolio, this repo | XS, but update workflow branch names and the CMS config in the same PR |
+| 7a | Protect `main`: require the CI check, block direct pushes (D12). A repository setting, done by the owner | all | XS |
+| 7b | Prettier from the kit, then one formatting commit (D4) | all six Node repos | XS to S |
+| 7c | Dependabot from the kit (D11) | all six Node repos | XS |
+| 7d | Transfer into the `Q-Labs` organization (D32), then update Netlify's and local clones' remotes. A GitHub setting, done by the owner | cloud129-site, wish-list, and the untracked `dragonlily-splash` | XS |
 | 8 | Update the cloud environment's setup script to install one Node version, and to point every session at this handbook | setup-scripts | XS |
 | 8a | Install the handbook skills and run `/handbook-audit` to get the repo's exact list | all | XS |
 
@@ -105,6 +114,9 @@ Small, mechanical, low risk. One PR per repo.
 | 13 | Update Cobalt to 0.3 | wish-list, cloud129-site | XS to S |
 | 14 | Add a `verify` skill | every repo that runs | XS each |
 | 15 | Add `quality.spec.ts` and `_headers` from the kit; fix what the spec reports | every repo with pages | S each, more where it finds a lot |
+| 15a | Add the `webkit` Playwright project and its CI install (O7) | cloud129-site, portfolio once it has tests | XS |
+| 15b | A bundle-size check in CI and Lighthouse CI on previews (O8). The first repo picks the bundle-size tool and adds its config to the kit | every repo with pages | S |
+| 15c | Move production build values from Netlify into GitHub Actions variables (D7) | easy-finances | XS |
 | 16 | Audit the public sites against every Critical and High rule of the [Front-End Checklist](standards/frontend-checklist.md) | cloud129-site, portfolio | M each |
 
 ### Wave 3: one host
@@ -119,10 +131,10 @@ Small, mechanical, low risk. One PR per repo.
 
 | # | Change | Repo | Size |
 | --- | --- | --- | --- |
-| 20 | JavaScript → TypeScript, file by file, starting with the pure modules | easy-finances | L |
+| 20 | JavaScript → TypeScript, file by file, starting with the pure modules (D10) | easy-finances | L |
 | 21 | Adopt Cobalt and map its tokens into Tailwind | easy-finances | L |
 | 22 | Tailwind token mapping; TanStack Query for server data | Travel-OS | M each. Optional: do it when those areas are next touched |
-| 23 | Framework majors: React 19, Vite 8, Vitest 5, Astro 7, Storybook 10 | where behind | S to M each. Dependabot would turn this into a steady trickle |
+| 23 | Framework majors: React 19, Vite 8, Vitest 5, Astro 7, Storybook 10 | where behind | S to M each. Dependabot (D11) turns this into a steady trickle |
 
 ### Not worth doing
 

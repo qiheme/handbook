@@ -96,8 +96,8 @@ Component tests use Testing Library and `@testing-library/user-event`. Test what
 | `reducedMotion: 'reduce'` | No waiting on animations |
 | Trace on first retry, screenshot on failure, report uploaded as a CI artifact | Debuggable failures |
 | Visual snapshots are optional. If used, regenerate deliberately and commit the images in the same PR | |
-| Include [`quality.spec.ts`](../kit/e2e/quality.spec.ts): document basics, images, clean loading, and an axe accessibility scan on every route | It automates the checkable part of the [Front-end checklist](frontend-checklist.md). Proposed |
-| Chromium only, for now | The checklist asks for all major browsers. Adding Firefox and WebKit is an open decision |
+| Include [`quality.spec.ts`](../kit/e2e/quality.spec.ts): document basics, images, clean loading, and an axe accessibility scan on every route | It automates the checkable part of the [Front-end checklist](frontend-checklist.md). Decided by the owner ([D16](../decisions.md)) |
+| Chromium in every project. A public site also runs WebKit, Safari's engine. An app behind a login stays on Chromium | The checklist asks for all major browsers. WebKit covers iPhone visitors, who are the largest group Chromium misses, for less CI time than three engines. Decided by the owner ([O7](../decisions.md)) |
 
 Apps behind a login use a dev-only bypass flag that the Playwright web server sets. It must be gated on the dev build so it cannot exist in production.
 

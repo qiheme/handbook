@@ -2,7 +2,7 @@
 
 How we write down what a system is made of, what it should become, and why. Three kinds of page, kept in the repo beside the code.
 
-**Status: Proposed** ([D22, D23](../decisions.md)). Being tried in `Travel-OS`, which has the first set. Until a second repo follows, treat this page as the recommended shape, not as established practice.
+**Status: Decided by the owner** ([D22, D23](../decisions.md)). `Travel-OS` has the first set. No second repo has followed yet, so the shape may still change as it does.
 
 ## The three documents
 
@@ -52,10 +52,11 @@ Start from [`kit/common/docs/architecture.template.md`](../kit/common/docs/archi
 | 6 | Data model | Tables, keys, policies, and what is stored as JSON |
 | 7 | Server functions | Trigger, how the caller proves itself, reads, writes, outside calls |
 | 8 | Outside services and what they cost | One row per service, including the free ones |
-| 9 | Build, checks and delivery | Every gate, and what does **not** have one |
-| 10 | Production today | What is live, from which commit |
-| 11 | Gaps against this handbook | Each with an issue number |
-| 12 | Not verified | What could not be checked, why, and what would settle it |
+| 9 | What it records | The logger's file, the names, where each kind of record goes and how long it is kept ([Logging](logging.md#where-it-is-written-down)) |
+| 10 | Build, checks and delivery | Every gate, and what does **not** have one |
+| 11 | Production today | What is live, from which commit |
+| 12 | Gaps against this handbook | Each with an issue number |
+| 13 | Not verified | What could not be checked, why, and what would settle it |
 
 | Rule | Why |
 | --- | --- |

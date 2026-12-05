@@ -40,7 +40,8 @@ The three workflow files are in the kit: [`ci.yml`](../kit/workflows/ci.yml), [`
 | --- | --- | --- | --- |
 | lint-staged | pre-commit | `eslint --fix --max-warnings 0` on staged files | Fast. Never blocks the red commit of a TDD cycle |
 | Quality | pre-push | `npm run typecheck && npm run test:coverage` | Needs green tests, so it cannot run on commit |
-| CI | every PR, every push to `main` | lint → typecheck → coverage → build → end-to-end, plus the migrations job | The gate that cannot be skipped |
+| CI | every PR, every push to `main` | lint → typecheck → coverage → build → end-to-end, plus the migrations job and the [conformance check](agents.md#running-the-check-in-ci). A bundle-size check after the build blocks a merge that goes over the app's budget: decided by the owner ([O8](../decisions.md)), not yet in the kit or any repo | The gate that cannot be skipped. Branch protection on `main` requires it and blocks direct pushes: decided by the owner ([D12](../decisions.md)) |
+| Performance | every preview | Lighthouse CI against the preview URL. It reports and warns; it never blocks | Its scores vary from run to run, so a blocking budget would fail at random. Decided by the owner ([O8](../decisions.md)). Not yet done in any repo |
 | Preview | every PR | The built site on its own URL | A person looks at it before merge |
 | Release | merge to `main`, after CI passes | Tag, then deploy that tag (migrate first in database repos) | A commit that fails CI is never tagged. An untagged commit is never deployed |
 
@@ -140,7 +141,7 @@ The names, and the level each one is set at, are on [Secrets and variables](secr
 | `NETLIFY_AUTH_TOKEN` | Secret | Organization |
 | `NETLIFY_SITE_ID` | Variable | Repository |
 | `DIRECT_URL` | Secret | Environment `production`, if there is a database |
-| `VITE_*`, `PUBLIC_*` | Variables | Repository |
+| `VITE_*`, `PUBLIC_*` | Variables | Repository. Set in GitHub for previews and production, never in Netlify: the build runs on GitHub ([D7](../decisions.md)) |
 
 A repo the organization cannot share with (a personal account's repo, or a private repo on the Free plan) sets the organization values itself, under the same names. Never put a real secret in a `VITE_*` or `PUBLIC_*` name: anything with those prefixes is shipped to every browser. More: [Security](security.md).
 
@@ -161,4 +162,4 @@ A repo the organization cannot share with (a personal account's repo, or a priva
 
 ## Dependency updates
 
-**Proposed.** Dependabot, weekly, with minor and patch updates grouped into one PR per repo. Major updates arrive one at a time and are treated as a Task. Config: [`kit/common/.github/dependabot.yml`](../kit/common/.github/dependabot.yml).
+**Decided by the owner** ([D11](../decisions.md)). No repo has it yet. Dependabot, weekly, with minor and patch updates grouped into one PR per repo. Major updates arrive one at a time and are treated as a Task. Config: [`kit/common/.github/dependabot.yml`](../kit/common/.github/dependabot.yml).

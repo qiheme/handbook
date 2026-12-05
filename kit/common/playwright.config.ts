@@ -36,6 +36,13 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     // Below the breakpoint where the layout changes.
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    // Public sites only (O7): WebKit, Safari's engine, on an iPhone. Delete
+    // this project in an app behind a login. Cloud sessions have no WebKit, so
+    // run `--project desktop --project mobile` there; CI runs all three.
+    {
+      name: 'webkit',
+      use: { ...devices['iPhone 14'], launchOptions: {} },
+    },
   ],
   webServer: {
     command: `npm run preview -- --port ${PORT}`,

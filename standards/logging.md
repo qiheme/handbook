@@ -2,7 +2,7 @@
 
 What a running project records, where each kind of record goes, and what is never in one. One set of rules for apps, functions, sites, scripts and libraries.
 
-**Status: Proposed** ([D29](../decisions.md)). No repo follows this page yet. Checked on 2026-12-02 in the two public repos: `Travel-OS` writes tagged `console` lines in five places across four files and has no event table and no error tracker; `cobalt` logs nothing. The private repos were not checked. Until a repo builds it, treat this page as the recommended shape, not as established practice.
+**Status: Decided by the owner** ([D29](../decisions.md)). No repo follows this page yet. Checked on 2026-12-02 in the two public repos: `Travel-OS` writes tagged `console` lines in five places across four files and has no event table and no error tracker; `cobalt` logs nothing. The private repos were not checked. The first repo to build it may find details to change here.
 
 ## Three kinds of record
 
@@ -12,7 +12,7 @@ Every record is one of three kinds, and each kind has one home. **Decide the kin
 | --- | --- | --- | --- | --- |
 | **Log line** | What happened in this one run? | Request, response, job run, call to an outside service, handled failure | The runtime's own log ([below](#where-a-log-line-goes)) | Whoever is finding one fault |
 | **Event** | How often, and for how many people? | Thing a person did, answer the app gave, call the app made | A table in the project's own database ([below](#events)) | Whoever is counting |
-| **Error report** | What broke that nobody planned for? | Uncaught error | An error tracker. **Open** ([O6](../decisions.md#open)) | Whoever has to fix it |
+| **Error report** | What broke that nobody planned for? | Uncaught error | None yet ([O6](../decisions.md)). Until then, [Errors](#errors) | Whoever has to fix it |
 
 The reason for three: they are read for different jobs and grow at different speeds. A log line holds the detail of one request and is thrown away after days. An event is one small row that is counted for months. Request detail in the events table makes it large and slow to count. Counts kept only in a log disappear when the log does.
 
@@ -46,7 +46,7 @@ If a fault cannot be understood without a body, keeping one is a decision record
 | Writing a record never throws and never delays the caller | A failure to log must not become a failure to save |
 | No logging library | `console` and one small file do the job. A library is a new dependency, and that starts with an issue ([Security](security.md#rules)) |
 
-Two things are not in the kit yet, because this page is not decided: the logger file, and `no-console` in the kit's lint config. The first repo to build the logger contributes it to the [kit](../kit/README.md). The lint rule is added in the pull request that decides D29.
+The kit's [lint config](../kit/common/eslint.config.js) turns `no-console` on everywhere except those two files. The logger file itself is not in the kit yet: the first repo to build one contributes it to the [kit](../kit/README.md).
 
 ## Levels
 
@@ -99,7 +99,7 @@ How long events are kept, and whether a person can turn them off, are the owner'
 
 ## Errors
 
-**Open** ([O6](../decisions.md#open)): a hosted error tracker, or none. Until that is decided:
+**No error tracker yet.** Decided by the owner ([O6](../decisions.md)): reopen it when the first app has real users. Until then:
 
 - A function catches at the top of its handler, writes one `error` line with a code and the request id, and returns the failure as data ([Security](security.md#rules)).
 - An app shows its error state. Nothing is sent anywhere.
@@ -108,7 +108,7 @@ How long events are kept, and whether a person can turn them off, are the owner'
 
 **`docs/architecture.md` says what the repo records**: the logger's file, the list of names, where each kind goes and how long it is kept ([Architecture](architecture.md)). A change to any of those is a decision record. The reason: the list of what is recorded is a promise to the people using the product, and a promise kept only in code is found by nobody.
 
-The kit's architecture template has no heading for this yet. It gets one in the pull request that decides D29.
+The kit's [architecture template](../kit/common/docs/architecture.template.md) has a section for it: "What it records".
 
 ## Checking a pull request
 

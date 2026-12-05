@@ -2,7 +2,7 @@
 
 > One standard for how Cloud 12Nine and Q-Labs projects are built: the stack, the workflow, the pipelines, and a kit of files to copy. Every page is plain Markdown at the URL listed. In a repo that follows this handbook, that repo's own CLAUDE.md wins where it differs.
 
-Each rule is labelled Adopted (two or more repos already do it), In use (one repo does it and it works there), Proposed (recommended, awaiting sign-off) or Open (undecided).
+Each rule is labelled Adopted (two or more repos already do it), In use (one repo does it and it works there), Decided by the owner (binding, even where no repo does it yet), Proposed (recommended, awaiting sign-off) or Open (undecided).
 
 ## Start
 
@@ -17,10 +17,10 @@ Each rule is labelled Adopted (two or more repos already do it), In use (one rep
 - [Testing](https://qiheme.github.io/handbook/standards/testing.md): Vitest, the 100% coverage gate, dependency injection, allowed exclusions, database tests, Playwright
 - [CI/CD](https://qiheme.github.io/handbook/standards/ci-cd.md): gates, Netlify hosting built on GitHub Actions, split previews, releases, the migrations job, the secrets the pipeline needs
 - [Data](https://qiheme.github.io/handbook/standards/data.md): Supabase, browser-direct versus server-only access, table rules, migrations, connection strings, auth
-- [Architecture](https://qiheme.github.io/handbook/standards/architecture.md): the as-built page, a target page per epic and decision records; when each is required; how a target becomes issues (Proposed)
+- [Architecture](https://qiheme.github.io/handbook/standards/architecture.md): the as-built page, a target page per epic and decision records; when each is required; how a target becomes issues
 - [Security](https://qiheme.github.io/handbook/standards/security.md): where each secret goes, endpoint rules, fetching user-supplied URLs, model providers
-- [Secrets and variables](https://qiheme.github.io/handbook/standards/secrets.md): one name per value; naming rules and suffixes; the registry of standard names; organization, repository or environment level and what each GitHub plan allows; renaming without a broken deploy (Proposed)
-- [Logging](https://qiheme.github.io/handbook/standards/logging.md): three kinds of record (log lines, events, error reports) and the home of each; what is never recorded; one logger per repo; levels; request ids (Proposed)
+- [Secrets and variables](https://qiheme.github.io/handbook/standards/secrets.md): one name per value; naming rules and suffixes; the registry of standard names; organization, repository or environment level and what each GitHub plan allows; renaming without a broken deploy
+- [Logging](https://qiheme.github.io/handbook/standards/logging.md): three kinds of record (log lines, events, error reports) and the home of each; what is never recorded; one logger per repo; levels; request ids
 - [UI and Cobalt](https://qiheme.github.io/handbook/standards/ui.md): the Cobalt design system, tokens, Tailwind mapping, atomic design, accessibility baseline
 - [Front-end checklist](https://qiheme.github.io/handbook/standards/frontend-checklist.md): frontendchecklist.io as the quality bar; which priorities are required, what is automated, how agents review, known gaps
 - [Agents](https://qiheme.github.io/handbook/standards/agents.md): CLAUDE.md as the rulebook, what every agent must do, skills, cloud sessions, AI features in apps
@@ -58,4 +58,4 @@ Each rule is labelled Adopted (two or more repos already do it), In use (one rep
 ## Status
 
 - [Adoption](https://qiheme.github.io/handbook/adoption.md): where each existing repo stands and the suggested order of migration
-- [Decisions](https://qiheme.github.io/handbook/decisions.md): every proposed or open choice, with recommendation and runner-up
+- [Decisions](https://qiheme.github.io/handbook/decisions.md): every open choice and every one the owner settled, with the reason
