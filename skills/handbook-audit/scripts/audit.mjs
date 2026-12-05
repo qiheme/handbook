@@ -236,8 +236,11 @@ export function configNameProblems(text) {
       problems.push(`${at} is confidential: make it a secret`)
     else if (kind === 'secrets' && name.startsWith('FLAG_'))
       problems.push(`${at} starts with \`FLAG_\`, which only a switch may`)
-    else if (name.endsWith('_ENABLED'))
-      problems.push(`${at} is a switch: name it \`FLAG_${name.slice(0, -'_ENABLED'.length)}\``)
+    else if (name.endsWith('_ENABLED')) {
+      // Keep VITE_ or PUBLIC_ in front: without it the build no longer exposes the flag.
+      const [, prefix, rest] = name.slice(0, -'_ENABLED'.length).match(/^(VITE_|PUBLIC_|)(.*)$/)
+      problems.push(`${at} is a switch: name it \`${prefix}FLAG_${rest}\``)
+    }
   }
   return problems
 }

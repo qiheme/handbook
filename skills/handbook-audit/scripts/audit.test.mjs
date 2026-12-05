@@ -316,6 +316,16 @@ describe('audit: each rule fails when it is broken', () => {
     ],
     [
       'config-names',
+      { '.github/workflows/site.yml': "if: vars.PUBLIC_SEARCH_ENABLED == 'true'\n" },
+      '`vars.PUBLIC_SEARCH_ENABLED` is a switch: name it `PUBLIC_FLAG_SEARCH`',
+    ],
+    [
+      'config-names',
+      { '.github/workflows/app.yml': "if: vars.VITE_SEARCH_ENABLED == 'true'\n" },
+      '`vars.VITE_SEARCH_ENABLED` is a switch: name it `VITE_FLAG_SEARCH`',
+    ],
+    [
+      'config-names',
       { '.github/workflows/odd.yml': 'env:\n  X: ${{ secrets.netlifyToken }}\n' },
       '`secrets.netlifyToken` is not UPPER_SNAKE_CASE',
     ],
