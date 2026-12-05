@@ -43,6 +43,20 @@ jobs:
       - run: npm run build
 `
 
+// Every kind of reference the config-names rule accepts: an organization
+// secret, a repository variable, a public build variable, a feature flag, the
+// token GitHub creates, and a job named "secrets" whose outputs are not secrets.
+const RELEASE = `
+name: Release & Deploy
+env:
+  NETLIFY_AUTH_TOKEN: \${{ secrets.NETLIFY_AUTH_TOKEN }}
+  NETLIFY_SITE_ID: \${{ vars.NETLIFY_SITE_ID }}
+  VITE_SUPABASE_URL: \${{ vars.VITE_SUPABASE_URL }}
+  VITE_FLAG_TWEAKS: \${{ vars.VITE_FLAG_TWEAKS }}
+  GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+  FROM_JOB: \${{ needs.secrets.outputs.ready }}
+`
+
 const VITEST = `export default { test: { coverage: { thresholds: { lines: 100, functions: 100, branches: 100, statements: 100 } } } }`
 
 /** A web app that meets every rule, required and proposed. */
@@ -84,7 +98,7 @@ function conformingWebApp(overrides = {}) {
     '.husky/pre-push': 'npm run typecheck\nnpm run test:coverage\n',
     '.github/workflows/ci.yml': CI,
     '.github/workflows/deploy-preview.yml': 'name: Deploy Preview\n',
-    '.github/workflows/release.yml': 'name: Release & Deploy\n',
+    '.github/workflows/release.yml': RELEASE,
     'netlify.toml': '[build]\n  publish = "dist"\n',
     '.github/pull_request_template.md': '## Summary\n',
     '.github/ISSUE_TEMPLATE/feature.yml': 'name: Feature\n',
@@ -265,6 +279,46 @@ describe('audit: each rule fails when it is broken', () => {
     ['security-headers', { 'public/_headers': null }, '_headers'],
     ['prettier', { '.prettierrc.json': null }, 'Prettier'],
     ['dependabot', { '.github/dependabot.yml': null }, 'dependabot.yml'],
+    [
+      'config-names',
+      { '.github/workflows/release.yml': RELEASE.replace('vars.NETLIFY_SITE_ID', 'secrets.NETLIFY_SITE_ID') },
+      '`secrets.NETLIFY_SITE_ID` is not confidential',
+    ],
+    [
+      'config-names',
+      { '.github/workflows/release.yml': RELEASE.replace('vars.VITE_SUPABASE_URL', 'secrets.VITE_SUPABASE_URL') },
+      '`secrets.VITE_SUPABASE_URL` is not confidential',
+    ],
+    [
+      'config-names',
+      { '.github/workflows/migrate.yml': 'env:\n  DIRECT_URL: ${{ vars.DIRECT_URL }}\n' },
+      '`vars.DIRECT_URL` is confidential',
+    ],
+    [
+      'config-names',
+      { '.github/workflows/scan.yml': "if: vars.SCAN_ENABLED == 'true'\n" },
+      '`vars.SCAN_ENABLED` is a switch: name it `FLAG_SCAN`',
+    ],
+    [
+      'config-names',
+      { '.github/workflows/ci.yml': CI.replace('COBALT_PACKAGES_TOKEN', 'NPM_TOKEN') },
+      '`secrets.NPM_TOKEN` is now `COBALT_PACKAGES_TOKEN`',
+    ],
+    [
+      'config-names',
+      { '.github/workflows/migrate.yaml': 'env:\n  DB: ${{ secrets.SUPABASE_DB_URL }}\n' },
+      '`secrets.SUPABASE_DB_URL` is now `DIRECT_URL`',
+    ],
+    [
+      'config-names',
+      { '.github/workflows/scan.yml': 'env:\n  TO: ${{ secrets.FLAG_EMAIL_TO }}\n' },
+      '`secrets.FLAG_EMAIL_TO` starts with `FLAG_`, which only a switch may',
+    ],
+    [
+      'config-names',
+      { '.github/workflows/odd.yml': 'env:\n  X: ${{ secrets.netlifyToken }}\n' },
+      '`secrets.netlifyToken` is not UPPER_SNAKE_CASE',
+    ],
   ]
 
   for (const [id, overrides, expected] of cases) {
@@ -468,6 +522,7 @@ describe('audit: a rule is only as binding as its label in the handbook', () => 
     'security-headers',
     'prettier',
     'dependabot',
+    'config-names',
   ]
 
   it('exactly the proposed rules are marked proposed', () => {
@@ -912,5 +967,39 @@ describe('memoryRepo', () => {
     assert.deepEqual(repo.list('a'), ['b.txt', 'c'])
     assert.deepEqual(repo.list(''), ['a', 'e.txt'])
     assert.deepEqual(repo.list('nope'), [])
+  })
+})
+
+describe('config-names', () => {
+  const check = (overrides) =>
+    audit(conformingWebApp(overrides)).checks.find((c) => c.id === 'config-names')
+
+  it('passes a repo with no workflows', () => {
+    const repo = conformingWebApp()
+    const files = Object.fromEntries(
+      Object.entries(filesOf(repo)).filter(([path]) => !path.startsWith('.github/workflows/')),
+    )
+    const result = audit(memoryRepo(files)).checks.find((c) => c.id === 'config-names')
+    assert.equal(result.status, 'pass')
+    assert.equal(result.detail, 'no workflows')
+  })
+
+  it('ignores files in the workflows folder that are not workflows', () => {
+    assert.equal(check({ '.github/workflows/README.md': 'secrets.bad_name' }).status, 'pass')
+  })
+
+  it('reports each name once, however often it is used, and every name that is wrong', () => {
+    const twice = 'a: ${{ secrets.NPM_TOKEN }}\nb: ${{ secrets.NPM_TOKEN }}\nc: ${{ vars.X_ENABLED }}\n'
+    const result = check({ '.github/workflows/a.yml': twice, '.github/workflows/b.yml': twice })
+    assert.equal(result.status, 'fail')
+    assert.equal(
+      result.detail,
+      '`secrets.NPM_TOKEN` is now `COBALT_PACKAGES_TOKEN`; `vars.X_ENABLED` is a switch: name it `FLAG_X`',
+    )
+  })
+
+  it('accepts a public flag stored as a variable and a confidential value stored as a secret', () => {
+    const ok = 'a: ${{ vars.PUBLIC_FLAG_VELVET }}\nb: ${{ secrets.DIRECT_URL }}\nc: ${{ vars.DATABASE_CA_CERT }}\n'
+    assert.equal(check({ '.github/workflows/ok.yml': ok }).status, 'pass')
   })
 })
