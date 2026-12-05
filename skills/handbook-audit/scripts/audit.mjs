@@ -202,6 +202,49 @@ export function readDeviations(repo) {
     .filter((row) => row.id)
 }
 
+// --- secret and variable names (standards/secrets.md) -----------------------
+
+/** Names the handbook has replaced, and what each is called now. */
+export const RENAMED = {
+  NPM_TOKEN: 'COBALT_PACKAGES_TOKEN',
+  SUPABASE_DB_URL: 'DIRECT_URL',
+  SUPABASE_DB_CA: 'DATABASE_CA_CERT',
+}
+
+/** A name whose value is public or not confidential, so it is never a secret. */
+const NOT_CONFIDENTIAL = /^(VITE_|PUBLIC_)|_(ID|REF|CERT)$/
+/** A name whose value is confidential, so it is never a variable. */
+const CONFIDENTIAL = /(_TOKEN|_API_KEY|_SECRET|_PASSWORD|(^|_)DATABASE_URL|^DIRECT_URL)$/
+
+/**
+ * What is wrong with the secret and variable names a set of workflows use.
+ * `needs.secrets.outputs` (a job called "secrets") is not a secret, so a
+ * reference counts only when nothing joins it on the left.
+ */
+export function configNameProblems(text) {
+  const seen = new Set()
+  const problems = []
+  for (const [ref, kind, name] of text.matchAll(/(?<![\w.-])(secrets|vars)\.([A-Za-z0-9_]+)/g)) {
+    if (seen.has(ref) || name === 'GITHUB_TOKEN') continue
+    seen.add(ref)
+    const at = `\`${ref}\``
+    if (!/^[A-Z][A-Z0-9_]*$/.test(name)) problems.push(`${at} is not UPPER_SNAKE_CASE`)
+    else if (name in RENAMED) problems.push(`${at} is now \`${RENAMED[name]}\``)
+    else if (kind === 'secrets' && NOT_CONFIDENTIAL.test(name))
+      problems.push(`${at} is not confidential: make it a variable`)
+    else if (kind === 'vars' && CONFIDENTIAL.test(name))
+      problems.push(`${at} is confidential: make it a secret`)
+    else if (kind === 'secrets' && name.startsWith('FLAG_'))
+      problems.push(`${at} starts with \`FLAG_\`, which only a switch may`)
+    else if (name.endsWith('_ENABLED')) {
+      // Keep VITE_ or PUBLIC_ in front: without it the build no longer exposes the flag.
+      const [, prefix, rest] = name.slice(0, -'_ENABLED'.length).match(/^(VITE_|PUBLIC_|)(.*)$/)
+      problems.push(`${at} is a switch: name it \`${prefix}FLAG_${rest}\``)
+    }
+  }
+  return problems
+}
+
 // --- the checks --------------------------------------------------------------
 
 const pass = (detail = '') => ({ status: 'pass', detail })
@@ -432,6 +475,19 @@ const CHECKS = [
       return ci.includes('COBALT_PACKAGES_TOKEN')
         ? pass()
         : fail('ci.yml does not use the COBALT_PACKAGES_TOKEN secret')
+    },
+  },
+  {
+    id: 'config-names',
+    level: 'proposed',
+    title: 'Secrets and variables use the standard names and kinds',
+    page: 'standards/secrets.md',
+    run: ({ repo }) => {
+      const dir = '.github/workflows'
+      const files = repo.list(dir).filter((name) => /\.ya?ml$/.test(name))
+      if (files.length === 0) return pass('no workflows')
+      const problems = configNameProblems(files.map((name) => repo.read(`${dir}/${name}`)).join('\n'))
+      return problems.length ? fail(problems.join('; ')) : pass()
     },
   },
   {
@@ -757,6 +813,11 @@ export const GUIDANCE = {
   'ci-secret-name': {
     fix: 'Create the `COBALT_PACKAGES_TOKEN` Actions secret (the owner does this) and use it in `ci.yml` in place of the current name.',
     why: 'One secret name means the kit workflows work in every repo unchanged.',
+    size: 'XS',
+  },
+  'config-names': {
+    fix: 'Rename each value the detail lists to its standard name, or move it to the right kind (secret or variable), as `standards/secrets.md` says. Set the new name in GitHub first, then merge the workflow change, then delete the old name. A value two or more repos share goes at the organization level.',
+    why: 'One name per value means the kit workflows work unchanged in every repo, and a shared token set once at the organization is rotated in one place.',
     size: 'XS',
   },
   'netlify-pipeline': {

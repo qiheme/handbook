@@ -77,8 +77,8 @@ Docs parity is a rule: a PR that changes behaviour, structure, setup or conventi
 | Branch protection on `main` | Require the CI check. No direct pushes | Proposed |
 | Merge method | Squash merge. The PR title becomes the commit, so it follows conventional commits | Adopted in practice |
 | Issue types | Feature, Bug, Task enabled | Adopted |
-| Actions secret | `COBALT_PACKAGES_TOKEN`: a token with `read:packages`, for installing Cobalt | Adopted. One repo still calls it `NPM_TOKEN` |
-| Environment `production` | Holds deploy secrets. Add required reviewers to gate production behind a click | Adopted |
+| Actions secrets and variables | Named and leveled as [Secrets and variables](secrets.md) says. `COBALT_PACKAGES_TOKEN` is the token for installing Cobalt | Name: Adopted. Organization level: Proposed ([D30](../decisions.md)) |
+| Environment `production` | Holds deploy secrets. Add required reviewers to gate production behind a click (a private repo needs GitHub Enterprise for this) | Adopted |
 | Netlify Git integration | Off. Builds are stopped in the Netlify project | Adopted |
 
 ## Folder names
