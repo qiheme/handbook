@@ -95,6 +95,7 @@ Small, mechanical, low risk. One PR per repo.
 | 7a | Protect `main`: require the CI check, block direct pushes (D12). A repository setting, done by the owner | all | XS |
 | 7b | Prettier from the kit, then one formatting commit (D4) | all six Node repos | XS to S |
 | 7c | Dependabot from the kit (D11) | all six Node repos | XS |
+| 7d | Transfer into the `Q-Labs` organization (D32), then update Netlify's and local clones' remotes. A GitHub setting, done by the owner | cloud129-site, wish-list, and the untracked `dragonlily-splash` | XS |
 | 8 | Update the cloud environment's setup script to install one Node version, and to point every session at this handbook | setup-scripts | XS |
 | 8a | Install the handbook skills and run `/handbook-audit` to get the repo's exact list | all | XS |
 

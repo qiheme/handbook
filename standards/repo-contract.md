@@ -70,6 +70,22 @@ In this order, so the same thing is always in the same place.
 
 Docs parity is a rule: a PR that changes behaviour, structure, setup or conventions updates the README (and `docs/architecture.md`) in the same PR.
 
+## Where a repo lives
+
+Decided by the owner ([D32, D33](../decisions.md)). Create a repo in its home from the start, and move it when its kind changes.
+
+| Kind of repo | Home | Why |
+| --- | --- | --- |
+| A product: anything Cloud 12Nine builds and runs, its own site included | The `Q-Labs` organization, which is Cloud 12Nine's | One owner for the business's code. An organization can share one secret with many repos; a personal account cannot ([CI/CD](ci-cd.md#secrets-and-variables)) |
+| A package the products install, such as Cobalt | `Q-Labs`, even when public | Its npm scope is the organization's name (`@q-labs/...`). Moving it would change every import |
+| An experiment, an archive, or open source that is not a product dependency | The personal account (`qiheme`) | It does not deploy for the business, so it needs no shared values. This handbook lives there |
+
+A product that is retired is archived where it lived, in `Q-Labs`.
+
+The organization keeps the login `Q-Labs`; its profile carries the Cloud 12Nine name (D33). A rename would move Cobalt's package scope, and GitHub Pages addresses do not follow a rename.
+
+Moving a repo between the two is a GitHub transfer, done by the owner. GitHub redirects the old repo URL, but update Netlify's and every clone's remote anyway.
+
 ## Repository settings
 
 | Setting | Value | Status |
