@@ -65,9 +65,9 @@ Copying files is not enough. Each of these is a setting somewhere else.
 
 | Where | What |
 | --- | --- |
-| GitHub → Settings → Secrets and variables → Actions → Secrets | `COBALT_PACKAGES_TOKEN`, `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID` |
-| Same place → Variables | The `VITE_*` or `PUBLIC_*` values the build needs |
-| GitHub → Settings → Environments → `production` | Create it. Add `DIRECT_URL` as a secret if there is a database. Optionally add required reviewers |
+| The organization → Settings → Secrets and variables → Actions | Add the new repo to the selected repositories of `COBALT_PACKAGES_TOKEN` and `NETLIFY_AUTH_TOKEN`. A repo the organization cannot share with sets both itself ([Secrets and variables](../standards/secrets.md#which-level-and-what-the-plan-allows)) |
+| The repo → Settings → Secrets and variables → Actions → Variables | `NETLIFY_SITE_ID`, and the `VITE_*` or `PUBLIC_*` values the build needs |
+| GitHub → Settings → Environments → `production` | Create it. Add `DIRECT_URL` as a secret if there is a database. Optionally add required reviewers (private repos: GitHub Enterprise only) |
 | GitHub → Settings → Branches | Protect `main`: require the CI check |
 | GitHub → Settings → General | Enable Issue Types |
 | Netlify → the project → Build & deploy | Stop builds |
@@ -84,7 +84,7 @@ Copying files is not enough. Each of these is a setting somewhere else.
 | `_redirects` | **Proposed.** Not taken from a repo, and not yet deployed anywhere |
 | `netlify/_headers` | The long-cache rule for fingerprinted files is in use in one repo. The security headers are decided by the owner (D17) and have not been deployed anywhere |
 | `db/supabase-auth-stub.sql` | Generalised from one repo's CI stand-in. Run here against Postgres 16: a migration with a foreign key to `auth.users` and an `auth.uid()` policy fails without it and applies with it; the policy then shows each user only their own rows. Safe to apply twice |
-| The handbook skills and `audit.mjs` | New. The script has 104 tests at 100% line, branch and function coverage on Node 22 and 24, and was run against the eight other repos; its results matched the adoption table apart from two cells that were then corrected. Installing with the `skills` tool was checked from a local copy of this repo, not from GitHub. The skills' written steps have not yet been followed end to end by an agent in a real repo, and no repo lists deviations in the form the script reads yet |
+| The handbook skills and `audit.mjs` | New. The script has 119 tests at 100% line, branch and function coverage on Node 22 and 24, and was run against the eight other repos; its results matched the adoption table apart from two cells that were then corrected. Installing with the `skills` tool was checked from a local copy of this repo, not from GitHub. The skills' written steps have not yet been followed end to end by an agent in a real repo, and no repo lists deviations in the form the script reads yet |
 | `e2e/quality.spec.ts` | Decided by the owner (D16). New. Run here with Playwright 1.63 and axe 4.14 against a good page (7 tests pass) and a deliberately bad page (20 distinct failures reported). Typechecks under strict mode. Not yet run in a repo |
 | `CLAUDE.template.md`, issue forms, PR template | Merged from the four existing rulebooks |
 | `docs/*.template.md` | Decided by the owner (D22, D23). Reduced from the three documents written for `Travel-OS`, which were merged there on 2026-11-27. Not yet filled in by a second repo |

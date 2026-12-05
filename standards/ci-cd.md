@@ -60,10 +60,10 @@ One-time setup per site:
 
 1. Create the Netlify project. **Stop builds** (Project configuration → Build & deploy → Continuous deployment), or leave it unlinked from Git.
 2. Create a Netlify personal access token.
-3. In the GitHub repo, add the secrets and variables in the table below.
-4. Optional: add required reviewers to the `production` environment to put a click in front of every production deploy.
+3. Add the secrets and variables in [the table below](#secrets-and-variables), at the level it names.
+4. Optional: add required reviewers to the `production` environment to put a click in front of every production deploy. On a private repo this needs GitHub Enterprise ([Secrets and variables](secrets.md#which-level-and-what-the-plan-allows)).
 
-Until the Netlify secrets exist, previews skip with a notice and production deploys fail with a pointer to the README.
+Until the Netlify token and site ID exist, previews skip with a notice and production deploys fail with a pointer to the README.
 
 Server-rendered apps (TanStack Start) follow the same shape, but the artifact holds more than `dist/`. That pipeline is not proven yet: see [Full-stack app](../blueprints/full-stack-app.md#deploying).
 
@@ -133,17 +133,17 @@ In production, `release.yml` applies pending migrations **before** the build and
 
 ## Secrets and variables
 
-Same names in every repo. Set under Settings → Secrets and variables → Actions.
+The names, and the level each one is set at, are on [Secrets and variables](secrets.md). The pipeline needs these:
 
-| Name | Kind | What it is |
+| Name | Kind | Level |
 | --- | --- | --- |
-| `COBALT_PACKAGES_TOKEN` | Secret | A token with `read:packages`, so `npm ci` can install `@q-labs/cobalt`. The built-in `GITHUB_TOKEN` cannot read another owner's packages |
-| `NETLIFY_AUTH_TOKEN` | Secret | Netlify personal access token |
-| `NETLIFY_SITE_ID` | Secret | The Netlify project ID |
-| `DIRECT_URL` | Secret, `production` environment | Database connection for migrations: Supabase **session pooler**, port 5432. GitHub's runners are IPv4-only and cannot reach the direct connection |
-| `VITE_*`, `PUBLIC_*` | **Variables**, not secrets | Build-time values that end up in the public bundle anyway: the Supabase URL, the publishable (anon) key, feature flags. Set in GitHub, for previews and production, not in Netlify: the build runs on GitHub. Decided by the owner ([D7](../decisions.md)) |
+| `COBALT_PACKAGES_TOKEN` | Secret | Organization |
+| `NETLIFY_AUTH_TOKEN` | Secret | Organization |
+| `NETLIFY_SITE_ID` | Variable | Repository |
+| `DIRECT_URL` | Secret | Environment `production`, if there is a database |
+| `VITE_*`, `PUBLIC_*` | Variables | Repository. Set in GitHub for previews and production, never in Netlify: the build runs on GitHub ([D7](../decisions.md)) |
 
-Never put a real secret in a `VITE_*` or `PUBLIC_*` name. Anything with those prefixes is shipped to every browser. More: [Security](security.md).
+A repo the organization cannot share with (a personal account's repo, or a private repo on the Free plan) sets the organization values itself, under the same names. Never put a real secret in a `VITE_*` or `PUBLIC_*` name: anything with those prefixes is shipped to every browser. More: [Security](security.md).
 
 ## Workflow conventions
 

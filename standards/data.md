@@ -113,8 +113,9 @@ Supabase offers several. Using the wrong one causes confusing errors.
 | `SUPABASE_URL` | Server and functions | Yes |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server and functions only | **No.** It bypasses RLS |
 | `DATABASE_URL`, `DIRECT_URL` | Server, migrations | **No** |
+| `DATABASE_CA_CERT` | Migrations | Yes. The root certificate TLS checks the server against |
 
-Astro sites use `PUBLIC_` where Vite apps use `VITE_`.
+Astro sites use `PUBLIC_` where Vite apps use `VITE_`. Every standard name, and the level it is set at: [Secrets and variables](secrets.md#the-registry).
 
 ## Auth
 

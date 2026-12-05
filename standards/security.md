@@ -1,13 +1,13 @@
 # Security
 
-Short rules that apply to every repo. Most of them answer one question: where does this secret go?
+Short rules that apply to every repo. Most of them answer one question: where does this secret go? What each one is called, and which level it is set at, is on [Secrets and variables](secrets.md).
 
 ## Where each secret goes
 
 | Secret | Put it | Never |
 | --- | --- | --- |
-| Token for installing `@q-labs/cobalt` | Your user-level `~/.npmrc`. In CI: the `COBALT_PACKAGES_TOKEN` secret | In the repo's `.npmrc`. The committed file holds only the registry line |
-| Netlify token, site ID | GitHub Actions secrets | In `netlify.toml` or the repo |
+| Token for installing `@q-labs/cobalt` | Your user-level `~/.npmrc`. In CI: the `COBALT_PACKAGES_TOKEN` secret, at the organization | In the repo's `.npmrc`. The committed file holds only the registry line |
+| Netlify token | GitHub Actions secret, at the organization ([Secrets and variables](secrets.md)). The site ID is not confidential: a repository variable | In `netlify.toml` or the repo |
 | Database URL and password | GitHub Actions secret on the `production` environment, scoped to the migrate step. The host's environment for a running server | In a `VITE_*` variable, in `.env.example`, in chat |
 | Supabase service-role key | Supabase Function secrets, or the server host's environment | Anywhere a browser bundle or an agent's machine can read it |
 | Third-party API keys (model providers, payment, banking) | Supabase Function secrets | In the frontend. In a cloud environment's plain variables |
