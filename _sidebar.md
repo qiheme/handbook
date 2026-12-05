@@ -9,6 +9,7 @@
   - [Data](/standards/data.md)
   - [Architecture](/standards/architecture.md)
   - [Security](/standards/security.md)
+  - [Logging](/standards/logging.md)
   - [UI and Cobalt](/standards/ui.md)
   - [Front-end checklist](/standards/frontend-checklist.md)
   - [Agents](/standards/agents.md)

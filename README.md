@@ -17,6 +17,7 @@ One standard for how Cloud 12Nine and Q-Labs projects are built: the stack, the 
 | Add a table, a migration, auth | [Data](standards/data.md) |
 | Write down what a system is, plan a change to it, record a decision | [Architecture](standards/architecture.md) |
 | Handle a key, token or secret | [Security](standards/security.md) |
+| Record what a running system does: logs, events, errors | [Logging](standards/logging.md) |
 | Build UI | [UI and Cobalt](standards/ui.md) |
 | Know what "good" means for a page | [Front-end checklist](standards/frontend-checklist.md) |
 | Set up an agent or a cloud session | [Agents](standards/agents.md) |

@@ -24,6 +24,7 @@ Short rules that apply to every repo. Most of them answer one question: where do
 | **Authenticate inside the handler.** Every server function, Edge Function and API route checks who is calling, itself | A route guard only hides a page. The endpoint is still reachable |
 | **Never import server-only code from client code.** After changing server wiring, build and search the client bundle for it | A database driver in the browser bundle is a leak |
 | **Return failures as data**: `{ ok: false, error: { code, message } }`. Only the code and message cross the wire | Stack traces and provider error strings leak internals |
+| **A log holds no secret and nothing a person typed** (Proposed, [D29](../decisions.md)) | A log is a copy of the data with weaker protection. The full list is on [Logging](logging.md#what-is-never-recorded) |
 | **Validate at every boundary** with zod: form input, function input, webhook payloads, model output | |
 | **Untrusted code gets no credentials.** A PR build runs with a read-only token | See [CI/CD](ci-cd.md#previews-are-split-in-two-on-purpose) |
 | **Tokens you issue are stored as hashes** and shown to the user once | A database leak does not leak usable tokens |
