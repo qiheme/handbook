@@ -4,7 +4,7 @@ For software the owner builds for their own use. It runs on a schedule or on dem
 
 **Reference repo:** `job-search-finder` (private). Node 24 CLI in TypeScript, Playwright, Supabase Postgres through Drizzle, scheduled on GitHub Actions.
 
-**Status:** Proposed ([D35](../decisions.md#needs-a-yes-or-no)). The reference repo has built and tested everything below; its schedule is not switched on yet. Each rule's own status is in its table.
+**Status:** Proposed ([D35](../decisions.md#needs-a-yes-or-no)). Each layer's and rule's own status is in its table.
 
 ## Tool or product?
 
@@ -30,9 +30,9 @@ A tool is the [CLI and scripts](cli-and-scripts.md) blueprint's standalone Node 
 | Runtime | Node 24, strict TypeScript, run directly by Node | In use (one repo) |
 | Layout | Decisions in pure modules in `src/`; each command a thin file in `bin/` that builds the real ports and calls them | In use (one repo). The same rule as [CLI and scripts](cli-and-scripts.md#rules) |
 | Tests | Vitest, 100% on `src/`. An end-to-end run of the built CLI against recorded inputs | In use (one repo) |
-| Schedule | A GitHub Actions `schedule` workflow, with `workflow_dispatch` for a run by hand | Proposed. Built, not yet switched on |
-| Memory between runs | Supabase Postgres through Drizzle, from the CLI only, never from a browser ([Data](../standards/data.md)) | Proposed. Built, not yet provisioned |
-| Report | One email to the owner, through a transactional email API | Proposed. Built, not yet provisioned |
+| Schedule | A GitHub Actions `schedule` workflow, with `workflow_dispatch` for a run by hand | Proposed |
+| Memory between runs | Supabase Postgres through Drizzle, from the CLI only, never from a browser ([Data](../standards/data.md)) | Proposed |
+| Report | One email to the owner, through a transactional email API | Proposed |
 | A browser, when a page must be read as a person sees it | Playwright Chromium | In use (one repo) |
 | Intake from other tools | A [Functions](functions.md) endpoint, when other tools must add work for it | Proposed |
 
@@ -58,14 +58,14 @@ docs/             Architecture, and research notes on each outside source
 
 | Rule | Why | Status |
 | --- | --- | --- |
-| **A run with no flags changes nothing.** It reads recorded inputs and prints what it would do. Writing to the database, sending email or reaching a live source each needs its own flag | Anyone can run the tool to see what it does without side effects. The same rule as `--dry-run` in [CLI and scripts](cli-and-scripts.md#rules), made the default | In use (one repo) |
-| **The schedule is off until a switch is `true`.** Name the switch `FLAG_<JOB>`, a repository variable, and check it in the job's `if:` | The workflow can merge before its secrets exist, without failing every hour. The name follows [Secrets and variables](../standards/secrets.md) | Proposed. Built, not yet switched on |
+| **A run with no flags changes nothing.** It reads recorded inputs and prints what it would do. Writing to the database, sending email or reaching a live source each needs its own flag | Anyone can run the tool to see what it does without side effects. The same rule as `--dry-run` in [CLI and scripts](cli-and-scripts.md#rules), made the default | Proposed |
+| **The schedule is off until a switch is `true`.** Name the switch `FLAG_<JOB>`, a repository variable, and check it in the job's `if:` | The workflow can merge before its secrets exist, without failing every hour. The name follows [Secrets and variables](../standards/secrets.md) | Proposed |
 | **Estimate the Actions minutes before switching the schedule on**, in the README, and check the usage page after the first day. Narrow the hours before buying minutes | A private repo has a monthly allowance. A job that installs a browser every run uses it fast | Proposed |
-| **Report only what is new, once.** Remember what was reported, and mark it reported only after the email is accepted | A repeated report is noise the owner learns to ignore. Marking first loses a report when the send fails | Proposed. Built, not yet switched on |
-| **Say when it is broken.** A failed run turns the workflow red and emails once. A separate, cheap watchdog workflow emails when no run has completed for a set time | A scheduled job that fails quietly is worse than none. The watchdog catches a schedule GitHub disabled, which the job itself cannot | Proposed. Built, not yet switched on |
-| **A failed or partial read is never read as "nothing there"** | A short read that looks like an empty result hides breakage as good news | In use (one repo) |
-| **Secrets come from GitHub secrets in the workflow, and a git-ignored env file on the owner's machine.** Never from the database or the repo | One place per environment. Names follow [Secrets and variables](../standards/secrets.md). Report addresses are `ALERT_EMAIL_TO` and `ALERT_EMAIL_FROM` | In use (one repo) |
-| **No information about people in the database** unless the tool's purpose needs it, and a test fails the build if a column for it appears | The owner's data stays in the owner's own systems. A tool's database is the least protected place it could go | In use (one repo) |
+| **Report only what is new, once.** Remember what was reported, and mark it reported only after the email is accepted | A repeated report is noise the owner learns to ignore. Marking first loses a report when the send fails | Proposed |
+| **Say when it is broken.** A failed run turns the workflow red and emails once. A separate, cheap watchdog workflow emails when no run has completed for a set time | A scheduled job that fails quietly is worse than none. The watchdog catches a schedule GitHub disabled, which the job itself cannot | Proposed |
+| **A failed or partial read is never read as "nothing there"** | A short read that looks like an empty result hides breakage as good news | Proposed |
+| **Secrets come from GitHub secrets in the workflow, and a git-ignored env file on the owner's machine.** Never from the database or the repo | One place per environment. Names follow [Secrets and variables](../standards/secrets.md). Report addresses are `ALERT_EMAIL_TO` and `ALERT_EMAIL_FROM` | Proposed |
+| **No information about people in the database** unless the tool's purpose needs it, and a test fails the build if a column for it appears | The owner's data stays in the owner's own systems. A tool's database is the least protected place it could go | Proposed |
 | **Write down the stop rule before building past the first slice.** One issue says what will be measured, when, and what result would mean keep, change or stop. Later work is parked until it is read | A tool competes with the work it was built to help. Without a written measure it is built forever | Proposed |
 | **Everything only the owner can do is an issue** with the `owner-action` label | See [Owner actions](../standards/workflow.md#owner-actions). A tool's code is often finished long before its accounts and secrets exist | Proposed ([D36](../decisions.md#needs-a-yes-or-no)) |
 | **No release tags.** The scheduled job runs the default branch. Version the CLI only if another repo installs it | Nothing is deployed, so there is nothing to tag and deploy. A merge to `main` is the release | Proposed |
@@ -80,5 +80,5 @@ docs/             Architecture, and research notes on each outside source
 
 ## Not decided
 
-- Whether a tool that needs to run more often than hourly, or for longer than a job allows, moves to a persistent worker. The reference repo has parked it until its stop rule is read.
+- Whether a tool that needs to run more often than hourly, or for longer than a job allows, moves to a persistent worker.
 - Whether the schedule should move to Supabase Cron, which the [Functions](functions.md) blueprint uses (O5), when a tool needs a browser that Edge Functions cannot run.
