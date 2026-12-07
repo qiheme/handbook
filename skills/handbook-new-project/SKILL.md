@@ -100,7 +100,7 @@ The sections and their order are in `standards/repo-contract.md`. Write what is 
 Conventional commits that refer to the issue. In the pull request, say what you ran and what you saw, and list:
 
 - What was **not** done, and why.
-- **What only the owner can do**: one issue per action, labelled `owner-action` and assigned to the owner, as `standards/workflow.md` ("Owner actions") says, and a link to each. These are settings outside the repo, listed in `kit/README.md` under "One-time setup outside the repo": the Actions secrets and variables, the `production` environment, branch protection, Issue Types, the Netlify project with builds stopped, the Supabase project.
+- **What only the owner can do**, as a checklist. While D36 is Proposed, also offer to file each item as its own issue, labelled `owner-action` and assigned to the owner, as `standards/workflow.md` ("Owner actions") describes; file them if the owner says yes or D36 has been decided. These are settings outside the repo, listed in `kit/README.md` under "One-time setup outside the repo": the Actions secrets and variables, the `production` environment, branch protection, Issue Types, the Netlify project with builds stopped, the Supabase project.
 
 Until those exist, previews skip and production deploys fail. That is expected; say so.
 

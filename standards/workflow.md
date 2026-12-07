@@ -24,7 +24,7 @@ flowchart LR
 - Attach it to its parent issue as a sub-issue when there is one.
 - **Audit findings are issues.** When an audit of a repo finds a required rule not met, each finding is logged as a Task issue in that repo, as a sub-issue of one tracking issue. The audit skill does this itself. See [Agents](agents.md#auditing-a-repo).
 - **An epic that changes data, server code, hosting, an outside service or a dependency starts with its architecture.** The target page and its decision records come before the first story. Decided by the owner ([D22, D23](../decisions.md)): see [Architecture](architecture.md).
-- **Anything only the owner can do is an issue of its own**, labelled `owner-action`. See [Owner actions](#owner-actions).
+- **Anything only the owner can do is an issue of its own**, labelled `owner-action`. Proposed ([D36](../decisions.md#needs-a-yes-or-no)). See [Owner actions](#owner-actions).
 - **Out-of-scope discoveries are filed, not fixed.** If you find something that should change but is not this task, open an issue and carry on. Reference it in a code comment if it matters right there: `// TODO: see #42`.
 
 ### Kinds of work
@@ -63,7 +63,7 @@ Some steps no agent and no other developer can take: opening an account, paying,
 | **Link it from what it blocks**, and do not work around it | A workaround (a personal token, a hard-coded value, a skipped check) becomes the permanent design |
 | **When several gate one release, put them in a milestone** with the code issues they unblock | The milestone's progress bar is the release's status |
 
-The new-project skill files these issues itself, where it used to end with a checklist in chat.
+Until D36 is decided, the new-project skill still ends with a checklist, and offers to file these issues.
 
 ## 2. Branch from the issue
 
