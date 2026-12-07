@@ -32,6 +32,7 @@ Read `blueprints/README.md`. Choose from what the request says:
 | A package other repos install | `library` |
 | Server-side code with no interface: API, webhook, scheduled job | `functions` |
 | Run from a terminal | `cli-and-scripts` |
+| Only for the owner, on a schedule, reporting to the owner (Proposed) | `tool` |
 
 If the request does not settle it, ask **one** question, the one that decides between the two closest blueprints. If nothing fits, read `blueprints/other.md` and follow its rule: start from the closest blueprint and write the decision down.
 
@@ -99,7 +100,7 @@ The sections and their order are in `standards/repo-contract.md`. Write what is 
 Conventional commits that refer to the issue. In the pull request, say what you ran and what you saw, and list:
 
 - What was **not** done, and why.
-- **What only the owner can do**, as a checklist. These are settings outside the repo, listed in `kit/README.md` under "One-time setup outside the repo": the Actions secrets and variables, the `production` environment, branch protection, Issue Types, the Netlify project with builds stopped, the Supabase project.
+- **What only the owner can do**, as a checklist. While D36 is Proposed, also offer to file each item as its own issue, labelled `owner-action` and assigned to the owner, as `standards/workflow.md` ("Owner actions") describes; file them if the owner says yes or D36 has been decided. These are settings outside the repo, listed in `kit/README.md` under "One-time setup outside the repo": the Actions secrets and variables, the `production` environment, branch protection, Issue Types, the Netlify project with builds stopped, the Supabase project.
 
 Until those exist, previews skip and production deploys fail. That is expected; say so.
 
@@ -109,6 +110,6 @@ The new repo belongs in the handbook's `adoption.md`. That is a separate pull re
 
 ## Stop and ask before
 
-- Creating a repository, a Supabase project, a Netlify project, or anything else that costs money or needs an account. When you ask about a repository, say where it belongs: a product in the `Q-Labs` organization, an experiment under the owner's personal account (`standards/repo-contract.md`, "Where a repo lives").
+- Creating a repository, a Supabase project, a Netlify project, or anything else that costs money or needs an account. When you ask about a repository, say where it belongs: a product in the `Q-Labs` organization, an experiment or a tool under the owner's personal account (`standards/repo-contract.md`, "Where a repo lives").
 - Adding a dependency the blueprint does not list.
 - Choosing something the handbook marks **Open** (see `decisions.md`). Name the options and the handbook's leaning; let the owner decide.

@@ -780,6 +780,8 @@ describe('the blueprint a repo declares in CLAUDE.md', () => {
     assert.equal(declaredBlueprint(declare('Full-stack app')), 'full-stack-app')
     assert.equal(declaredBlueprint(declare('Library')), 'library')
     assert.equal(declaredBlueprint(declare('CLI and scripts')), 'cli')
+    // A tool is a standalone Node CLI with a schedule: the CLI checks apply (D35).
+    assert.equal(declaredBlueprint(declare('Tool')), 'cli')
   })
 
   it('is ignored when it is missing, still a template placeholder, or not a blueprint the script knows', () => {

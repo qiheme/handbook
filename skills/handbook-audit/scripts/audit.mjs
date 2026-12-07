@@ -160,6 +160,7 @@ const DECLARED = {
   library: 'library',
   cli: 'cli',
   'cli-and-scripts': 'cli',
+  tool: 'cli',
   shell: 'shell',
 }
 

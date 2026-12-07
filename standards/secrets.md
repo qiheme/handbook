@@ -53,6 +53,7 @@ Every standard name. A value not listed here is named by the rules above and add
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Variables | Repository | The build | Public by design. Row-level security protects the data |
 | `VITE_FLAG_<NAME>`, `PUBLIC_FLAG_<NAME>`, `FLAG_<NAME>` | Variables | Repository | The build, or a workflow's `if:` | Feature flags and switches. On only when `true` |
 | `ALERT_EMAIL_TO`, `ALERT_EMAIL_FROM` | Secrets | Repository | A scheduled job that emails its owner | Where an operational alert goes. Secret because it is a person's address |
+| `RESEND_API_KEY` | Secret | Repository | A scheduled job that emails its owner | A Resend API key with sending access only, limited to the tool's sending domain. Proposed with the [Tool](../blueprints/tool.md) blueprint (D35) |
 
 `GITHUB_TOKEN` is created by GitHub for each run. Never create a secret with that name.
 

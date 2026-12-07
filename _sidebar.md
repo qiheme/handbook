@@ -23,6 +23,7 @@
   - [Library](/blueprints/library.md)
   - [Functions](/blueprints/functions.md)
   - [CLI and scripts](/blueprints/cli-and-scripts.md)
+  - [Tool](/blueprints/tool.md)
   - [Not built yet](/blueprints/other.md)
 
 - **Kit**

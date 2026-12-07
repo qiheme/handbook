@@ -49,6 +49,7 @@ flowchart TD
 | [Library](blueprints/library.md) | Packages other repos install, such as Cobalt |
 | [Functions](blueprints/functions.md) | APIs, webhooks, scheduled jobs, model calls |
 | [CLI and scripts](blueprints/cli-and-scripts.md) | Node tools, shell scripts, Python scripts |
+| [Tool](blueprints/tool.md) | Software for your own use that runs on a schedule and reports to you. Proposed |
 
 Something else (mobile, browser extension, docs)? See [Not built yet](blueprints/other.md). How to choose between them: [Blueprints](blueprints/README.md).
 
