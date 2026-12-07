@@ -10,10 +10,12 @@ To decide one: comment on the handbook's tracking issue or open a PR that change
 
 ## Needs a yes or no
 
-None. The owner decided every Proposed row on 2026-12-05 (issue #21). A new proposal gets a row here, in this form:
+The owner decided every earlier Proposed row on 2026-12-05 (issue #21). Open since then:
 
 | # | Decision | Recommendation | Runner-up | Why the recommendation | Affects |
 | --- | --- | --- | --- | --- | --- |
+| D35 | A blueprint for tools: software the owner builds for their own use, run on a schedule, reporting by email | Adopt [Tool](blueprints/tool.md): the standalone Node CLI plus a GitHub Actions schedule behind a `FLAG_` switch, a watchdog, Postgres for memory, one email per new finding, a written stop rule, no release tags, and a home in the personal account | Keep using CLI and scripts, with each tool listing its schedule and alerts as deviations | One repo (`job-search-finder`) already works this way, and every rule it needed was a deviation. A tool has no pages, so most of a product's gates do not apply. Issue #36 | `job-search-finder`; new tools; the audit script's Blueprint line |
+| D36 | How work only the owner can do is tracked | One Task issue per action, labelled `owner-action`, assigned to the owner, with numbered steps, exact secret names, cost and what it unblocks. See [Owner actions](standards/workflow.md#owner-actions) | A checklist at the end of the pull request or chat | A checklist in a chat is lost when the chat ends, and is not visible from the board. Issue #36 | Every repo; the new-project skill |
 
 ## Open
 

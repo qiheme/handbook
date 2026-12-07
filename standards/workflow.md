@@ -24,6 +24,7 @@ flowchart LR
 - Attach it to its parent issue as a sub-issue when there is one.
 - **Audit findings are issues.** When an audit of a repo finds a required rule not met, each finding is logged as a Task issue in that repo, as a sub-issue of one tracking issue. The audit skill does this itself. See [Agents](agents.md#auditing-a-repo).
 - **An epic that changes data, server code, hosting, an outside service or a dependency starts with its architecture.** The target page and its decision records come before the first story. Decided by the owner ([D22, D23](../decisions.md)): see [Architecture](architecture.md).
+- **Anything only the owner can do is an issue of its own**, labelled `owner-action`. See [Owner actions](#owner-actions).
 - **Out-of-scope discoveries are filed, not fixed.** If you find something that should change but is not this task, open an issue and carry on. Reference it in a code comment if it matters right there: `// TODO: see #42`.
 
 ### Kinds of work
@@ -45,6 +46,24 @@ The type says what an issue is: a Feature, a Bug, a Task. The badge beside the t
 - **One prefix per issue.** If a story needs two, name it for the part a user or reviewer would look at first. A story that adds a table and its screen is `[UI]`; the table is in its Architecture section.
 - **The list is fixed.** A new kind is a change to this page, so the prefixes stay comparable across repos and on one project board.
 - An item parked for later has no bracket until it is scheduled.
+
+### Owner actions
+
+Proposed ([D36](../decisions.md#needs-a-yes-or-no)).
+
+Some steps no agent and no other developer can take: opening an account, paying, creating a project in a vendor's dashboard, setting a secret, verifying a domain, accepting a risk. Each one is a **Task** issue of its own, so it is tracked where the work is and not lost in a chat.
+
+| Rule | Why |
+| --- | --- |
+| **Label it `owner-action` and assign it to the owner.** The title is the kind and the action: `[Infra] Create the Supabase project` | One filter shows everything waiting on the owner, across every repo |
+| **The body is numbered steps** the owner can follow without reading the code: where to click or the command to run, and the exact name of every secret and variable, from [Secrets and variables](secrets.md) | The owner does these rarely and cold. A name typed differently is a value the code never reads |
+| **Say what it costs**, with where the price was checked, or "not verified" | Money is the owner's decision. A guessed price is worse than none |
+| **Say what it unblocks and how to confirm it is done**: the issue or PR waiting on it, and the command or page that shows it worked | The owner can order the list. Whoever picks the work up next knows it is safe to continue |
+| **Never put a secret value in the issue**, a comment or a chat. The issue names the secret; the owner sets the value | Issues are read by everyone with access, and copied into notifications |
+| **Link it from what it blocks**, and do not work around it | A workaround (a personal token, a hard-coded value, a skipped check) becomes the permanent design |
+| **When several gate one release, put them in a milestone** with the code issues they unblock | The milestone's progress bar is the release's status |
+
+The new-project skill files these issues itself, where it used to end with a checklist in chat.
 
 ## 2. Branch from the issue
 

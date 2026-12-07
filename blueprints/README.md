@@ -12,6 +12,7 @@ A blueprint is the setup for one kind of project: what to use, how the folders a
 | [Library](library.md) | Code other repos install: components, tokens, shared utilities | Vite library mode | None | GitHub Packages, Storybook on GitHub Pages | `cobalt` |
 | [Functions](functions.md) | Server-side code with no interface of its own: APIs, webhooks, scheduled jobs, model calls | Supabase Edge Functions | Supabase | Supabase | `easy-finances` (private) |
 | [CLI and scripts](cli-and-scripts.md) | Run from a terminal: Node tools, shell setup, Python scripts | Node, bash or Python | Varies | None | `easy-finances` scripts (private), `setup-scripts` (private) |
+| [Tool](tool.md) (Proposed) | Software for the owner's own use that runs on a schedule and reports by email | Node CLI | Supabase Postgres, from the CLI only | GitHub Actions schedule | `job-search-finder` (private) |
 | [Not built yet](other.md) | Mobile app, browser extension, documentation site | See page | | | None |
 
 ```mermaid
@@ -21,7 +22,9 @@ flowchart TD
     q1 -->|no| q2{"Has a user interface?"}
     q2 -->|"no, others install it"| lib["Library"]
     q2 -->|"no, triggered by a schedule,<br/>webhook or API call"| fn["Functions"]
-    q2 -->|"no, run from a terminal"| cli["CLI and scripts"]
+    q2 -->|"no, run from a terminal"| q4{"Only for the owner,<br/>on a schedule?"}
+    q4 -->|yes| tool["Tool"]
+    q4 -->|no| cli["CLI and scripts"]
     q2 -->|yes| q3{"Must the server<br/>own the data?"}
     q3 -->|no| spa["Web app"]
     q3 -->|yes| full["Full-stack app"]
@@ -45,17 +48,17 @@ A web app that only needs "a bit of server" (a webhook, a model call, a schedule
 
 All of them follow the [repo contract](../standards/repo-contract.md), the [workflow](../standards/workflow.md), and the [testing](../standards/testing.md) rules. The differences are the framework, the folder layout and the deploy target.
 
-| | Static site | Web app | Full-stack app | Library | Functions | CLI |
-| --- | --- | --- | --- | --- | --- | --- |
-| TypeScript strict | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (Node) |
-| Cobalt | tokens + components | ✓ | ✓ | is Cobalt | | |
-| Tailwind | ✓ | ✓ | ✓ | no, CSS Modules | | |
-| Vitest, 100% | on `src/lib/` | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Playwright | ✓ | ✓ | ✓ | Storybook | | |
-| Storybook | | ✓ | ✓ | ✓ | | |
-| JSDoc on exports | ✓ | ✓ | ✓ | | | |
-| Preview per PR | ✓ | ✓ | ✓ | Storybook build | | |
-| Release | version tag | version tag | version tag | Changesets | with its app | version tag |
+| | Static site | Web app | Full-stack app | Library | Functions | CLI | Tool |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TypeScript strict | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (Node) | ✓ |
+| Cobalt | tokens + components | ✓ | ✓ | is Cobalt | | | |
+| Tailwind | ✓ | ✓ | ✓ | no, CSS Modules | | | |
+| Vitest, 100% | on `src/lib/` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Playwright | ✓ | ✓ | ✓ | Storybook | | | when it reads pages |
+| Storybook | | ✓ | ✓ | ✓ | | | |
+| JSDoc on exports | ✓ | ✓ | ✓ | | | | |
+| Preview per PR | ✓ | ✓ | ✓ | Storybook build | | | |
+| Release | version tag | version tag | version tag | Changesets | with its app | version tag | none: the default branch runs |
 
 ## Combining blueprints
 
