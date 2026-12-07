@@ -1,6 +1,6 @@
 # Blueprint: Tool
 
-For software the owner builds for their own use. It runs on a schedule or on demand, does one job, and reports to its owner. It has one user, no sign-up and no customers, and nothing about it is sold.
+For software the owner builds for their own use. It runs on a schedule or on demand, does one job, and reports to its owner. It has one user, no sign-up and no customers, and nothing about it is sold. Reporting is optional; when a tool reports, it does so by email through Resend.
 
 **Reference repo:** `job-search-finder` (private). Node 24 CLI in TypeScript, Playwright, Supabase Postgres through Drizzle, scheduled on GitHub Actions.
 
@@ -13,7 +13,7 @@ The difference decides where the repo lives, how much of the standard applies, a
 | | Tool | Product |
 | --- | --- | --- |
 | Who uses it | The owner | Customers, clients or the public |
-| Interface | None, or a terminal. It reports by email | Pages people sign in to |
+| Interface | None, or a terminal. When it reports, it emails its owner | Pages people sign in to |
 | Where it runs | A scheduled GitHub Actions job, or the owner's terminal | A host: Netlify, Supabase |
 | Release | The default branch is what runs. No tags, no deploy | Tag every merge, deploy the tag ([CI/CD](../standards/ci-cd.md#releases)) |
 | When it is done | When it has earned its keep, or a written measure says to stop | Never: it is maintained while it is sold |
@@ -32,7 +32,7 @@ A tool is the [CLI and scripts](cli-and-scripts.md) blueprint's standalone Node 
 | Tests | Vitest, 100% on `src/`. An end-to-end run of the built CLI against recorded inputs | In use (one repo) |
 | Schedule | A GitHub Actions `schedule` workflow, with `workflow_dispatch` for a run by hand | Proposed |
 | Memory between runs | Supabase Postgres through Drizzle, from the CLI only, never from a browser ([Data](../standards/data.md)) | Proposed |
-| Report | One email to the owner, through a transactional email API | Proposed |
+| Report, when the tool reports | Email to the owner through **Resend**'s API, called with plain `fetch` and the key in `RESEND_API_KEY`. A sending domain verified in Resend, separate from the one personal mail uses. Not every tool reports: one whose output is a file or a terminal run needs none of this | Proposed |
 | A browser, when a page must be read as a person sees it | Playwright Chromium | In use (one repo) |
 | Intake from other tools | A [Functions](functions.md) endpoint, when other tools must add work for it | Proposed |
 
@@ -61,7 +61,7 @@ docs/             Architecture, and research notes on each outside source
 | **A run with no flags changes nothing.** It reads recorded inputs and prints what it would do. Writing to the database, sending email or reaching a live source each needs its own flag | Anyone can run the tool to see what it does without side effects. The same rule as `--dry-run` in [CLI and scripts](cli-and-scripts.md#rules), made the default | Proposed |
 | **The schedule is off until a switch is `true`.** Name the switch `FLAG_<JOB>`, a repository variable, and check it in the job's `if:` | The workflow can merge before its secrets exist, without failing every hour. The name follows [Secrets and variables](../standards/secrets.md) | Proposed |
 | **Estimate the Actions minutes before switching the schedule on**, in the README, and check the usage page after the first day. Narrow the hours before buying minutes | A private repo has a monthly allowance. A job that installs a browser every run uses it fast | Proposed |
-| **Report only what is new, once.** Remember what was reported, and mark it reported only after the email is accepted | A repeated report is noise the owner learns to ignore. Marking first loses a report when the send fails | Proposed |
+| **When it reports: only what is new, once.** Remember what was reported, and mark it reported only after the email is accepted | A repeated report is noise the owner learns to ignore. Marking first loses a report when the send fails | Proposed |
 | **Say when it is broken.** A failed run turns the workflow red and emails once. A separate, cheap watchdog workflow emails when no run has completed for a set time | A scheduled job that fails quietly is worse than none. The watchdog catches a schedule GitHub disabled, which the job itself cannot | Proposed |
 | **A failed or partial read is never read as "nothing there"** | A short read that looks like an empty result hides breakage as good news | Proposed |
 | **Secrets come from GitHub secrets in the workflow, and a git-ignored env file on the owner's machine.** Never from the database or the repo | One place per environment. Names follow [Secrets and variables](../standards/secrets.md). Report addresses are `ALERT_EMAIL_TO` and `ALERT_EMAIL_FROM` | Proposed |

@@ -32,7 +32,7 @@ Read `blueprints/README.md`. Choose from what the request says:
 | A package other repos install | `library` |
 | Server-side code with no interface: API, webhook, scheduled job | `functions` |
 | Run from a terminal | `cli-and-scripts` |
-| Only for the owner, on a schedule, reporting by email (Proposed) | `tool` |
+| Only for the owner, on a schedule, reporting to the owner (Proposed) | `tool` |
 
 If the request does not settle it, ask **one** question, the one that decides between the two closest blueprints. If nothing fits, read `blueprints/other.md` and follow its rule: start from the closest blueprint and write the decision down.
 

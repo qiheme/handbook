@@ -34,7 +34,7 @@ Each rule is labelled Adopted (two or more repos already do it), In use (one rep
 - [Library](https://qiheme.github.io/handbook/blueprints/library.md): Vite library mode, CSS Modules, Storybook, Changesets, GitHub Packages
 - [Functions](https://qiheme.github.io/handbook/blueprints/functions.md): Supabase Edge Functions for APIs, webhooks, scheduled jobs and model calls
 - [CLI and scripts](https://qiheme.github.io/handbook/blueprints/cli-and-scripts.md): Node tools, shell scripts, Python scripts
-- [Tool](https://qiheme.github.io/handbook/blueprints/tool.md): software for the owner's own use on a schedule; tool or product; GitHub Actions schedule behind a flag, watchdog, report by email, stop rule (Proposed)
+- [Tool](https://qiheme.github.io/handbook/blueprints/tool.md): software for the owner's own use on a schedule; tool or product; GitHub Actions schedule behind a flag, watchdog, reports by email through Resend when it reports, stop rule (Proposed)
 - [Not built yet](https://qiheme.github.io/handbook/blueprints/other.md): mobile, browser extension, documentation sites; the rule for anything new
 
 ## Kit

@@ -12,7 +12,7 @@ A blueprint is the setup for one kind of project: what to use, how the folders a
 | [Library](library.md) | Code other repos install: components, tokens, shared utilities | Vite library mode | None | GitHub Packages, Storybook on GitHub Pages | `cobalt` |
 | [Functions](functions.md) | Server-side code with no interface of its own: APIs, webhooks, scheduled jobs, model calls | Supabase Edge Functions | Supabase | Supabase | `easy-finances` (private) |
 | [CLI and scripts](cli-and-scripts.md) | Run from a terminal: Node tools, shell setup, Python scripts | Node, bash or Python | Varies | None | `easy-finances` scripts (private), `setup-scripts` (private) |
-| [Tool](tool.md) (Proposed) | Software for the owner's own use that runs on a schedule and reports by email | Node CLI | Supabase Postgres, from the CLI only | GitHub Actions schedule | `job-search-finder` (private) |
+| [Tool](tool.md) (Proposed) | Software for the owner's own use that runs on a schedule and reports to its owner | Node CLI | Supabase Postgres, from the CLI only | GitHub Actions schedule | `job-search-finder` (private) |
 | [Not built yet](other.md) | Mobile app, browser extension, documentation site | See page | | | None |
 
 ```mermaid
