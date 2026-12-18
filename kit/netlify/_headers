@@ -13,8 +13,8 @@
 #   Content-Security-Policy-Report-Only: default-src 'self'; connect-src 'self' https://*.supabase.co; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
 #
 # object-src 'none' blocks plugin content. base-uri 'none' stops an injected
-# <base> tag from redirecting relative URLs. The next step, Proposed, is a strict
-# policy that allows scripts by hash or nonce, not by host:
+# <base> tag from redirecting relative URLs. The finished policy must be a strict
+# one that allows scripts by hash or nonce, not by host (D38):
 # https://qiheme.github.io/handbook/#/standards/web-platform
 #
 # The two rules at the bottom let browsers keep fingerprinted build files for a

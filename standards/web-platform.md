@@ -4,7 +4,7 @@ Before building a front-end feature, an agent looks up how today's web platform 
 
 The [Front-end checklist](frontend-checklist.md) says what "done" means. This page says which platform feature to build it with. The two work together: the guidance tells you how to build, and the checklist reviews the result.
 
-**Status: Proposed** ([D37 and D38](../decisions.md)). No repo uses the guidance or follows the rules below yet. The owner says yes or no in [Decisions](../decisions.md).
+**Status: Decided by the owner** ([D37 and D38](../decisions.md), 2026-12-18). New work follows this page. No repo has adopted it yet: see [Adoption](../adoption.md).
 
 ## Why
 
@@ -24,7 +24,7 @@ Checked on 2026-12-18 against version 1.0.5. The CLI ran in a cloud session with
 
 ## Browser support policy
 
-**Proposed ([D37](../decisions.md)).** The policy uses Baseline, the shared yardstick for when every major browser supports a feature.
+**Decided by the owner ([D37](../decisions.md)).** The policy uses Baseline, the shared yardstick for when every major browser supports a feature.
 
 | Baseline status | Our rule |
 | --- | --- |
@@ -42,7 +42,7 @@ Each repo with an interface states the policy in its `CLAUDE.md`, in one line, s
 
 ## How agents use it
 
-**Proposed ([D38](../decisions.md)).** Every repo with an interface installs the skill and pins it, like any other vendor skill ([Agents](agents.md#skills)):
+**Decided by the owner ([D38](../decisions.md)).** Every repo with an interface installs the skill and pins it, like any other vendor skill ([Agents](agents.md#skills)):
 
 ```bash
 npx skills add GoogleChrome/modern-web-guidance --agent claude-code --copy
@@ -59,7 +59,7 @@ On a pull request that adds or changes UI:
 
 ## The rules
 
-**Proposed ([D38](../decisions.md)).** These are rules from the guides that the handbook did not already have. The "Guide" column is the id to `retrieve` for the details and the fallback.
+**Decided by the owner ([D38](../decisions.md)).** These are rules from the guides that the handbook did not already have. The "Guide" column is the id to `retrieve` for the details and the fallback.
 
 ### HTML and native UI
 
@@ -113,5 +113,5 @@ On a pull request that adds or changes UI:
 ## Not verified
 
 - **Whether Cobalt already follows the theme rules** (`color-scheme`, forced colours, no shadow-only state). The Cobalt repo was not checked when this page was written.
-- **How Cobalt loads its fonts.** The kit notes that Cobalt's token file `@import`s them. If it reaches the browser as a runtime `@import` of a font stylesheet, it breaks the no-`@import` rule above. Check this in Cobalt before D38 is decided.
+- **How Cobalt loads its fonts.** The kit notes that Cobalt's token file `@import`s them. If it reaches the browser as a runtime `@import` of a font stylesheet, it breaks the no-`@import` rule above. Check it in Cobalt.
 - **The skill install in a repo.** The `npx skills add` command comes from the package's README. It has not been run in any repo yet.
