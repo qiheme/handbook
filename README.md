@@ -21,6 +21,7 @@ One standard for how Cloud 12Nine and Q-Labs projects are built: the stack, the 
 | Record what a running system does: logs, events, errors | [Logging](standards/logging.md) |
 | Build UI | [UI and Cobalt](standards/ui.md) |
 | Know what "good" means for a page | [Front-end checklist](standards/frontend-checklist.md) |
+| Pick the right web platform feature, and which browsers to support | [Modern web platform](standards/web-platform.md) |
 | Set up an agent or a cloud session | [Agents](standards/agents.md) |
 | Have an agent audit a repo, or start a new one | [How an agent meets the handbook](standards/agents.md#how-an-agent-meets-the-handbook) |
 | Bring an existing repo up to standard | [Adoption](adoption.md) |

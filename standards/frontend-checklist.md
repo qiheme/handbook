@@ -99,6 +99,8 @@ What an agent does on a PR that changes UI:
 3. File findings in code the PR did not touch as issues. Do not fix them here.
 4. Say in the PR what was reviewed and what was found. "No findings" is a result.
 
+**Before building, not only after.** The checklist reviews work that is already written. To choose which platform feature to write it with, agents also use Google's Modern Web Guidance (Proposed, [D38](../decisions.md)). See [Modern web platform](web-platform.md#how-agents-use-it).
+
 **Cloud sessions:** add `frontendchecklist.io` and `mcp.frontendchecklist.io` to the environment's allowed domains. Until then, agents there can read the full rule list from the source repository's README.
 
 Not verified: the MCP server and the skills install were not run when this page was written, because the session could not reach the site. The tool names above come from the source repository.
@@ -134,7 +136,7 @@ Places where the standard itself does not yet meet the checklist, and what the o
 | Test across all major browsers | Chromium everywhere, plus WebKit on public sites ([O7](../decisions.md)). Firefox is not tested |
 | Integrate real-time error monitoring in production | None until the first app has real users ([O6](../decisions.md)). Until then, [Logging](logging.md#errors) |
 | Core Web Vitals and page weight | Decided ([O8](../decisions.md)), not yet done in any repo. See [Performance budget](#performance-budget) |
-| Implement a content security policy | The kit ships a starting point, not a finished policy. Each app writes its own |
+| Implement a content security policy | The kit ships a starting point, not a finished policy. Each app writes its own. A strict policy (hashes or nonces) is Proposed in [Modern web platform](web-platform.md#security) |
 | Audit dependencies for known vulnerabilities | Dependabot, decided by the owner ([D11](../decisions.md)). No repo has it yet |
 | Test with screen readers | Manual, at launch only |
 

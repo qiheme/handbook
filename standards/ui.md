@@ -90,6 +90,7 @@ Set `data-theme` on the `<html>` element instead of using `CobaltProvider`. Add 
 - Dark is the default (`:root`). Light is `[data-theme="light"]`.
 - An app may offer alternate accents by overriding Cobalt's `--accent-*` tokens. It may not define new colour names.
 - Respect `prefers-reduced-motion`.
+- Declare `color-scheme` for each theme, and check that the page still works in forced-colours mode. Proposed: see [Modern web platform](web-platform.md#theme-colour-and-type).
 
 ## Component structure
 
@@ -128,5 +129,6 @@ The full rules are the Accessibility category of the [Front-end checklist](front
 - Text meets the minimum contrast ratio. Cobalt's tokens are chosen to; your own combinations may not.
 - Respect `prefers-reduced-motion`.
 - Pages work without JavaScript where the content does not need it.
+- Use the native element before writing a custom one: `<dialog>`, `popover`, `<details>`. That goes for Cobalt components and for local ones. Proposed: see [Modern web platform](web-platform.md#html-and-native-ui).
 
 [`quality.spec.ts`](../kit/e2e/quality.spec.ts) runs axe on every route and fails on a violation. axe cannot test keyboard flow or how a page sounds in a screen reader; those are checked by hand before launch.

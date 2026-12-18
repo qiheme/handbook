@@ -13,6 +13,7 @@
   - [Logging](/standards/logging.md)
   - [UI and Cobalt](/standards/ui.md)
   - [Front-end checklist](/standards/frontend-checklist.md)
+  - [Modern web platform](/standards/web-platform.md)
   - [Agents](/standards/agents.md)
 
 - **Blueprints**
