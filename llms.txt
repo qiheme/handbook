@@ -23,6 +23,7 @@ Each rule is labelled Adopted (two or more repos already do it), In use (one rep
 - [Logging](https://qiheme.github.io/handbook/standards/logging.md): three kinds of record (log lines, events, error reports) and the home of each; what is never recorded; one logger per repo; levels; request ids
 - [UI and Cobalt](https://qiheme.github.io/handbook/standards/ui.md): the Cobalt design system, tokens, Tailwind mapping, atomic design, accessibility baseline
 - [Front-end checklist](https://qiheme.github.io/handbook/standards/frontend-checklist.md): frontendchecklist.io as the quality bar; which priorities are required, what is automated, how agents review, known gaps
+- [Modern web platform](https://qiheme.github.io/handbook/standards/web-platform.md): Google's Modern Web Guidance as the agent's reference for platform features; the Baseline browser-support policy; native UI, loading, theme, forms and strict-CSP rules (decided by the owner, D37 and D38)
 - [Agents](https://qiheme.github.io/handbook/standards/agents.md): CLAUDE.md as the rulebook, what every agent must do, skills, cloud sessions, AI features in apps
 
 ## Blueprints

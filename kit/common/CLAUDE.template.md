@@ -89,6 +89,7 @@ Coverage is a hard floor: **100% lines, branches, functions and statements.**
 - <if the repo has a database> **Every table has row-level security on.** Schema changes are migration files in this PR; they only add things. Never change the schema through the dashboard or an MCP tool.
 - <if the repo has server code> **Every server endpoint authenticates inside the handler.** Failures are returned as `{ ok: false, error: { code, message } }`; only the code and message cross the wire.
 - <if the repo has an interface> **UI meets the Front-End Checklist** ([frontendchecklist.io](https://frontendchecklist.io)): Critical rules always, High rules for anything new. `e2e/quality.spec.ts` automates the checkable ones; review the rest with the checklist's MCP server or skills before opening a PR that changes what users see.
+- <if the repo has an interface> **Browser support:** Baseline Widely available with no fallback. Newly available only behind feature detection with a working fallback. Nothing outside Baseline in core functionality. Before building UI, search the Modern Web Guidance skill (`npx -y modern-web-guidance@latest search "<task>"`), retrieve the guide and follow it. Name the guide ids in the PR.
 - **Anything prefixed `VITE_` or `PUBLIC_` is public.** Secrets live in Supabase Function secrets or GitHub Actions secrets, never in the repo.
 
 ### Do not break

@@ -147,6 +147,7 @@ A skill is a folder with a `SKILL.md` that an agent loads when the task matches.
 | `handbook-audit`, `handbook-new-project` | Yes | Audit a repo against this handbook; start a new one from a blueprint. They live in this repository under [`skills/`](../skills/handbook-audit/SKILL.md). See above |
 | `verify` | Yes, for anything that runs | How to build, start and drive this app to prove a change works: ports, commands, how to stop it, what the sandbox cannot do. Template: [`kit/common/claude-skill-verify/SKILL.template.md`](../kit/common/claude-skill-verify/SKILL.template.md) |
 | Front-End Checklist skills, or its MCP server | Anything with an interface | How to review code and pages against the checklist. See [Front-end checklist](frontend-checklist.md#agent-review) |
+| Modern Web Guidance (Google) | Anything with an interface. Decided by the owner ([D38](../decisions.md)) | Which current platform feature to build with, its browser support and its fallback. Pinned like other vendor skills. See [Modern web platform](web-platform.md#how-agents-use-it) |
 | Vendor skills (for example Supabase's) | Where relevant | Pinned in a lock file. **The repo's own conventions win** where they differ, and `CLAUDE.md` says which |
 | Task skills | As needed | A recurring, multi-step job specific to the repo |
 
