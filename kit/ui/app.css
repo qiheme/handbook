@@ -12,6 +12,12 @@
 @import '@q-labs/cobalt/styles.css';
 
 /*
+ * Agent skills are Markdown full of example markup. Tailwind reads every file
+ * git does not ignore, so without this line their class names ship in the CSS.
+ */
+@source not '../../.claude';
+
+/*
  * Cobalt's semantic tokens, exposed as Tailwind colors so utilities such as
  * `bg-surface` and `text-fg-muted` follow the active theme (dark by default,
  * light via data-theme). `inline` makes each utility reference the Cobalt

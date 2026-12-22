@@ -57,7 +57,7 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | Public build values are GitHub Actions variables, for production too (D7) | not checked | 🔴 production values in Netlify | not checked | not checked | — | — |
 | End-to-end in WebKit as well as Chromium (O7. Public sites only) | — app | — app | — app | not checked | — | 🟢 |
 | Performance: bundle-size check in CI, Lighthouse CI on previews (O8) | 🔴 | 🔴 | 🔴 | 🔴 | — | 🔴 |
-| [Modern web platform](standards/web-platform.md): browser-support line in `CLAUDE.md`, Modern Web Guidance skill pinned (D37, D38. Decided on 2026-12-18, after the survey; not checked) | not checked | not checked | not checked | not checked | not checked | not checked |
+| [Modern web platform](standards/web-platform.md): browser-support line in `CLAUDE.md`, Modern Web Guidance skill pinned (D37, D38. Checked on 2026-12-22: on no default branch yet. The page's rules for existing code were checked in `cobalt` only) | 🟡 PR open | 🟡 PR open | 🟡 PR open | 🟡 PR open | 🟡 PR open; [#59](https://github.com/Q-Labs/cobalt/issues/59) and [#60](https://github.com/Q-Labs/cobalt/issues/60) track the rules it does not meet | 🟡 PR open |
 | Agent pointer files, not copies | 🟡 none | 🔴 a copy | 🔴 a copy | 🔴 none | 🔴 a copy | 🟢 |
 | `verify` skill | 🟢 | 🔴 | 🔴 | 🔴 | 🔴 | 🟢 |
 | Issue forms + PR template | 🟢 | 🟡 forms only | 🔴 | 🔴 | 🟡 PR template only | 🟢 |
