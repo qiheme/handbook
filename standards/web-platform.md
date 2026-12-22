@@ -4,7 +4,7 @@ Before building a front-end feature, an agent looks up how today's web platform 
 
 The [Front-end checklist](frontend-checklist.md) says what "done" means. This page says which platform feature to build it with. The two work together: the guidance tells you how to build, and the checklist reviews the result.
 
-**Status: Decided by the owner** ([D37 and D38](../decisions.md), 2026-12-18). New work follows this page. No repo has adopted it yet: see [Adoption](../adoption.md).
+**Status: Decided by the owner** ([D37 and D38](../decisions.md), 2026-12-18). New work follows this page. Where each repo stands: [Adoption](../adoption.md).
 
 ## Why
 
@@ -45,8 +45,15 @@ Each repo with an interface states the policy in its `CLAUDE.md`, in one line, s
 **Decided by the owner ([D38](../decisions.md)).** Every repo with an interface installs the skill and pins it, like any other vendor skill ([Agents](agents.md#skills)):
 
 ```bash
-npx skills add GoogleChrome/modern-web-guidance --agent claude-code --copy
+npx skills add GoogleChrome/modern-web-guidance --agent claude-code --skill modern-web-guidance --copy
 ```
+
+Keep `--skill`: without it the command also installs `chrome-extensions`. The install adds about 220 files (2.2 MB) to `.claude/skills/modern-web-guidance/` and pins them in `skills-lock.json`. Then keep the repo's own tools away from those files:
+
+| If the repo has | Do | Why |
+| --- | --- | --- |
+| Tailwind v4 | Add `@source not '../../.claude';` to the CSS entry, after its `@import` lines. The path is relative to that file. The kit's [`app.css`](../kit/ui/app.css) has it | Tailwind reads every file git does not ignore. The guides are full of example markup, so their class names end up in the production CSS. With the line, the CSS is the same size as without the skill (checked in three builds on 2026-12-22) |
+| Prettier | Add `.claude/skills/modern-web-guidance/` and `skills-lock.json` to `.prettierignore` | The files are vendored. Formatting them makes every later update a conflict |
 
 On a pull request that adds or changes UI:
 
@@ -110,8 +117,18 @@ On a pull request that adds or changes UI:
 | Inline the critical CSS in `<head>` and load the rest later | Not done by hand | Astro and Vite already order and split CSS. Splitting it by hand is upkeep that breaks quietly whenever a page changes |
 | Polyfill Newly available features, such as Popover and Invoker Commands | Only where a feature is actually used, and loaded only when feature detection fails | A polyfill is a dependency. One that always loads costs every visitor bytes that most browsers do not need |
 
+## Where Cobalt stands
+
+Checked on 2026-12-22 against Cobalt's `main`.
+
+| Rule | Cobalt | Tracked in |
+| --- | --- | --- |
+| `color-scheme` for each theme | Not declared. Until it is, each app declares it | [cobalt#59](https://github.com/Q-Labs/cobalt/issues/59) |
+| Forced-colours mode | A focused Input cannot be told apart from an unfocused one | [cobalt#59](https://github.com/Q-Labs/cobalt/issues/59) |
+| No `@import` in the CSS the browser receives | The token file `@import`s Google Fonts | [cobalt#59](https://github.com/Q-Labs/cobalt/issues/59) |
+| A modal is a `<dialog>` | No released Modal. The one in review is a custom `div` | [cobalt#60](https://github.com/Q-Labs/cobalt/issues/60) |
+
 ## Not verified
 
-- **Whether Cobalt already follows the theme rules** (`color-scheme`, forced colours, no shadow-only state). The Cobalt repo was not checked when this page was written.
-- **How Cobalt loads its fonts.** The kit notes that Cobalt's token file `@import`s them. If it reaches the browser as a runtime `@import` of a font stylesheet, it breaks the no-`@import` rule above. Check it in Cobalt.
-- **The skill install in a repo.** The `npx skills add` command comes from the package's README. It has not been run in any repo yet.
+- **`npx skills update` on the pinned skill.** The install was run in seven repos. An update has not been.
+- **The pin and the CLI can drift.** The skill's files are pinned, but its instructions run `modern-web-guidance@latest`, so the guides an agent retrieves can be newer than the ones in the repo.
