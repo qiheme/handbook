@@ -25,7 +25,7 @@ standards/          One page per topic: stack, repo-contract, workflow, testing,
                     security, logging, ui, frontend-checklist, agents
 blueprints/         One page per kind of project
 skills/             Agent skills other repos install into .claude/skills/: handbook-audit (with the
-                    conformance script and its tests) and handbook-new-project
+                    conformance script and its tests), handbook-new-project and handbook-triage
 kit/                Files other repos copy. Not active in this repo
   common/           Configs, hooks, templates. *.template.md files are renamed on copy
   workflows/        ci.yml, deploy-preview.yml, release.yml
