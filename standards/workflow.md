@@ -156,3 +156,23 @@ Merging to `main` tags the merged commit, then deploys that tag. A bumped versio
 - Larger efforts are an **Epic** issue with sub-issues. Each PR links its issue.
 - Issues carry Priority, Effort and Project fields on the roadmap board where the repo is on it.
 - A **Spike** is a time-boxed question. Its output is a decision written into the issue, not code.
+
+### The MVP, epics and milestones
+
+Proposed ([D39](../decisions.md#needs-a-yes-or-no)). The [`handbook-triage`](agents.md#triaging-a-repos-work) skill applies these rules to a repo.
+
+The **MVP** (minimum viable product) is the smallest release that lets one named user finish one job.
+
+| Rule | Why |
+| --- | --- |
+| **The MVP is one sentence, in the description of a milestone named `MVP`**: who the user is and what they can finish | Without a written line, every feature is arguably in. The milestone is where the work is counted |
+| **An epic says what an issue belongs to. A milestone says which release needs it** | They answer different questions. An issue wanted later keeps its epic and has no milestone |
+| **An epic needs one outcome and at least three issues.** No "Misc" epic | An epic nobody can finish is a label |
+| **Milestones go on the issues that do the work, not on epics** | An epic counted beside its own sub-issues makes the progress bar wrong, and holds the milestone open |
+| **A built feature outside the MVP goes behind a flag**, one issue each, in the `MVP` milestone | It has to be hidden before the MVP ships, not after |
+| **Those issues sit under one epic, `Parked: decide after the MVP`**, outside the milestone. Its table records Ship or Remove for each feature, decided when the `MVP` milestone closes | Each flag is a second path to test. Without a moment to decide, it stays for good |
+| **Either decision deletes the flag** | Ship removes the check. Remove removes the code |
+| **Work not yet built is never parked** | There is nothing to hide. It is an issue with no milestone |
+| **A flag hides, it does not protect.** Server code behind a parked feature checks its own flag, and access rules stay on | A browser flag and the code behind it are in the public bundle |
+
+Flag names: [Secrets and variables](secrets.md#the-rules).

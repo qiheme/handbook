@@ -61,7 +61,7 @@ flowchart LR
 | Layer | What it is | How it is triggered | What it guarantees |
 | --- | --- | --- | --- |
 | 1. Rulebook | The repo's own `CLAUDE.md`, made from the kit template. It states the rules in full, so it works even when the agent cannot reach this handbook | Nothing to do. Claude Code loads it at the start of every session | Day-to-day work follows the standard: issue first, test first, the gates, the commit format |
-| 2. Skills | Two skills that live in this handbook and are copied into each repo: `handbook-audit` and `handbook-new-project` | Ask in plain words ("audit this repo against the handbook", "start a new web app here"), or type `/handbook-audit` or `/handbook-new-project` | An audit or a new project is one request, done the same way each time |
+| 2. Skills | Three skills that live in this handbook and are copied into each repo: `handbook-audit`, `handbook-new-project` and `handbook-triage` | Ask in plain words ("audit this repo against the handbook", "start a new web app here", "triage the issues"), or type the skill's name after a `/` | An audit, a new project or a triage is one request, done the same way each time |
 | 3. CI | [`audit.mjs`](../skills/handbook-audit/scripts/audit.mjs), the script the audit skill runs, as a step in `ci.yml` | Every pull request | A repo cannot drift from the contract without a red check |
 
 ### Auditing a repo
@@ -117,6 +117,18 @@ In an empty repository, say **"start a new project from the handbook"**, or type
 
 An empty repository has no skills yet. Either attach this handbook's repository to the session and say "follow `skills/handbook-new-project/SKILL.md` in the handbook", or install the skills first (below).
 
+### Triaging a repo's work
+
+Say **"triage this repo"**, or type `/handbook-triage`. The rules it applies are Proposed ([D39](../decisions.md#needs-a-yes-or-no)) and are on [Workflow](workflow.md#the-mvp-epics-and-milestones).
+
+| Request | What the agent does |
+| --- | --- |
+| `/handbook-triage park` | Finds built features outside the MVP. Plans one epic, with an issue for each to put it behind a flag |
+| `/handbook-triage group` | Reads the open issues. Plans which epic and milestone each belongs in, and which are duplicates or already done |
+| `/handbook-triage` | Both, park first |
+
+It shows the whole plan, with what it disagrees with, and **changes nothing on GitHub until the owner says yes**. The audit files without asking because a failed check is a fact. What belongs in an MVP is a judgement, and it is the owner's.
+
 ### Getting the skills into a repo
 
 Cloud sessions load skills only from the repository itself (`.claude/skills/`), not from a user's home folder. So the skills are copied into each repo and committed, the same way vendor skills already are:
@@ -125,14 +137,14 @@ Cloud sessions load skills only from the repository itself (`.claude/skills/`), 
 npx skills add qiheme/handbook --agent claude-code --skill '*' --copy
 ```
 
-That writes `.claude/skills/handbook-audit/` and `.claude/skills/handbook-new-project/` and records them in `skills-lock.json`. `npx skills update` refreshes them when the handbook changes. Copying the two folders by hand does the same.
+That writes `.claude/skills/handbook-audit/`, `.claude/skills/handbook-new-project/` and `.claude/skills/handbook-triage/`, and records them in `skills-lock.json`. `npx skills update` refreshes them when the handbook changes. Copying the three folders by hand does the same.
 
 Two other routes, for sessions where a repo has no skills yet:
 
 | Route | Reaches | Set up |
 | --- | --- | --- |
-| A pointer in the user-level `CLAUDE.md` | Every session, any repo, including cloud sessions (the environment's setup script writes it) | One paragraph naming this handbook and the two skills. Not done yet: it is a change to the `setup-scripts` repo |
-| Skills on the claude.ai account | Every cloud session | Upload the two skill folders once in the account's settings |
+| A pointer in the user-level `CLAUDE.md` | Every session, any repo, including cloud sessions (the environment's setup script writes it) | One paragraph naming this handbook and the three skills. Not done yet: it is a change to the `setup-scripts` repo |
+| Skills on the claude.ai account | Every cloud session | Upload the three skill folders once in the account's settings |
 
 ### Running the check in CI
 
@@ -144,7 +156,7 @@ A skill is a folder with a `SKILL.md` that an agent loads when the task matches.
 
 | Skill | Every repo? | What it holds |
 | --- | --- | --- |
-| `handbook-audit`, `handbook-new-project` | Yes | Audit a repo against this handbook; start a new one from a blueprint. They live in this repository under [`skills/`](../skills/handbook-audit/SKILL.md). See above |
+| `handbook-audit`, `handbook-new-project`, `handbook-triage` | Yes | Audit a repo against this handbook; start a new one from a blueprint; put its features and issues in order around the MVP. They live in this repository under [`skills/`](../skills/handbook-audit/SKILL.md). See above |
 | `verify` | Yes, for anything that runs | How to build, start and drive this app to prove a change works: ports, commands, how to stop it, what the sandbox cannot do. Template: [`kit/common/claude-skill-verify/SKILL.template.md`](../kit/common/claude-skill-verify/SKILL.template.md) |
 | Front-End Checklist skills, or its MCP server | Anything with an interface | How to review code and pages against the checklist. See [Front-end checklist](frontend-checklist.md#agent-review) |
 | Modern Web Guidance (Google) | Anything with an interface. Decided by the owner ([D38](../decisions.md)) | Which current platform feature to build with, its browser support and its fallback. Pinned like other vendor skills. See [Modern web platform](web-platform.md#how-agents-use-it) |
