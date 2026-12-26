@@ -139,12 +139,13 @@ These are ceilings, not targets. Tests count, because they are reviewed too.
 
 Third-party code is not on the list. Install it as a dependency instead of copying it in.
 
-Measure before you open the PR. This leaves out the lockfile, deleted files and plain moves; subtract the other exceptions yourself:
+Measure before you open the PR. This leaves out the lockfile, deleted files and plain moves; subtract the other exceptions yourself. An image or other binary file counts as a file with no lines. The command also counts a binary file that only moved, so subtract that too.
 
 ```bash
+base=origin/main  # in a stack: origin/<the branch this PR targets>
 git fetch origin
-git diff --numstat -M --diff-filter=d origin/main...HEAD -- . ':(exclude,glob)**/package-lock.json' \
-  | awk '$1 + $2 > 0 { files++; lines += $1 + $2 } END { print files + 0 " files, " lines + 0 " lines" }'
+git diff --numstat -M --diff-filter=d "$base"...HEAD -- . ':(exclude,glob)**/package-lock.json' \
+  | awk '$1 == "-" || $1 + $2 > 0 { files++; lines += $1 + $2 } END { print files + 0 " files, " lines + 0 " lines" }'
 ```
 
 **If it cannot be split**, say why under Size in the PR, and which files to read first. "It was all one task" is not a reason. Past 1,000 counted lines, an agent asks the owner before opening it.
