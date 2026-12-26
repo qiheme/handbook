@@ -4,7 +4,7 @@ Before building a front-end feature, an agent looks up how today's web platform 
 
 The [Front-end checklist](frontend-checklist.md) says what "done" means. This page says which platform feature to build it with. The two work together: the guidance tells you how to build, and the checklist reviews the result.
 
-**Status: Decided by the owner** ([D37 and D38](../decisions.md), 2026-12-18). New work follows this page. No repo has adopted it yet: see [Adoption](../adoption.md).
+**Status: Decided by the owner** ([D37 and D38](../decisions.md), 2026-12-18. D38 changed on 2026-12-26: no copy in each repo). New work follows this page. Where each repo stands: [Adoption](../adoption.md).
 
 ## Why
 
@@ -42,11 +42,16 @@ Each repo with an interface states the policy in its `CLAUDE.md`, in one line, s
 
 ## How agents use it
 
-**Decided by the owner ([D38](../decisions.md)).** Every repo with an interface installs the skill and pins it, like any other vendor skill ([Agents](agents.md#skills)):
+**Decided by the owner ([D38](../decisions.md)).** The guidance is not copied into repos. An agent gets it one of two ways:
 
-```bash
-npx skills add GoogleChrome/modern-web-guidance --agent claude-code --copy
-```
+| Route | Use it when | How |
+| --- | --- | --- |
+| The Modern Web Guidance plugin on the owner's Claude account | The session lists a `modern-web-guidance` skill | The skill loads by itself when the task matches |
+| The CLI | The session has no such skill, for example another agent or another person's machine | `npx -y modern-web-guidance@latest search "<what you are building>"`, then `npx -y modern-web-guidance@latest retrieve "<id>"` |
+
+Each repo with an interface says so in its `CLAUDE.md`, next to the browser-support policy. The kit's [`CLAUDE.template.md`](../kit/common/CLAUDE.template.md) has the line.
+
+**Why no copy:** it is 218 files (2.2 MB) in every repo, and the skill already runs the CLI at `@latest`, so a pinned copy does not pin the guides an agent reads. Tailwind also scans the files, and their example class names ended up in the production CSS. **The cost:** an agent without the plugin has to follow the line in `CLAUDE.md`, because no skill prompts it.
 
 On a pull request that adds or changes UI:
 
@@ -110,8 +115,17 @@ On a pull request that adds or changes UI:
 | Inline the critical CSS in `<head>` and load the rest later | Not done by hand | Astro and Vite already order and split CSS. Splitting it by hand is upkeep that breaks quietly whenever a page changes |
 | Polyfill Newly available features, such as Popover and Invoker Commands | Only where a feature is actually used, and loaded only when feature detection fails | A polyfill is a dependency. One that always loads costs every visitor bytes that most browsers do not need |
 
+## Where Cobalt stands
+
+Checked on 2026-12-22 against Cobalt's `main`.
+
+| Rule | Cobalt | Tracked in |
+| --- | --- | --- |
+| `color-scheme` for each theme | Not declared. Until it is, each app declares it | [cobalt#59](https://github.com/Q-Labs/cobalt/issues/59) |
+| Forced-colours mode | A focused Input cannot be told apart from an unfocused one | [cobalt#59](https://github.com/Q-Labs/cobalt/issues/59) |
+| No `@import` in the CSS the browser receives | The token file `@import`s Google Fonts | [cobalt#59](https://github.com/Q-Labs/cobalt/issues/59) |
+| A modal is a `<dialog>` | No released Modal. The one in review is a custom `div` | [cobalt#60](https://github.com/Q-Labs/cobalt/issues/60) |
+
 ## Not verified
 
-- **Whether Cobalt already follows the theme rules** (`color-scheme`, forced colours, no shadow-only state). The Cobalt repo was not checked when this page was written.
-- **How Cobalt loads its fonts.** The kit notes that Cobalt's token file `@import`s them. If it reaches the browser as a runtime `@import` of a font stylesheet, it breaks the no-`@import` rule above. Check it in Cobalt.
-- **The skill install in a repo.** The `npx skills add` command comes from the package's README. It has not been run in any repo yet.
+- **The plugin in every kind of session.** It loaded in cloud sessions on 2026-12-26. The terminal was not checked.

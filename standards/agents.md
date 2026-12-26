@@ -119,7 +119,7 @@ An empty repository has no skills yet. Either attach this handbook's repository 
 
 ### Getting the skills into a repo
 
-Cloud sessions load skills only from the repository itself (`.claude/skills/`), not from a user's home folder. So the skills are copied into each repo and committed, the same way vendor skills already are:
+Cloud sessions load skills from the repository itself (`.claude/skills/`) and from the owner's Claude account, not from a user's home folder. CI and other people have only the repository. So the handbook skills are copied into each repo and committed, the same way vendor skills already are:
 
 ```bash
 npx skills add qiheme/handbook --agent claude-code --skill '*' --copy
@@ -147,7 +147,7 @@ A skill is a folder with a `SKILL.md` that an agent loads when the task matches.
 | `handbook-audit`, `handbook-new-project` | Yes | Audit a repo against this handbook; start a new one from a blueprint. They live in this repository under [`skills/`](../skills/handbook-audit/SKILL.md). See above |
 | `verify` | Yes, for anything that runs | How to build, start and drive this app to prove a change works: ports, commands, how to stop it, what the sandbox cannot do. Template: [`kit/common/claude-skill-verify/SKILL.template.md`](../kit/common/claude-skill-verify/SKILL.template.md) |
 | Front-End Checklist skills, or its MCP server | Anything with an interface | How to review code and pages against the checklist. See [Front-end checklist](frontend-checklist.md#agent-review) |
-| Modern Web Guidance (Google) | Anything with an interface. Decided by the owner ([D38](../decisions.md)) | Which current platform feature to build with, its browser support and its fallback. Pinned like other vendor skills. See [Modern web platform](web-platform.md#how-agents-use-it) |
+| Modern Web Guidance (Google) | Anything with an interface. Decided by the owner ([D38](../decisions.md)) | Which current platform feature to build with, its browser support and its fallback. Not copied into the repo: it comes from the account plugin or the CLI. See [Modern web platform](web-platform.md#how-agents-use-it) |
 | Vendor skills (for example Supabase's) | Where relevant | Pinned in a lock file. **The repo's own conventions win** where they differ, and `CLAUDE.md` says which |
 | Task skills | As needed | A recurring, multi-step job specific to the repo |
 
