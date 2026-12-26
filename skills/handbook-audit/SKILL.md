@@ -141,7 +141,7 @@ Finish by listing what you did: the parent's number, each issue created, reused,
 
 Only when asked. Follow this repo's own workflow for every change: an issue first, test first, the repo's commit format, a pull request. The issues from step 7 are the issues to work from; each pull request says `Closes #<n>` for the findings it fixes.
 
-1. Small mechanical findings can share one pull request. Each still closes its own issue.
+1. Small mechanical findings can share one pull request, up to the size limit: 400 changed lines in 20 files (`standards/workflow.md`, "Keep it reviewable"). Each still closes its own issue. A formatting pass is always its own pull request.
 2. Start with the mechanical gaps. Copy files from the handbook's `kit/` (read `kit/README.md` for what goes where) rather than writing them from memory. Fill in every placeholder.
 3. Re-run the script after each change. The gap is closed when its line is gone.
 4. Where the repo should stay different, do not "fix" it. That is the owner's decision: ask, then add a row to the Deviations table in its `CLAUDE.md` with the rule id in backticks and the owner's reason. Never write a reason on the owner's behalf to make a check pass.

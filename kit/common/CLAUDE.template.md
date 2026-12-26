@@ -100,6 +100,7 @@ Coverage is a hard floor: **100% lines, branches, functions and statements.**
 
 - **Conventional commits**: `type(scope): description (#issue)`. Types: `feat`, `fix`, `test`, `refactor`, `docs`, `chore`, `ci`.
 - The PR title is conventional too. The PR body follows `.github/pull_request_template.md`, including **evidence it works at runtime**: what you ran and what you saw. Green CI is not evidence.
+- **Keep the PR reviewable: at most 400 changed lines, added plus deleted, in at most 20 files.** Tests count. Lockfiles, generated files, whole-file deletions, plain moves and unchanged kit files do not. Formatting goes in its own PR. Plan the split in the issue, and branch each PR from `main` when you can. If it cannot be split, say why under Size in the PR; past 1,000 counted lines, ask the owner first. How to measure, split and merge a stack: [Workflow](https://qiheme.github.io/handbook/#/standards/workflow).
 - <if a deployed app> **Bump the version** in a user-facing PR: `npm version <patch|minor|major> --no-git-tag-version`. Every merge is tagged (`v<version>`, or `v<version>+<n>` without a bump) and production deploys that tag.
 - **Docs parity.** A PR that changes behaviour, structure, setup or conventions updates `README.md` (and `docs/architecture.md`) in the same PR.
 - **No new dependency without discussion.** Open an issue first.

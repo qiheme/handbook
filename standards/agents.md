@@ -45,7 +45,8 @@ These are in the template. They are the same in every repo.
 9. **No schema changes through a dashboard or an MCP tool.** Migrations go in the PR.
 10. **Never put a secret in a file, a commit or the chat.**
 11. **Review UI changes against the [Front-end checklist](frontend-checklist.md).** Fix Critical and High findings the PR introduced; file the rest.
-12. **Say what you did not do.** Skipped steps, failing tests and unverified claims are reported, not hidden.
+12. **Keep every PR [a reviewable size](workflow.md#keep-it-reviewable):** 400 changed lines in 20 files at most. Plan the split before writing code. If the work grows past the limit, stop and split it.
+13. **Say what you did not do.** Skipped steps, failing tests and unverified claims are reported, not hidden.
 
 ## How an agent meets the handbook
 
