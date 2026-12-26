@@ -4,7 +4,7 @@ Before building a front-end feature, an agent looks up how today's web platform 
 
 The [Front-end checklist](frontend-checklist.md) says what "done" means. This page says which platform feature to build it with. The two work together: the guidance tells you how to build, and the checklist reviews the result.
 
-**Status: Decided by the owner** ([D37 and D38](../decisions.md), 2026-12-18). New work follows this page. Where each repo stands: [Adoption](../adoption.md).
+**Status: Decided by the owner** ([D37 and D38](../decisions.md), 2026-12-18. D38 changed on 2026-12-26: no copy in each repo). New work follows this page. Where each repo stands: [Adoption](../adoption.md).
 
 ## Why
 
@@ -42,18 +42,16 @@ Each repo with an interface states the policy in its `CLAUDE.md`, in one line, s
 
 ## How agents use it
 
-**Decided by the owner ([D38](../decisions.md)).** Every repo with an interface installs the skill and pins it, like any other vendor skill ([Agents](agents.md#skills)):
+**Decided by the owner ([D38](../decisions.md)).** The guidance is not copied into repos. An agent gets it one of two ways:
 
-```bash
-npx skills add GoogleChrome/modern-web-guidance --agent claude-code --skill modern-web-guidance --copy
-```
-
-Keep `--skill`: without it the command also installs `chrome-extensions`. The install adds about 220 files (2.2 MB) to `.claude/skills/modern-web-guidance/` and pins them in `skills-lock.json`. Then keep the repo's own tools away from those files:
-
-| If the repo has | Do | Why |
+| Route | Use it when | How |
 | --- | --- | --- |
-| Tailwind v4 | Add `@source not '../../.claude';` to the CSS entry, after its `@import` lines. The path is relative to that file. The kit's [`app.css`](../kit/ui/app.css) has it | Tailwind reads every file git does not ignore. The guides are full of example markup, so their class names end up in the production CSS. With the line, the CSS is the same size as without the skill (checked in three builds on 2026-12-22) |
-| Prettier | Add `.claude/skills/modern-web-guidance/` and `skills-lock.json` to `.prettierignore` | The files are vendored. Formatting them makes every later update a conflict |
+| The Modern Web Guidance plugin on the owner's Claude account | The session lists a `modern-web-guidance` skill | The skill loads by itself when the task matches |
+| The CLI | The session has no such skill, for example another agent or another person's machine | `npx -y modern-web-guidance@latest search "<what you are building>"`, then `npx -y modern-web-guidance@latest retrieve "<id>"` |
+
+Each repo with an interface says so in its `CLAUDE.md`, next to the browser-support policy. The kit's [`CLAUDE.template.md`](../kit/common/CLAUDE.template.md) has the line.
+
+**Why no copy:** it is 218 files (2.2 MB) in every repo, and the skill already runs the CLI at `@latest`, so a pinned copy does not pin the guides an agent reads. Tailwind also scans the files, and their example class names ended up in the production CSS. **The cost:** an agent without the plugin has to follow the line in `CLAUDE.md`, because no skill prompts it.
 
 On a pull request that adds or changes UI:
 
@@ -130,5 +128,4 @@ Checked on 2026-12-22 against Cobalt's `main`.
 
 ## Not verified
 
-- **`npx skills update` on the pinned skill.** The install was run in seven repos. An update has not been.
-- **The pin and the CLI can drift.** The skill's files are pinned, but its instructions run `modern-web-guidance@latest`, so the guides an agent retrieves can be newer than the ones in the repo.
+- **The plugin in every kind of session.** It loaded in cloud sessions on 2026-12-26. The terminal was not checked.
