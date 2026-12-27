@@ -58,7 +58,7 @@ export default defineConfig([
     files: ['src/lib/log.ts', 'supabase/functions/_shared/log.ts'],
     rules: { 'no-console': 'off' },
   },
-  // Web projects (D27): every export in src/ has a JSDoc comment, with no
+  // Web projects and libraries (D27): every export in src/ has a JSDoc comment, with no
   // types in it (TypeScript owns them). Tests, stories and test setup are
   // exempt. Other blueprints may delete this block.
   {
