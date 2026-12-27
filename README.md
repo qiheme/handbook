@@ -24,6 +24,7 @@ One standard for how Cloud 12Nine and Q-Labs projects are built: the stack, the 
 | Pick the right web platform feature, and which browsers to support | [Modern web platform](standards/web-platform.md) |
 | Set up an agent or a cloud session | [Agents](standards/agents.md) |
 | Have an agent audit a repo, or start a new one | [How an agent meets the handbook](standards/agents.md#how-an-agent-meets-the-handbook) |
+| Cut to an MVP, and sort issues into epics and milestones | [Triaging a repo's work](standards/agents.md#triaging-a-repos-work) |
 | Bring an existing repo up to standard | [Adoption](adoption.md) |
 | See what is still undecided | [Decisions](decisions.md) |
 
@@ -81,7 +82,7 @@ Details, reasons and status for each row: [The stack](standards/stack.md).
 standards/    The rules. One page per topic.
 blueprints/   One page per kind of project: what to use and how to set it up.
 kit/          Files to copy into a repo: workflows, hooks, configs, templates.
-skills/       Agent skills: audit a repo against the handbook; start a new project from it.
+skills/       Agent skills: audit a repo against the handbook; start a new project from it; triage a repo's work.
 adoption.md   Where each existing repo stands, and the order to fix them in.
 decisions.md  Every choice that still needs a yes or no.
 CLAUDE.md     Rules for agents (and people) changing this handbook.
