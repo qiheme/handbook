@@ -70,7 +70,7 @@ Libraries hold the strictest form of the [workflow](../standards/workflow.md).
 | **Components are presentational where possible**: no hooks, state or browser APIs unless the component needs them | They then render to plain HTML in Astro with no JavaScript |
 | **Every variant prop is exercised in a test, and has a story** | |
 | **Every PR that changes behaviour, API or tokens includes a changeset** | No changeset, no release |
-| **Removing or renaming an export or a token is a major version** | Consumers break otherwise |
+| **A breaking change is announced, and from 1.0.0 it is a last resort.** See [Breaking changes](#breaking-changes) | Consumers upgrade late, or not at all, when upgrades hurt |
 | **Ship a full stylesheet and per-component entry points** | Apps choose between one import and the smallest bundle |
 | **Never hand-edit generated sections** of the README or the export map | A workflow rewrites them |
 
@@ -78,9 +78,29 @@ Libraries hold the strictest form of the [workflow](../standards/workflow.md).
 
 | Bump | When |
 | --- | --- |
-| patch | Bug fixes, internal refactors with no API change |
-| minor | New components or props, backwards-compatible additions |
-| major | Removed or renamed exports, breaking prop changes, token renames |
+| patch | Bug fixes and internal refactors. An app sees no change apart from the bug being gone |
+| minor | New components or props, and any visible style change, accessibility fixes included. In beta (0.x), breaking changes too |
+| major | Breaking changes, from 1.0.0 on |
+
+### Breaking changes
+
+Decided by the owner ([D41](../decisions.md)).
+
+**A change is breaking if an app that upgrades without changing its own code stops compiling, loses a function, or needs layout fixes.** Removed or renamed exports, props and tokens are breaking. So is a new default that hides or moves something people use.
+
+**A library is in beta until 1.0.0.** Its design is still settling, so breaking changes are fine as long as they are announced. From 1.0.0 the rules get strict. A beta library says so in its README.
+
+| | Beta (0.x) | From 1.0.0 |
+| --- | --- | --- |
+| Is a breaking change allowed? | Yes, when it makes the library better | Only when a new prop with the old default cannot do the job |
+| Version bump | Minor | Major |
+| Changelog entry | Starts with "Breaking:", says who is affected and what to change | The same |
+| Removing an export, prop or token | Allowed at once | Mark it `@deprecated`, name its replacement, and keep it for at least one minor release first |
+
+Two rules hold in both stages:
+
+1. **A breaking change is never a patch.** `^` ranges install patches without asking. In beta they do not cross a minor version, so an app has to choose the upgrade.
+2. **A visible style change is at least a minor, even when it fixes accessibility.** Colours, sizes and breakpoints can upset an app's own layout.
 
 ## Release pipeline
 
