@@ -118,7 +118,7 @@ An app that shows its own changelog to users also keeps a changelog entry per ve
 
 ### Libraries
 
-Changesets. Every PR that changes behaviour, API or tokens adds a changeset (`npx changeset`). Merging opens a "Version Packages" PR. Merging that publishes to GitHub Packages. See [Library](../blueprints/library.md).
+Changesets. Every PR that changes shipped files bumps the version itself: `npx changeset`, then the script that applies it. CI fails a PR whose version is missing or already taken. Merging publishes to GitHub Packages. There is no separate version PR. See [Library](../blueprints/library.md).
 
 ## The migrations job
 
