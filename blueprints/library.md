@@ -33,7 +33,7 @@ src/
   provider/      Injects tokens, sets data-theme
   index.ts       The public surface
 scripts/         Export-map generation, CSS bundling
-.changeset/      Pending version notes
+.changeset/      Changesets configuration. Notes are applied in the PR, so none are left here
 .storybook/
 examples/        A runnable consumer that proves the package works when installed
 ```
@@ -71,7 +71,7 @@ Libraries hold the strictest form of the [workflow](../standards/workflow.md).
 | **Dark is the default; light is `[data-theme="light"]`** | |
 | **Components are presentational where possible**: no hooks, state or browser APIs unless the component needs them | They then render to plain HTML in Astro with no JavaScript |
 | **Every variant prop is exercised in a test, and has a story** | |
-| **Every PR that changes behaviour, API or tokens includes a changeset** | No changeset, no release |
+| **Every PR that changes shipped files bumps the version itself**, with Changesets. CI compares it with the base branch | Merging publishes, so a PR without a bump would ship nothing |
 | **A breaking change is announced, and from 1.0.0 it is a last resort.** See [Breaking changes](#breaking-changes) | Consumers upgrade late, or not at all, when upgrades hurt |
 | **Ship a full stylesheet and per-component entry points** | Apps choose between one import and the smallest bundle |
 | **Never hand-edit generated sections** of the README or the export map | A workflow rewrites them |
@@ -108,14 +108,16 @@ Two rules hold in both stages:
 
 ```mermaid
 flowchart LR
-    pr["PR with<br/>.changeset/*.md"] --> main["Merge to main"]
-    main --> vp["Workflow opens or updates<br/>'Version Packages' PR<br/><i>bumps version, writes CHANGELOG</i>"]
-    vp --> merge2["Merge that PR"]
-    merge2 --> pub["Workflow builds and publishes<br/>to GitHub Packages"]
+    pr["PR bumps its own version<br/><i>npx changeset, then apply it:<br/>package.json, CHANGELOG</i>"] --> check{"Version check<br/>in CI"}
+    check -->|"missing or taken"| pr
+    check -->|"newer than main"| main["Merge to main"]
+    main --> pub["Workflow publishes to GitHub Packages,<br/>tags it, creates the GitHub Release"]
     main --> sb["Storybook rebuilt<br/>and deployed to Pages"]
 ```
 
-CI on every PR: typecheck, tests with coverage, the library build, and the Storybook build. A broken Storybook fails the PR.
+There is no separate version PR. In use (one repo): `cobalt`. A PR that ships nothing (docs, CI, tests, stories) keeps the version, and merging it publishes nothing. When another release merges first, the version is taken: merge `main` and bump again.
+
+CI on every PR: the version check, typecheck, tests with coverage, the library build, and the Storybook build. A broken Storybook fails the PR.
 
 ## Consuming a library
 
