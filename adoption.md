@@ -48,7 +48,7 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | Migrations in CI and on release | 🟡 CI only | 🟢 both | 🔴 applied by hand | — | — | — |
 | [Front-End Checklist](standards/frontend-checklist.md): audited, `quality.spec.ts` in CI | 🔴 not audited | 🔴 not audited | 🔴 not audited | 🔴 not audited | 🔴 not audited | 🟢 audited in [portfolio#32](https://github.com/qiheme/portfolio/pull/32); `quality.spec.ts` in CI |
 | Storybook builds in CI, a story per component (D26. `Travel-OS` checked on 2026-11-27) | not checked | not checked | 🔴 no Storybook, no story file | — static site | 🟡 Storybook 8 | — static site |
-| JSDoc on every export, `eslint-plugin-jsdoc` in the lint (D27. `Travel-OS` checked on 2026-11-27) | not checked | not checked | 🔴 plugin not in the lint | not checked | not checked | 🟢 |
+| JSDoc on every export, `eslint-plugin-jsdoc` in the lint (D27. `Travel-OS` checked on 2026-11-27, `cobalt` on 2026-12-27) | not checked | not checked | 🔴 plugin not in the lint | not checked | 🔴 5 of 138 exports ([#75](https://github.com/Q-Labs/cobalt/issues/75)) | 🟢 |
 | `CLAUDE.md` | 🟢 | 🟢 | 🟢 | 🔴 | 🟢 | 🟢 |
 | [Architecture](standards/architecture.md) documents (D22. Checked on 2026-11-27 for the two repos marked; the rest not checked) | not checked | not checked | 🟢 | not checked | 🔴 no `docs/` folder | not checked |
 | [Logging](standards/logging.md): one logger module, no `console` call outside it (D29. Checked on 2026-12-02 for the two repos marked; the rest not checked) | not checked | not checked | 🔴 tagged `console` lines in five places; no logger module | not checked | 🟢 logs nothing | 🟢 logs nothing |
@@ -59,6 +59,7 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | Performance: bundle-size check in CI, Lighthouse CI on previews (O8) | 🔴 | 🔴 | 🔴 | 🔴 | — | 🔴 |
 | [Modern web platform](standards/web-platform.md): browser-support and Modern Web Guidance line in `CLAUDE.md`, no copy of the skill (D37, D38. Checked on 2026-12-26. The page's rules for existing code were checked in `cobalt` only) | 🟡 PR open | 🟡 PR open | 🟡 PR open | 🟡 PR open | 🟡 PR open; [#59](https://github.com/Q-Labs/cobalt/issues/59) and [#60](https://github.com/Q-Labs/cobalt/issues/60) track the rules it does not meet | 🟡 PR open |
 | [PR size limit](standards/workflow.md#keep-it-reviewable) in `CLAUDE.md`, the PR template and CI (D40. New rule; no repo checked yet) | not checked | not checked | not checked | not checked | not checked | not checked |
+| [Breaking changes](blueprints/library.md#breaking-changes) rule in `CLAUDE.md`, and a beta note in the README before 1.0.0 (D41. Libraries only) | — | — | — | — | 🟢 | — |
 | Agent pointer files, not copies | 🟡 none | 🔴 a copy | 🔴 a copy | 🔴 none | 🔴 a copy | 🟢 |
 | `verify` skill | 🟢 | 🔴 | 🔴 | 🔴 | 🔴 | 🟢 |
 | Issue forms + PR template | 🟢 | 🟡 forms only | 🔴 | 🔴 | 🟡 PR template only | 🟢 |

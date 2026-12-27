@@ -13,6 +13,7 @@ For code that other repos install: a component library, design tokens, shared ut
 | Styles (UI libraries) | CSS Modules. Every value is a design token | In use (one repo) |
 | Unit tests | Vitest + Testing Library + user-event, jsdom, 100% | In use (one repo) |
 | Explorer and visual review | Storybook, with `play` functions as interaction tests | In use (one repo) |
+| Code documentation | JSDoc on every export in `src/`, enforced by `eslint-plugin-jsdoc` | Decided by the owner ([D27](../decisions.md)). The reference repo has it on few exports so far |
 | Lint | ESLint flat config | Proposed. The reference repo has no linter yet |
 | Versioning | Changesets | In use (one repo) |
 | Registry | GitHub Packages, scope `@q-labs` | In use (one repo) |
@@ -32,7 +33,7 @@ src/
   provider/      Injects tokens, sets data-theme
   index.ts       The public surface
 scripts/         Export-map generation, CSS bundling
-.changeset/      Pending version notes
+.changeset/      Changesets configuration. Notes are applied in the PR, so none are left here
 .storybook/
 examples/        A runnable consumer that proves the package works when installed
 ```
@@ -66,11 +67,12 @@ Libraries hold the strictest form of the [workflow](../standards/workflow.md).
 | --- | --- |
 | **CSS Modules only.** No Tailwind, no inline styles, no CSS-in-JS | A library must not force a styling tool on the apps that use it |
 | **Tokens only.** `var(--accent-default)`, never `#2563EB` | Themes work by swapping tokens |
+| **Every export has a JSDoc comment**: what it does, and why when that is not obvious. No types in it | The comments ship in the type declarations, so every app sees them on hover |
 | **Dark is the default; light is `[data-theme="light"]`** | |
 | **Components are presentational where possible**: no hooks, state or browser APIs unless the component needs them | They then render to plain HTML in Astro with no JavaScript |
 | **Every variant prop is exercised in a test, and has a story** | |
-| **Every PR that changes behaviour, API or tokens includes a changeset** | No changeset, no release |
-| **Removing or renaming an export or a token is a major version** | Consumers break otherwise |
+| **Every PR that changes shipped files bumps the version itself**, with Changesets. CI compares it with the base branch | Merging publishes, so a PR without a bump would ship nothing |
+| **A breaking change is announced, and from 1.0.0 it is a last resort.** See [Breaking changes](#breaking-changes) | Consumers upgrade late, or not at all, when upgrades hurt |
 | **Ship a full stylesheet and per-component entry points** | Apps choose between one import and the smallest bundle |
 | **Never hand-edit generated sections** of the README or the export map | A workflow rewrites them |
 
@@ -78,22 +80,44 @@ Libraries hold the strictest form of the [workflow](../standards/workflow.md).
 
 | Bump | When |
 | --- | --- |
-| patch | Bug fixes, internal refactors with no API change |
-| minor | New components or props, backwards-compatible additions |
-| major | Removed or renamed exports, breaking prop changes, token renames |
+| patch | Bug fixes and internal refactors. An app sees no change apart from the bug being gone |
+| minor | New components or props, and any visible style change, accessibility fixes included. In beta (0.x), breaking changes too |
+| major | Breaking changes, from 1.0.0 on |
+
+### Breaking changes
+
+Decided by the owner ([D41](../decisions.md)).
+
+**A change is breaking if an app that upgrades without changing its own code stops compiling, loses a function, or needs layout fixes.** Removed or renamed exports, props and tokens are breaking. So is a new default that hides or moves something people use.
+
+**A library is in beta until 1.0.0.** Its design is still settling, so breaking changes are fine as long as they are announced. From 1.0.0 the rules get strict. A beta library says so in its README.
+
+| | Beta (0.x) | From 1.0.0 |
+| --- | --- | --- |
+| Is a breaking change allowed? | Yes, when it makes the library better | Only when a new prop with the old default cannot do the job |
+| Version bump | Minor | Major |
+| Changelog entry | Starts with "Breaking:", says who is affected and what to change | The same |
+| Removing an export, prop or token | Allowed at once | Mark it `@deprecated`, name its replacement, and keep it for at least one minor release first |
+
+Two rules hold in both stages:
+
+1. **A breaking change is never a patch.** `^` ranges install patches without asking. In beta they do not cross a minor version, so an app has to choose the upgrade.
+2. **A visible style change is at least a minor, even when it fixes accessibility.** Colours, sizes and breakpoints can upset an app's own layout.
 
 ## Release pipeline
 
 ```mermaid
 flowchart LR
-    pr["PR with<br/>.changeset/*.md"] --> main["Merge to main"]
-    main --> vp["Workflow opens or updates<br/>'Version Packages' PR<br/><i>bumps version, writes CHANGELOG</i>"]
-    vp --> merge2["Merge that PR"]
-    merge2 --> pub["Workflow builds and publishes<br/>to GitHub Packages"]
+    pr["PR bumps its own version<br/><i>npx changeset, then apply it:<br/>package.json, CHANGELOG</i>"] --> check{"Version check<br/>in CI"}
+    check -->|"missing or taken"| pr
+    check -->|"newer than main"| main["Merge to main"]
+    main --> pub["Workflow publishes to GitHub Packages,<br/>tags it, creates the GitHub Release"]
     main --> sb["Storybook rebuilt<br/>and deployed to Pages"]
 ```
 
-CI on every PR: typecheck, tests with coverage, the library build, and the Storybook build. A broken Storybook fails the PR.
+There is no separate version PR. In use (one repo): `cobalt`. A PR that ships nothing (docs, CI, tests, stories) keeps the version, and merging it publishes nothing. When another release merges first, the version is taken: merge `main` and bump again.
+
+CI on every PR: the version check, typecheck, tests with coverage, the library build, and the Storybook build. A broken Storybook fails the PR.
 
 ## Consuming a library
 

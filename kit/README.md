@@ -21,7 +21,7 @@ Copy, then read each file once. The comments say what to delete and what to fill
 | [`common/.gitignore`](common/.gitignore) | `.gitignore` | Node repos | Add repo-specific entries |
 | [`common/.env.example`](common/.env.example) | `.env.example` | Repos that read environment variables | List every variable the app reads |
 | [`common/package.scripts.json`](common/package.scripts.json) | merged into `package.json` | Node repos | Adjust `dev`, `build`, `preview`, `typecheck` for the framework. Static sites: delete the two Storybook scripts |
-| [`common/eslint.config.js`](common/eslint.config.js) | `eslint.config.js` | Node repos | Add the TanStack plugins if used. Outside web projects, the JSDoc block may be deleted |
+| [`common/eslint.config.js`](common/eslint.config.js) | `eslint.config.js` | Node repos | Add the TanStack plugins if used. Outside web projects and libraries, the JSDoc block may be deleted |
 | [`common/.prettierrc.json`](common/.prettierrc.json) | `.prettierrc.json` | Node repos (D4) | Nothing |
 | [`common/vitest.config.ts`](common/vitest.config.ts) | `vitest.config.ts` | Node repos | Set the environment. Give every exclusion a reason. Static sites: narrow coverage `include` to `src/lib/**`. Tools under `scripts/<tool>/` and Edge Function handlers under `supabase/functions/` are already discovered and covered, except their thin entry points |
 | [`common/playwright.config.ts`](common/playwright.config.ts) | `playwright.config.ts` | Anything with pages | Static sites: set `testDir` to `tests/e2e` |
