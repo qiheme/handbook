@@ -58,6 +58,7 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | End-to-end in WebKit as well as Chromium (O7. Public sites only) | — app | — app | — app | not checked | — | 🟢 |
 | Performance: bundle-size check in CI, Lighthouse CI on previews (O8) | 🔴 | 🔴 | 🔴 | 🔴 | — | 🔴 |
 | [Modern web platform](standards/web-platform.md): browser-support and Modern Web Guidance line in `CLAUDE.md`, no copy of the skill (D37, D38. Checked on 2026-12-26. The page's rules for existing code were checked in `cobalt` only) | 🟡 PR open | 🟡 PR open | 🟡 PR open | 🟡 PR open | 🟡 PR open; [#59](https://github.com/Q-Labs/cobalt/issues/59) and [#60](https://github.com/Q-Labs/cobalt/issues/60) track the rules it does not meet | 🟡 PR open |
+| [PR size limit](standards/workflow.md#keep-it-reviewable) in `CLAUDE.md` and the PR template (D40. New rule; no repo checked yet) | not checked | not checked | not checked | not checked | not checked | not checked |
 | Agent pointer files, not copies | 🟡 none | 🔴 a copy | 🔴 a copy | 🔴 none | 🔴 a copy | 🟢 |
 | `verify` skill | 🟢 | 🔴 | 🔴 | 🔴 | 🔴 | 🟢 |
 | Issue forms + PR template | 🟢 | 🟡 forms only | 🔴 | 🔴 | 🟡 PR template only | 🟢 |

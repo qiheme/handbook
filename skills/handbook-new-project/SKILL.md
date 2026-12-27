@@ -97,7 +97,7 @@ The sections and their order are in `standards/repo-contract.md`. Write what is 
 
 ## Step 8: commit and open the pull request
 
-Conventional commits that refer to the issue. In the pull request, say what you ran and what you saw, and list:
+Conventional commits that refer to the issue. Put files copied unchanged from the kit in a commit of their own: they do not count toward the size limit of 400 changed lines in 20 files (`standards/workflow.md`, "Keep it reviewable"). If the rest is over it, split it. In the pull request, say what you ran and what you saw, and list:
 
 - What was **not** done, and why.
 - **What only the owner can do**, as a checklist. While D36 is Proposed, also offer to file each item as its own issue, labelled `owner-action` and assigned to the owner, as `standards/workflow.md` ("Owner actions") describes; file them if the owner says yes or D36 has been decided. These are settings outside the repo, listed in `kit/README.md` under "One-time setup outside the repo": the Actions secrets and variables, the `production` environment, branch protection, Issue Types, the Netlify project with builds stopped, the Supabase project.

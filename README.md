@@ -70,7 +70,7 @@ Something else (mobile, browser extension, docs)? See [Not built yet](blueprints
 | Git hooks | husky: lint staged files on commit, typecheck and coverage on push |
 | CI/CD | GitHub Actions builds. Netlify hosts. Netlify never builds |
 | Releases | Every merge tagged, production deployed from the tag. Version bumped in the PR. Libraries use Changesets |
-| Workflow | Issue first, test first (red, green, refactor), conventional commits |
+| Workflow | Issue first, test first (red, green, refactor), pull requests of 400 lines at most, conventional commits |
 | Agents | `CLAUDE.md` is the rulebook in every repo |
 
 Details, reasons and status for each row: [The stack](standards/stack.md).

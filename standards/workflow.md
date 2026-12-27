@@ -122,6 +122,56 @@ One repo writes the issue first, as `feat(#7): add wizard`. That is an accepted 
 - **Version bump** in the PR when the repo is a deployed app and the change is user-facing. See [CI/CD](ci-cd.md#releases).
 - **Docs** updated in the same PR when behaviour, structure, setup or conventions change.
 - Open it ready for review, not as a draft, unless you are asking for early feedback.
+- **Size:** 400 changed lines and 20 files at most. See [Keep it reviewable](#keep-it-reviewable).
+
+### Keep it reviewable
+
+**A pull request changes at most 400 lines, added plus deleted, in at most 20 files.** Decided by the owner ([D40](../decisions.md)). A reviewer finds fewer defects past about 400 lines ([SmartBear's study at Cisco](https://smartbear.com/learn/code-review/best-practices-for-peer-code-review)), and a change spread over many files is harder to follow than the same change in one ([Google's guide](https://google.github.io/eng-practices/review/developer/small-cls.html)). A pull request nobody can read gets approved, not reviewed.
+
+These are ceilings, not targets. Tests count, because they are reviewed too.
+
+| Does not count | Condition |
+| --- | --- |
+| Lockfiles and generated files (types, snapshots) | A command produced them. The PR names it |
+| Whole files deleted, and files moved with no edits | None |
+| Files copied from the [kit](../kit/README.md) | Unchanged, in a commit of their own. Lines you edit count |
+| Formatting | Alone in its own PR, made by the formatter. The PR names the command, so a reviewer can run it again |
+
+Third-party code is not on the list. Install it as a dependency instead of copying it in.
+
+Measure before you open the PR. This leaves out the lockfile, deleted files and plain moves; subtract the other exceptions yourself. An image or other binary file counts as a file with no lines. The command also counts a binary file that only moved, so subtract that too.
+
+```bash
+base=origin/main  # in a stack: origin/<the branch this PR targets>
+git fetch origin
+git diff --numstat -M --diff-filter=d "$base"...HEAD -- . ':(exclude,glob)**/package-lock.json' \
+  | awk '$1 == "-" || $1 + $2 > 0 { files++; lines += $1 + $2 } END { print files + 0 " files, " lines + 0 " lines" }'
+```
+
+**If it cannot be split**, say why under Size in the PR, and which files to read first. "It was all one task" is not a reason. Past 1,000 counted lines, an agent asks the owner before opening it.
+
+#### How to split
+
+Plan the split in the issue, before writing code. If the work will not fit one PR, give the issue sub-issues, one PR each.
+
+1. **Separate the kinds of change.** A refactor, a dependency upgrade and a formatting pass each get their own PR, before the feature that needs them.
+2. **Then cut the feature into slices** that each do one thing and can merge alone: the migration, the pure logic with its tests, the screen.
+3. **Every PR leaves `main` working**, with its own tests and docs. A slice users should not see yet goes behind a flag.
+4. **Branch each PR from `main` when you can.** PRs that do not depend on each other merge in any order.
+
+#### When one PR needs another
+
+A stack is a chain of PRs where each one targets the branch of the one below it. Use one only when the second PR cannot work without the first. Stacks go wrong at the merge: a PR can land in an old branch instead of `main`, and a squash merge makes the next PR conflict.
+
+Use [GitHub's stacked pull requests](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs), made with the `gh stack` extension. GitHub then merges from the bottom up, and retargets and rebases what is left. Not yet run in one of our repos.
+
+If the PRs are only based on each other's branches, with no GitHub stack, merge one at a time:
+
+1. Say the merge order at the top of every PR in the chain.
+2. Squash merge the bottom PR, the one that targets `main`.
+3. Change the next PR's base to `main`.
+4. Merge `main` into its branch and resolve the conflicts. Its diff must now show only its own change.
+5. Wait for CI, check that the base says `main`, then merge. Repeat from step 3.
 
 ### Before you ask for review
 
@@ -132,6 +182,7 @@ One repo writes the issue first, as `feat(#7): add wizard`. That is an accepted 
 | Tests and coverage | `npm run test:coverage` |
 | Build | `npm run build` |
 | End-to-end, if the repo has it | `npm run test:e2e` |
+| It is [a reviewable size](#keep-it-reviewable) | The `git diff` command above |
 | It works in the running app | The repo's `verify` skill, or by hand |
 | UI changes meet the [Front-end checklist](frontend-checklist.md) | Agent review against the checklist: Critical and High findings fixed |
 

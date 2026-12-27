@@ -12,6 +12,10 @@
 
 -
 
+## Size
+
+<!-- Counted lines and files. The limit is 400 lines and 20 files (standards/workflow.md). Over it: why it cannot be split, and which files to read first. -->
+
 ## Verification
 
 <!-- What you ran and what you saw. -->
