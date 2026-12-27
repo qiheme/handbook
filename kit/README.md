@@ -33,6 +33,7 @@ Copy, then read each file once. The comments say what to delete and what to fill
 | [`workflows/ci.yml`](workflows/ci.yml) | `.github/workflows/ci.yml` | Every repo with code | Delete the migrations job, or the end-to-end steps, if they do not apply. Set the build variables |
 | [`workflows/deploy-preview.yml`](workflows/deploy-preview.yml) | `.github/workflows/deploy-preview.yml` | Anything deployed to Netlify | Nothing |
 | [`workflows/release.yml`](workflows/release.yml) | `.github/workflows/release.yml` | Anything deployed to Netlify | Delete the migrate step if there is no database. Set the build variables |
+| [`workflows/pr-size.yml`](workflows/pr-size.yml) | `.github/workflows/pr-size.yml` | Every repo | Add the repo's generated files to `GENERATED`. Create the label `oversize` |
 | [`netlify/netlify.toml`](netlify/netlify.toml) | `netlify.toml` | Anything deployed to Netlify | Nothing |
 | [`netlify/_redirects`](netlify/_redirects) | `public/_redirects` | Single-page apps only | Nothing |
 | [`netlify/_headers`](netlify/_headers) | `public/_headers` | Anything deployed to Netlify (D17) | Write the app's Content-Security-Policy, starting from the commented line |
@@ -49,6 +50,7 @@ Files whose names end in `.template.md` are renamed on copy. They carry that suf
 | --- | --- | --- | --- | --- | --- |
 | Everything in `common/` | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `workflows/ci.yml` | ✓ no migrations job | ✓ | ✓ | ✓ no preview, no migrations | ✓ |
+| `workflows/pr-size.yml` | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `workflows/deploy-preview.yml`, `release.yml` | ✓ | ✓ | adjust the artifact | Changesets instead | |
 | `netlify/netlify.toml` | ✓ | ✓ | ✓ | | |
 | `netlify/_redirects` | | ✓ | | | |
@@ -78,6 +80,7 @@ Copying files is not enough. Each of these is a setting somewhere else.
 | Files | State |
 | --- | --- |
 | `workflows/*.yml` | Generalised from two repos where they run in production. Checked with `actionlint`. The combined form here (one CI file feeding both preview and release, with a `main` default branch and the optional migrate step) has **not** run end to end in a repo yet. Expect to fix small things on first use, and send the fix back here. `release.yml` tagging every merge and deploying from the tag is decided by the owner (D21), but it has not run in any repo. Its tagging script was run against a local Git remote. The Storybook step in `ci.yml` (D26) is new and has not run in a repo. So is its WebKit install (O7) |
+| `workflows/pr-size.yml` | Decided by the owner (D40). New. This repo runs the same file |
 | `eslint.config.js`, `vitest.config.ts`, hooks, `app.css`, `db/*.sql` | Taken from a repo where they run. The lint and test configs were run against a scratch project. The three `no-eval` rules in the lint config are an addition, checked the same way. The `no-console` rule and its exception for the logger module (D29) are new and have not run in a repo. The JSDoc block (D27) is new and has not run in a repo: on 2026-11-27 it was run against a scratch project with ESLint 10 and `eslint-plugin-jsdoc` 65, where it failed undocumented exports (functions, arrow functions, function expressions, constants, `memo(...)` components, types and interfaces) and JSDoc types, passed documented and private code and test files, and `--fix` did not insert empty comments |
 | `playwright.config.ts` | Generalised from one repo. The `executablePath` line for cloud sessions is new. The `webkit` project (O7) is new and has not run in a repo; its device was checked to launch WebKit in Playwright's device list. Whether a repo already runs WebKit was not verified |
 | `.prettierrc.json`, `dependabot.yml` | Decided by the owner (D4, D11). Not taken from a repo, and not yet deployed anywhere |

@@ -32,7 +32,7 @@ flowchart TB
     manual(["Run workflow with a tag on main"]) -.->|"rollback: deploy only"| check
 ```
 
-The three workflow files are in the kit: [`ci.yml`](../kit/workflows/ci.yml), [`deploy-preview.yml`](../kit/workflows/deploy-preview.yml), [`release.yml`](../kit/workflows/release.yml).
+The three pipeline files are in the kit: [`ci.yml`](../kit/workflows/ci.yml), [`deploy-preview.yml`](../kit/workflows/deploy-preview.yml), [`release.yml`](../kit/workflows/release.yml).
 
 ## Gates
 
@@ -41,6 +41,7 @@ The three workflow files are in the kit: [`ci.yml`](../kit/workflows/ci.yml), [`
 | lint-staged | pre-commit | `eslint --fix --max-warnings 0` on staged files | Fast. Never blocks the red commit of a TDD cycle |
 | Quality | pre-push | `npm run typecheck && npm run test:coverage` | Needs green tests, so it cannot run on commit |
 | CI | every PR, every push to `main` | lint → typecheck → coverage → build → end-to-end, plus the migrations job and the [conformance check](agents.md#running-the-check-in-ci). A bundle-size check after the build blocks a merge that goes over the app's budget: decided by the owner ([O8](../decisions.md)), not yet in the kit or any repo | The gate that cannot be skipped. Branch protection on `main` requires it and blocks direct pushes: decided by the owner ([D12](../decisions.md)) |
+| PR size | every PR | [`pr-size.yml`](../kit/workflows/pr-size.yml): fails over 400 changed lines or 20 files. Decided by the owner ([D40](../decisions.md)) | A PR too large to read gets approved, not reviewed. See [Workflow](workflow.md#keep-it-reviewable) |
 | Performance | every preview | Lighthouse CI against the preview URL. It reports and warns; it never blocks | Its scores vary from run to run, so a blocking budget would fail at random. Decided by the owner ([O8](../decisions.md)). Not yet done in any repo |
 | Preview | every PR | The built site on its own URL | A person looks at it before merge |
 | Release | merge to `main`, after CI passes | Tag, then deploy that tag (migrate first in database repos) | A commit that fails CI is never tagged. An untagged commit is never deployed |

@@ -28,7 +28,7 @@ skills/             Agent skills other repos install into .claude/skills/: handb
                     conformance script and its tests) and handbook-new-project
 kit/                Files other repos copy. Not active in this repo
   common/           Configs, hooks, templates. *.template.md files are renamed on copy
-  workflows/        ci.yml, deploy-preview.yml, release.yml
+  workflows/        ci.yml, deploy-preview.yml, release.yml, pr-size.yml
   e2e/              quality.spec.ts: the automated part of the Front-End Checklist
   netlify/ ui/ db/  Netlify config and headers, the Tailwind + Cobalt stylesheet, SQL for CI
 adoption.md         Where each existing repo stands
@@ -37,7 +37,7 @@ llms.txt            Index for agents
 index.html          The website viewer (Docsify from a CDN). _sidebar.md is its navigation
 viewer.js viewer.css  Its configuration, plugins and styles. No inline script or style in index.html
 .nojekyll           Tells GitHub Pages to serve files as they are
-.github/workflows/  This repo's own CI: link check and workflow lint
+.github/workflows/  This repo's own CI: link check, workflow lint, PR size
 ```
 
 ## Rules for changing the handbook
