@@ -150,6 +150,11 @@ git diff --numstat -M --diff-filter=d "$base"...HEAD -- . ':(exclude,glob)**/pac
 
 **If it cannot be split**, say why under Size in the PR, and which files to read first. "It was all one task" is not a reason. Past 1,000 counted lines, an agent asks the owner before opening it.
 
+**CI checks the size.** The kit's [`pr-size.yml`](../kit/workflows/pr-size.yml) fails a PR over the limit and lists its largest files. It leaves out lockfiles, snapshots, deleted files and plain moves. It cannot recognise a formatting pass, unchanged kit files, or generated files the repo has not listed in it.
+
+- **For those, and for a PR that cannot be split, add the label `oversize`.** The check then passes. The reason goes under Size.
+- **PRs opened before 2026-12-27 14:09 UTC are exempt**, whatever their size. That is when the owner applied the limit to new PRs only.
+
 #### How to split
 
 Plan the split in the issue, before writing code. If the work will not fit one PR, give the issue sub-issues, one PR each.
