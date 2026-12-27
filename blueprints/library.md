@@ -13,6 +13,7 @@ For code that other repos install: a component library, design tokens, shared ut
 | Styles (UI libraries) | CSS Modules. Every value is a design token | In use (one repo) |
 | Unit tests | Vitest + Testing Library + user-event, jsdom, 100% | In use (one repo) |
 | Explorer and visual review | Storybook, with `play` functions as interaction tests | In use (one repo) |
+| Code documentation | JSDoc on every export in `src/`, enforced by `eslint-plugin-jsdoc` | Decided by the owner ([D27](../decisions.md)). The reference repo has it on few exports so far |
 | Lint | ESLint flat config | Proposed. The reference repo has no linter yet |
 | Versioning | Changesets | In use (one repo) |
 | Registry | GitHub Packages, scope `@q-labs` | In use (one repo) |
@@ -66,6 +67,7 @@ Libraries hold the strictest form of the [workflow](../standards/workflow.md).
 | --- | --- |
 | **CSS Modules only.** No Tailwind, no inline styles, no CSS-in-JS | A library must not force a styling tool on the apps that use it |
 | **Tokens only.** `var(--accent-default)`, never `#2563EB` | Themes work by swapping tokens |
+| **Every export has a JSDoc comment**: what it does, and why when that is not obvious. No types in it | The comments ship in the type declarations, so every app sees them on hover |
 | **Dark is the default; light is `[data-theme="light"]`** | |
 | **Components are presentational where possible**: no hooks, state or browser APIs unless the component needs them | They then render to plain HTML in Astro with no JavaScript |
 | **Every variant prop is exercised in a test, and has a story** | |

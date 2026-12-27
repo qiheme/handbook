@@ -56,7 +56,7 @@ All of them follow the [repo contract](../standards/repo-contract.md), the [work
 | Vitest, 100% | on `src/lib/` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Playwright | ✓ | ✓ | ✓ | Storybook | | | when it reads pages |
 | Storybook | | ✓ | ✓ | ✓ | | | |
-| JSDoc on exports | ✓ | ✓ | ✓ | | | | |
+| JSDoc on exports | ✓ | ✓ | ✓ | ✓ | | | |
 | Preview per PR | ✓ | ✓ | ✓ | Storybook build | | | |
 | Release | version tag | version tag | version tag | Changesets | with its app | version tag | none: the default branch runs |
 
