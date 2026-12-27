@@ -98,7 +98,6 @@ Before opening a PR:
 
 | Standard | This repo | Reason |
 | --- | --- | --- |
-| Default branch `main` | `master` | Not renamed yet. See [`adoption.md`](adoption.md) |
 | Node toolchain, Vitest, ESLint, hooks | None, except Node's built-in test runner for the conformance script | No dependencies to install or keep current. The script must also run in any repo with nothing but Node |
 | Netlify hosting | GitHub Pages, at `qiheme.github.io/handbook/` | Documentation of public repos goes on GitHub Pages ([CI/CD](standards/ci-cd.md#what-uses-github-pages)). No build, so nothing to deploy |
 | Cobalt via the npm package | A few token values copied into `viewer.css` | No build step to import the package. Marked as a snapshot in the file |

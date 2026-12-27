@@ -81,7 +81,7 @@ More: [CI/CD](ci-cd.md).
 | Tracking | A GitHub issue before any code | Adopted | Every repo with a rulebook |
 | Method | Test first: red, green, refactor | Adopted | Every repo with a rulebook |
 | Commits | Conventional commits: `type(scope): description (#issue)` | Adopted | Two repos use this exact shape |
-| Default branch | `main` | Adopted in six repos. Decided by the owner for all (D9): three still on `master` are renamed | One name means one set of workflow files |
+| Default branch | `main` | Adopted. Decided by the owner for all (D9); the last three repos were renamed on 2026-12-27 | One name means one set of workflow files |
 | Branch protection | `main` requires the CI check, and nobody pushes to it directly | Decided by the owner (D12). Not checked in any repo | The gate that cannot be skipped should not be skippable |
 | Agent rulebook | `CLAUDE.md` in every repo | Adopted in four repos | See [Agents](agents.md) |
 | Other agent files | `AGENTS.md` and Copilot's file are one-line pointers to `CLAUDE.md`, not copies | Decided by the owner (D19). No repo has it yet | Three repos keep copies today, and none has `AGENTS.md`. A pointer cannot go stale |
