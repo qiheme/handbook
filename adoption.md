@@ -17,10 +17,10 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | `Travel-OS` | public | [Web app](blueprints/web-app.md) | 🟡 | Hosted on Vercel, with server code in Vercel Functions |
 | `cloud129-site` | private | [Static site](blueprints/static-site.md) | 🟡 | No coverage gate, no linter, no hooks |
 | `cobalt` | public | [Library](blueprints/library.md) | 🟡 | No linter, no hooks |
-| `portfolio` | public | [Static site](blueprints/static-site.md) | 🟡 | Stays on Vercel, a recorded deviation pending [#31](https://github.com/qiheme/handbook/issues/31), so no release tags; default branch is `master` |
+| `portfolio` | public | [Static site](blueprints/static-site.md) | 🟡 | Stays on Vercel, a recorded deviation pending [#31](https://github.com/qiheme/handbook/issues/31), so no release tags |
 | `setup-scripts` | private | [CLI and scripts](blueprints/cli-and-scripts.md) (shell) | 🟡 | No `CLAUDE.md`, issue forms or PR template |
 | `stock-cerebro-client` | public | none (2022 Create React App) | 🔴 | Being retired: its features move into `easy-finances`, then it is archived (D13) |
-| `handbook` | public | Docs (this handbook) | 🟡 | Default branch is `master` |
+| `handbook` | public | Docs (this handbook) | 🟢 | None recorded; its accepted deviations are in [`CLAUDE.md`](CLAUDE.md#deviations-from-its-own-standard) |
 
 ## Detail
 
@@ -43,7 +43,7 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | `.npmrc` holds only the registry line | 🟢 | — | 🟢 | 🟡 also an auth line (an env-var reference, no secret) | 🟢 | 🟢 |
 | Netlify, built on Actions | 🔴 not deployed | 🟢 reference | 🔴 Vercel | 🟢 reference | — Pages | 🟡 Vercel Hobby, a recorded deviation ([#31](https://github.com/qiheme/handbook/issues/31)) |
 | PR preview | 🔴 | 🟢 | 🟡 not in the repo; left to Vercel | 🟢 | — | 🟡 not in the repo; left to Vercel |
-| Release: tag on merge | 🔴 none yet | 🟢 | 🔴 none | 🟢 | 🟢 Changesets | 🔴 none; Vercel deploys `master` |
+| Release: tag on merge | 🔴 none yet | 🟢 | 🔴 none | 🟢 | 🟢 Changesets | 🔴 none; Vercel deploys `main` |
 | Every merge tagged; deploy only from the tag (D21. Checked on 2026-12-28 from each workflow) | — not deployed | 🟡 PR open ([#149](https://github.com/Q-Labs/easy-finances/pull/149)) | 🟢 | 🟡 PR open ([#88](https://github.com/Q-Labs/cloud129-site/pull/88)) | — | 🟡 PR open ([#78](https://github.com/qiheme/portfolio/pull/78)), from Vercel |
 | Migrations in CI and on release | 🟡 CI only | 🟢 both | 🔴 applied by hand | — | — | — |
 | [Front-End Checklist](standards/frontend-checklist.md): audited, `quality.spec.ts` in CI | 🔴 not audited | 🔴 not audited | 🔴 not audited | 🔴 not audited | 🔴 not audited | 🟢 audited in [portfolio#32](https://github.com/qiheme/portfolio/pull/32); `quality.spec.ts` in CI |
@@ -63,10 +63,10 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | Agent pointer files, not copies | 🟡 none | 🔴 a copy | 🔴 a copy | 🔴 none | 🔴 a copy | 🟢 |
 | `verify` skill | 🟢 | 🔴 | 🔴 | 🔴 | 🔴 | 🟢 |
 | Issue forms + PR template | 🟢 | 🟡 forms only | 🔴 | 🔴 | 🟡 PR template only | 🟢 |
-| Default branch `main` | 🟢 | 🟢 | 🟢 | 🔴 `master` | 🟢 | 🔴 `master` |
+| Default branch `main` | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 |
 | Conventional commits with scope | 🟢 | 🟡 not required | 🟡 older `type(#N):` form | 🟡 not required | 🟢 | 🟢 |
 
-The `portfolio` column was re-checked on 2026-12-06 against its `master` after it adopted the standard ([portfolio#69](https://github.com/qiheme/portfolio/pull/69)): with the conformance script, which meets every rule apart from three accepted deviations, and by reading the repo. Its architecture documents were not checked.
+The `portfolio` column was re-checked on 2026-12-06 against its default branch after it adopted the standard ([portfolio#69](https://github.com/qiheme/portfolio/pull/69)): with the conformance script, which meets every rule apart from three accepted deviations, and by reading the repo. Its architecture documents were not checked.
 
 `dragonlily-splash` is not in the table yet. On 2026-12-28 Netlify still published its `main` without a tag; [dragonlily-splash#78](https://github.com/qiheme/dragonlily-splash/pull/78) moves it to tagged deploys.
 
@@ -102,7 +102,6 @@ Small, mechanical, low risk. One PR per repo.
 | 5 | Issue forms and PR template from the kit | all but wish-list | XS |
 | 6 | Remove the auth line from the committed `.npmrc` | cloud129-site | XS |
 | 6a | Rename secrets and variables to the [registry](standards/secrets.md#the-registry) names: set the new name, merge, then delete the old one. Then move the shared tokens to the organization where D32 and the plan allow | easy-finances, Travel-OS, cloud129-site, and the two repos below | XS each |
-| 7 | Rename `master` to `main` (D9) | cloud129-site, portfolio, this repo | XS, but update workflow branch names and the CMS config in the same PR |
 | 7a | Protect `main`: require the CI check, block direct pushes (D12). A repository setting, done by the owner | all | XS |
 | 7b | Prettier from the kit, then one formatting commit (D4) | all six Node repos | XS to S |
 | 7c | Dependabot from the kit (D11) | all six Node repos | XS |
