@@ -44,7 +44,7 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | Netlify, built on Actions | 🔴 not deployed | 🟢 reference | 🔴 Vercel | 🟢 reference | — Pages | 🟡 Vercel Hobby, a recorded deviation ([#31](https://github.com/qiheme/handbook/issues/31)) |
 | PR preview | 🔴 | 🟢 | 🟡 not in the repo; left to Vercel | 🟢 | — | 🟡 not in the repo; left to Vercel |
 | Release: tag on merge | 🔴 none yet | 🟢 | 🔴 none | 🟢 | 🟢 Changesets | 🔴 none; Vercel deploys `master` |
-| Every merge tagged; deploy only from the tag (decided by the owner, D21. Cells inferred from the kit these repos match; not re-checked) | 🔴 none yet | 🔴 tags only bumps; deploys the commit | 🔴 none | 🔴 tags only bumps; deploys the commit | — | 🔴 none; Vercel deploys `master` |
+| Every merge tagged; deploy only from the tag (D21. Checked on 2026-12-28 from each workflow) | — not deployed | 🟡 PR open ([#149](https://github.com/Q-Labs/easy-finances/pull/149)) | 🟢 | 🟡 PR open ([#88](https://github.com/Q-Labs/cloud129-site/pull/88)) | — | 🟡 PR open ([#78](https://github.com/qiheme/portfolio/pull/78)), from Vercel |
 | Migrations in CI and on release | 🟡 CI only | 🟢 both | 🔴 applied by hand | — | — | — |
 | [Front-End Checklist](standards/frontend-checklist.md): audited, `quality.spec.ts` in CI | 🔴 not audited | 🔴 not audited | 🔴 not audited | 🔴 not audited | 🔴 not audited | 🟢 audited in [portfolio#32](https://github.com/qiheme/portfolio/pull/32); `quality.spec.ts` in CI |
 | Storybook builds in CI, a story per component (D26. `Travel-OS` checked on 2026-11-27) | not checked | not checked | 🔴 no Storybook, no story file | — static site | 🟡 Storybook 8 | — static site |
@@ -67,6 +67,8 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | Conventional commits with scope | 🟢 | 🟡 not required | 🟡 older `type(#N):` form | 🟡 not required | 🟢 | 🟢 |
 
 The `portfolio` column was re-checked on 2026-12-06 against its `master` after it adopted the standard ([portfolio#69](https://github.com/qiheme/portfolio/pull/69)): with the conformance script, which meets every rule apart from three accepted deviations, and by reading the repo. Its architecture documents were not checked.
+
+`dragonlily-splash` is not in the table yet. On 2026-12-28 Netlify still published its `main` without a tag; [dragonlily-splash#78](https://github.com/qiheme/dragonlily-splash/pull/78) moves it to tagged deploys.
 
 Two repos are not in the table yet and were checked for this one rule on 2026-12-05: `dragonlily-splash` (🟢 in its workflows; its one build flag, set outside GitHub, uses the `_ENABLED` style instead of `PUBLIC_FLAG_`) and `job-search-finder` (🟡 a switch named `SCAN_ENABLED`, and two non-flag secrets that start with `FLAG_`).
 
