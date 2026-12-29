@@ -95,7 +95,7 @@ A draft deploy to an alias (`pr-<number>--<site>.netlify.app`) cannot touch prod
 
 ### Apps and sites
 
-**Every merge is tagged, and production deploys only from a tag.** Decided by the owner ([D21](../decisions.md)). No repo runs it yet. The two repos with a release workflow tag only when the version was bumped and deploy the merged commit directly.
+**Every merge is tagged, and production deploys only from a tag.** Decided by the owner ([D21](../decisions.md)). `Travel-OS` runs it. The other deployed repos are listed in [Adoption](../adoption.md).
 
 Why: a tag names exactly what is live, every deploy can be rolled back to by name, and a commit nobody tagged cannot reach production.
 

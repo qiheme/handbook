@@ -67,7 +67,7 @@ The owner decided every earlier Proposed row on 2026-12-05 (issue #21). Open sin
 - **D1, one host:** Netlify hosts every site and app, built on GitHub Actions. The two repos on Vercel move. One pipeline to maintain, and tests gate every deploy. Issue #13.
 - **D3, router and server data for new web apps:** TanStack Router and TanStack Query. The same pair as the full-stack blueprint, so an app can grow without a rewrite. An existing React Router app keeps its router. Issue #13.
 - **D5, migrations for browser-direct apps:** Supabase CLI file naming, applied by `supabase db push` in the release workflow. Not yet proven in a repo. The one repo with its own runner keeps it. Issue #13.
-- **D21, deploys:** every merge is tagged, and production deploys only from the tag. A tag names exactly what is live, and a rollback is a re-run with an older tag. No repo runs it yet. Issue #13.
+- **D21, deploys:** every merge is tagged, and production deploys only from the tag. A tag names exactly what is live, and a rollback is a re-run with an older tag. Issue #13.
 - **O3, how Edge Functions are deployed:** by the release workflow, with `supabase functions deploy`. Not yet done in any repo: the first to do it writes the steps on the [Functions](blueprints/functions.md) page. Issue #13.
 - **O5, scheduled jobs:** Supabase Cron calling the function. Not yet done in any repo. Issue #13.
 - **D28, issue titles:** a title starts with the kind of work in brackets (`[UI]`, `[Data]`, `[Logic]`, `[API]`, `[Infra]`, `[QA]`, `[Content]`, `[Docs]`, `[DS]`), not the issue type. The type badge already shows the type, and the kind is what makes a list of stories scannable. Issue #15.
