@@ -111,7 +111,7 @@ Why: a tag names exactly what is live, every deploy can be rolled back to by nam
    `+<n>` is [SemVer](https://semver.org/) build metadata: the same version, built again with more merged work. Nothing commits back to `main`, so `package.json` keeps the version and the tag adds the build number.
 3. **Deploy runs once the tag exists.** The deploy job checks out `refs/tags/<tag>` from GitHub and stops unless the tag points at the commit CI tested. Then it migrates (database repos), builds and deploys. The Netlify deploy message and the job summary name the tag.
 4. **A burst of merges** gets one tag. A run whose commit is no longer `main`'s tip stops before tagging. The newest merge is tagged and deployed, and its tag contains the earlier merges.
-5. **Rollback:** Actions → Release & Deploy → Run workflow → enter an older tag. The tag must be on `main`'s history, so a tag pushed by hand on an unmerged branch is refused. Code only. It never rolls the database back, which is safe because migrations only add things.
+5. **Rollback:** Actions → Release & Deploy → Run workflow → enter an older tag. The tag must be on `main`'s history and made by the release workflow, which tags only commits that passed CI. A tag pushed by hand is refused. Code only. It never rolls the database back, which is safe because migrations only add things.
 
 **Why the deploy is a job in the same workflow, not a second workflow that starts on a tag push.** A tag pushed with the built-in `GITHUB_TOKEN` does not start other workflows (GitHub docs: "Automatic token authentication"). A separate workflow would need an app token or personal access token in every repo. It would also deploy any matching tag anyone pushed, tested or not.
 
@@ -156,7 +156,7 @@ A repo the organization cannot share with (a personal account's repo, or a priva
 | `persist-credentials: false` on checkouts that run untrusted code | The token is not left on disk |
 | `HUSKY: '0'` in CI | `npm ci` would install hooks; a tag push would run them |
 | Pin the Netlify CLI to an exact version | A CLI release cannot break deploys on its own |
-| `concurrency` cancels superseded PR runs. Runs on `main` each get their own group. Production deploys are serialised and never cancelled mid-upload | A shared group keeps only one pending run, so a burst of merges would silently drop one's CI run and its tag |
+| `concurrency` cancels superseded PR runs. Runs on `main` each get their own group. Production deploys are serialised, never cancelled mid-upload, and all wait their turn (`queue: max`) | By default a group keeps only one pending run, so a burst of merges would silently drop one's CI run and its tag, and a late older deploy would cancel the newest one |
 | The deploy skips itself if `main` has moved on | Runs can finish out of order; an old commit must not overwrite a newer one |
 | Secrets are scoped to the single step that needs them | `npm ci` and the build never see the database URL |
 | Never rely on a check that could pass vacuously | A failed lookup must stop the job, not read as "nothing to do" |

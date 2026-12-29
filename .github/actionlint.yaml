@@ -1,0 +1,6 @@
+# actionlint 1.7.12 (the newest release) does not know `concurrency.queue`,
+# which GitHub supports. Delete this file once a release does.
+paths:
+  kit/workflows/release.yml:
+    ignore:
+      - 'unexpected key "queue" for "concurrency" section'
