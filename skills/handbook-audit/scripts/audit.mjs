@@ -681,25 +681,27 @@ const CHECKS = [
       if (config === null) return fail('.github/dependabot.yml is missing')
       const { registries, updates } = readYaml(config) ?? {}
       const entries = Array.isArray(updates) ? updates : []
+      const of = (ecosystem) => entries.filter((entry) => entry?.['package-ecosystem'] === ecosystem)
+      const npm = of('npm')
+      // Exactly one group, holding `needed`. Any other setting narrows it, unless
+      // it only spells out a default.
+      const oneGroup = ({ groups }, needed) => {
+        const settings = Object.entries(Object.values(groups)[0] ?? {}).map(([key, value]) => `${key}=${[value].flat().sort()}`)
+        const harmless = [needed, 'applies-to=version-updates', 'patterns=*']
+        return Object.keys(groups).length === 1 && settings.includes(needed) && settings.every((setting) => harmless.includes(setting))
+      }
       const problems = []
-      for (const ecosystem of ['npm', 'github-actions']) {
-        const matching = entries.filter((entry) => entry?.['package-ecosystem'] === ecosystem)
+      // Majors of a package arrive one at a time. Actions all share one PR.
+      for (const [ecosystem, needed, group] of [
+        ['npm', 'update-types=minor,patch', 'minor and patch only'],
+        ['github-actions', 'patterns=*', 'every action'],
+      ]) {
+        const matching = of(ecosystem)
         const name = `\`${ecosystem}\` updates`
         if (matching.length === 0) problems.push(`no ${name}`)
         if (matching.some(({ groups }) => !groups)) problems.push(`${name} are not grouped`)
+        if (matching.some((entry) => entry.groups && !oneGroup(entry, needed))) problems.push(`the ${name} are not one group of ${group}`)
         if (matching.some(({ schedule }) => schedule?.interval !== 'weekly')) problems.push(`${name} are not weekly`)
-      }
-      const npm = entries.filter((entry) => entry?.['package-ecosystem'] === 'npm')
-      // One PR a week, and majors one at a time: a single group of minor and patch.
-      // Any other setting narrows the group, unless it only spells out the default.
-      const harmless = ['applies-to=version-updates', 'patterns=*', 'update-types=minor,patch']
-      const takesAll = (group) => {
-        const settings = Object.entries(group ?? {}).map(([key, value]) => `${key}=${[value].flat().sort()}`)
-        return settings.includes(harmless[2]) && settings.every((setting) => harmless.includes(setting))
-      }
-      const oneGroup = ({ groups }) => Object.keys(groups).length === 1 && takesAll(Object.values(groups)[0])
-      if (npm.some((entry) => entry.groups && !oneGroup(entry))) {
-        problems.push('the `npm` updates are not one group of minor and patch only')
       }
       // The definition alone does nothing: the npm entry for the
       // root, which installs Cobalt, has to name it, or all with `*`.

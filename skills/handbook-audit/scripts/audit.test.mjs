@@ -60,6 +60,7 @@ updates:
       interval: weekly
     groups:
       actions:
+        patterns: ['*']
 `
 
 const POINTER = '# Agent instructions\n\nRead [`CLAUDE.md`](CLAUDE.md) and follow it.\n'
@@ -357,6 +358,7 @@ describe('audit: each rule fails when it is broken', () => {
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace(/        update-types:[^]*?    schedule:/, '    schedule:') }, 'not one group of minor and patch only'],
     ['dependabot', { '.github/dependabot.yml': `${DEPENDABOT}  - package-ecosystem: npm\n    directory: /web\n` }, '`npm` updates are not grouped; `npm` updates are not weekly'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('- github-packages', '- other') }, 'no registry'],
+    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace("['*']", '[actions/checkout]') }, 'not one group of every action'],
     // Another directory's sign-in does not help the root, which installs Cobalt.
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('    registries:', '    x:') + DEPENDABOT.match(/  - directory[^]*?(?=  - package)/)[0].replace('/', '/tools') }, 'no registry'],
     ['dependabot', { '.github/dependabot.yml': '# nothing yet\n' }, 'no `npm` updates'],
