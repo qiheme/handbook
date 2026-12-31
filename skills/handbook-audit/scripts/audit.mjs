@@ -631,12 +631,14 @@ const CHECKS = [
     run: ({ repo, deps }) => {
       const config = repo.read('.github/dependabot.yml')
       if (config === null) return fail('.github/dependabot.yml is missing')
-      const uses = (ecosystem) =>
-        new RegExp(`^\\s*- package-ecosystem: ['"]?${ecosystem}['"]?\\s*$`, 'm').test(config)
-      const problems = ['npm', 'github-actions']
-        .filter((ecosystem) => !uses(ecosystem))
-        .map((ecosystem) => `no \`${ecosystem}\` updates`)
-      if (!/^\s*groups:/m.test(config)) problems.push('updates are not grouped')
+      const entries = config.split(/^\s*- (?=package-ecosystem:)/m)
+      const problems = []
+      for (const ecosystem of ['npm', 'github-actions']) {
+        const name = new RegExp(`^package-ecosystem:\\s*['"]?${ecosystem}['"]?\\s*(#.*)?$`, 'm')
+        const entry = entries.find((text) => name.test(text))
+        if (!entry) problems.push(`no \`${ecosystem}\` updates`)
+        else if (!/^\s*groups:/m.test(entry)) problems.push(`\`${ecosystem}\` updates are not grouped`)
+      }
       const registry = /^registries:/m.test(config)
       const cobalt = '@q-labs/cobalt' in deps
       if (cobalt && !registry) problems.push('no registry to install `@q-labs/cobalt` from')

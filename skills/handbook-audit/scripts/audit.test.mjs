@@ -43,7 +43,9 @@ updates:
   - package-ecosystem: npm
     groups:
       minor-and-patch:
-  - package-ecosystem: github-actions
+  - package-ecosystem: "github-actions" # the workflows
+    groups:
+      actions:
 `
 
 const POINTER = '# Agent instructions\n\nRead [`CLAUDE.md`](CLAUDE.md) and follow it.\n'
@@ -300,7 +302,8 @@ describe('audit: each rule fails when it is broken', () => {
     ['security-headers', { 'public/_headers': null }, '_headers'],
     ['prettier', { '.prettierrc.json': null }, 'Prettier'],
     ['dependabot', { '.github/dependabot.yml': null }, 'dependabot.yml'],
-    ['dependabot', { '.github/dependabot.yml': 'version: 2\nregistries:\n' }, 'no `npm` updates; no `github-actions` updates; updates are not grouped'],
+    ['dependabot', { '.github/dependabot.yml': 'version: 2\nregistries:\n' }, 'no `npm` updates; no `github-actions` updates'],
+    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('groups:', 'x:') }, '`npm` updates are not grouped'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace(/^registries:/m, 'x:') }, 'no registry'],
     [
       'config-names',
