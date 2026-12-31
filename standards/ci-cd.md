@@ -40,7 +40,7 @@ The three pipeline files are in the kit: [`ci.yml`](../kit/workflows/ci.yml), [`
 | --- | --- | --- | --- |
 | lint-staged | pre-commit | `eslint --fix --max-warnings 0` on staged files | Fast. Never blocks the red commit of a TDD cycle |
 | Quality | pre-push | `npm run typecheck && npm run test:coverage` | Needs green tests, so it cannot run on commit |
-| CI | every PR, every push to `main` | lint → typecheck → coverage → build → end-to-end, plus the migrations job and the [conformance check](agents.md#running-the-check-in-ci). A bundle-size check after the build blocks a merge that goes over the app's budget: decided by the owner ([O8](../decisions.md)), not yet in the kit or any repo | The gate that cannot be skipped. Branch protection on `main` requires it and blocks direct pushes: decided by the owner ([D12](../decisions.md)) |
+| CI | every PR, every push to `main` | lint → typecheck → coverage → build → end-to-end, plus the migrations job and the [conformance check](agents.md#running-the-check-in-ci). A bundle-size check after the build blocks a merge that goes over the app's budget: decided by the owner ([O8](../decisions.md)), not yet in the kit or any repo | The gate that cannot be skipped. The [rules on `main`](github-settings.md#rules-on-main) require it and block direct pushes, on public repos for now: decided by the owner ([D12](../decisions.md)) |
 | PR size | every PR | [`pr-size.yml`](../kit/workflows/pr-size.yml): fails over 400 changed lines or 20 files. Decided by the owner ([D40](../decisions.md)) | A PR too large to read gets approved, not reviewed. See [Workflow](workflow.md#keep-it-reviewable) |
 | Performance | every preview | Lighthouse CI against the preview URL. It reports and warns; it never blocks | Its scores vary from run to run, so a blocking budget would fail at random. Decided by the owner ([O8](../decisions.md)). Not yet done in any repo |
 | Preview | every PR | The built site on its own URL | A person looks at it before merge |
@@ -163,4 +163,4 @@ A repo the organization cannot share with (a personal account's repo, or a priva
 
 ## Dependency updates
 
-**Decided by the owner** ([D11](../decisions.md)). No repo has it yet. Dependabot, weekly, with minor and patch updates grouped into one PR per repo. Major updates arrive one at a time and are treated as a Task. Config: [`kit/common/.github/dependabot.yml`](../kit/common/.github/dependabot.yml).
+**Decided by the owner** ([D11](../decisions.md)). Dependabot, weekly, with minor and patch updates grouped into one PR per repo. Major updates arrive one at a time and are treated as a Task. Config, and which parts a repo keeps: [GitHub settings](github-settings.md#dependabot).

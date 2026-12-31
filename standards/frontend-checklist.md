@@ -137,7 +137,7 @@ Places where the standard itself does not yet meet the checklist, and what the o
 | Integrate real-time error monitoring in production | None until the first app has real users ([O6](../decisions.md)). Until then, [Logging](logging.md#errors) |
 | Core Web Vitals and page weight | Decided ([O8](../decisions.md)), not yet done in any repo. See [Performance budget](#performance-budget) |
 | Implement a content security policy | The kit ships a starting point, not a finished policy. Each app writes its own. A strict policy (hashes or nonces) is required, decided by the owner ([D38](../decisions.md)). See [Modern web platform](web-platform.md#security) |
-| Audit dependencies for known vulnerabilities | Dependabot, decided by the owner ([D11](../decisions.md)). No repo has it yet |
+| Audit dependencies for known vulnerabilities | Dependabot, decided by the owner ([D11](../decisions.md)) |
 | Test with screen readers | Manual, at launch only |
 
 ## Where we differ from the checklist

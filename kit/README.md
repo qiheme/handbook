@@ -29,7 +29,7 @@ Copy, then read each file once. The comments say what to delete and what to fill
 | [`common/.husky/pre-commit`](common/.husky/pre-commit), [`pre-push`](common/.husky/pre-push) | `.husky/` | Node repos | Run `npm install` once so `prepare` installs the hooks |
 | [`common/.github/pull_request_template.md`](common/.github/pull_request_template.md) | `.github/pull_request_template.md` | Every repo | Add repo-specific checklist lines |
 | [`common/.github/ISSUE_TEMPLATE/`](common/.github/ISSUE_TEMPLATE/feature.yml) | `.github/ISSUE_TEMPLATE/` | Every repo | Enable Issue Types in the repo settings |
-| [`common/.github/dependabot.yml`](common/.github/dependabot.yml) | `.github/dependabot.yml` | Node repos (D11) | Add the Dependabot secret named in the file |
+| [`common/.github/dependabot.yml`](common/.github/dependabot.yml) | `.github/dependabot.yml` | Every repo (D11) | Keep only [the parts that apply](../standards/github-settings.md#dependabot). With Cobalt: add the Dependabot secret named in the file |
 | [`workflows/ci.yml`](workflows/ci.yml) | `.github/workflows/ci.yml` | Every repo with code | Delete the migrations job, or the end-to-end steps, if they do not apply. Set the build variables |
 | [`workflows/deploy-preview.yml`](workflows/deploy-preview.yml) | `.github/workflows/deploy-preview.yml` | Anything deployed to Netlify | Nothing |
 | [`workflows/release.yml`](workflows/release.yml) | `.github/workflows/release.yml` | Anything deployed to Netlify | Delete the migrate step if there is no database. Set the build variables |
@@ -70,8 +70,7 @@ Copying files is not enough. Each of these is a setting somewhere else.
 | The organization → Settings → Secrets and variables → Actions | Add the new repo to the selected repositories of `COBALT_PACKAGES_TOKEN` and `NETLIFY_AUTH_TOKEN`. A repo the organization cannot share with sets both itself ([Secrets and variables](../standards/secrets.md#which-level-and-what-the-plan-allows)) |
 | The repo → Settings → Secrets and variables → Actions → Variables | `NETLIFY_SITE_ID`, and the `VITE_*` or `PUBLIC_*` values the build needs |
 | GitHub → Settings → Environments → `production` | Create it. Add `DIRECT_URL` as a secret if there is a database. Optionally add required reviewers (private repos: GitHub Enterprise only) |
-| GitHub → Settings → Branches | Protect `main`: require the CI check |
-| GitHub → Settings → General | Enable Issue Types |
+| GitHub → Settings | Everything on [GitHub settings](../standards/github-settings.md) |
 | Netlify → the project → Build & deploy | Stop builds |
 | Your machine, `~/.npmrc` | The token line for GitHub Packages |
 
@@ -83,7 +82,8 @@ Copying files is not enough. Each of these is a setting somewhere else.
 | `workflows/pr-size.yml` | Decided by the owner (D40). New. This repo runs the same file |
 | `eslint.config.js`, `vitest.config.ts`, hooks, `app.css`, `db/*.sql` | Taken from a repo where they run. The lint and test configs were run against a scratch project. The three `no-eval` rules in the lint config are an addition, checked the same way. The `no-console` rule and its exception for the logger module (D29) are new and have not run in a repo. The JSDoc block (D27) is new and has not run in a repo: on 2026-11-27 it was run against a scratch project with ESLint 10 and `eslint-plugin-jsdoc` 65, where it failed undocumented exports (functions, arrow functions, function expressions, constants, `memo(...)` components, types and interfaces) and JSDoc types, passed documented and private code and test files, and `--fix` did not insert empty comments |
 | `playwright.config.ts` | Generalised from one repo. The `executablePath` line for cloud sessions is new. The `webkit` project (O7) is new and has not run in a repo; its device was checked to launch WebKit in Playwright's device list. Whether a repo already runs WebKit was not verified |
-| `.prettierrc.json`, `dependabot.yml` | Decided by the owner (D4, D11). Not taken from a repo, and not yet deployed anywhere |
+| `.prettierrc.json` | Decided by the owner (D4). Not taken from a repo, and not yet deployed anywhere |
+| `dependabot.yml` | Decided by the owner (D11). Runs in four repos |
 | `_redirects` | **Proposed.** Not taken from a repo, and not yet deployed anywhere |
 | `netlify/_headers` | The long-cache rule for fingerprinted files is in use in one repo. The security headers are decided by the owner (D17) and have not been deployed anywhere. In the commented CSP, `object-src 'none'` and `base-uri 'none'` come from Google's Modern Web Guidance, decided by the owner (D38). Not yet deployed anywhere |
 | `db/supabase-auth-stub.sql` | Generalised from one repo's CI stand-in. Run here against Postgres 16: a migration with a foreign key to `auth.users` and an `auth.uid()` policy fails without it and applies with it; the policy then shows each user only their own rows. Safe to apply twice |

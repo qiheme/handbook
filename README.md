@@ -11,6 +11,7 @@ One standard for how Cloud 12Nine and Q-Labs projects are built: the stack, the 
 | Start a new project | [Pick a blueprint](blueprints/README.md), then [copy the kit](kit/README.md) |
 | Know what tool we use for X | [The stack](standards/stack.md) |
 | Know what every repo must contain | [Repo contract](standards/repo-contract.md) |
+| Set up a repo on GitHub: merging, rules on `main`, security, Dependabot | [GitHub settings](standards/github-settings.md) |
 | Open an issue, branch, commit, PR | [Workflow](standards/workflow.md) |
 | Write tests the way we do | [Testing](standards/testing.md) |
 | Set up CI, previews, releases, hosting | [CI/CD](standards/ci-cd.md) |

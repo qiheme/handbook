@@ -21,7 +21,7 @@ You are working in another repo and came here for the rules.
 
 ```
 README.md           Landing page and chooser
-standards/          One page per topic: stack, repo-contract, workflow, testing, ci-cd, data, architecture,
+standards/          One page per topic: stack, repo-contract, github-settings, workflow, testing, ci-cd, data, architecture,
                     security, logging, ui, frontend-checklist, agents
 blueprints/         One page per kind of project
 skills/             Agent skills other repos install into .claude/skills/: handbook-audit (with the

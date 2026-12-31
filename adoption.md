@@ -53,7 +53,8 @@ Status: 🟢 meets the standard · 🟡 partly, or a small fix · 🔴 does not 
 | [Architecture](standards/architecture.md) documents (D22. Checked on 2026-11-27 for the two repos marked; the rest not checked) | not checked | not checked | 🟢 | not checked | 🔴 no `docs/` folder | not checked |
 | [Logging](standards/logging.md): one logger module, no `console` call outside it (D29. Checked on 2026-12-02 for the two repos marked; the rest not checked) | not checked | not checked | 🔴 tagged `console` lines in five places; no logger module | not checked | 🟢 logs nothing | 🟢 logs nothing |
 | Prettier, the kit's settings (D4. From the 2026-11-21 survey: no active repo had a formatter) | 🔴 none | 🔴 none | 🔴 none | 🔴 none | 🔴 none | 🟢 |
-| Dependabot, weekly and grouped (D11. From the 2026-11-21 survey) | 🔴 none | 🔴 none | 🔴 none | 🔴 none | 🔴 none | 🟢 |
+| Dependabot, weekly and grouped (D11. Checked on 2026-12-31) | 🟢 | 🔴 none | 🔴 none | 🟢 | 🔴 none | 🟢 |
+| [GitHub settings](standards/github-settings.md) (D42. Read on 2026-12-31, only what an agent can read) | 🟡 | 🟡 | 🟡 ruleset on `main` in place | 🟡 | 🟡 older branch protection | 🟡 older branch protection |
 | Public build values are GitHub Actions variables, for production too (D7) | not checked | 🔴 production values in Netlify | not checked | not checked | — | — |
 | End-to-end in WebKit as well as Chromium (O7. Public sites only) | — app | — app | — app | not checked | — | 🟢 |
 | Performance: bundle-size check in CI, Lighthouse CI on previews (O8) | 🔴 | 🔴 | 🔴 | 🔴 | — | 🔴 |
@@ -102,9 +103,9 @@ Small, mechanical, low risk. One PR per repo.
 | 5 | Issue forms and PR template from the kit | all but wish-list | XS |
 | 6 | Remove the auth line from the committed `.npmrc` | cloud129-site | XS |
 | 6a | Rename secrets and variables to the [registry](standards/secrets.md#the-registry) names: set the new name, merge, then delete the old one. Then move the shared tokens to the organization where D32 and the plan allow | easy-finances, Travel-OS, cloud129-site, and the two repos below | XS each |
-| 7a | Protect `main`: require the CI check, block direct pushes (D12). A repository setting, done by the owner | all | XS |
+| 7a | Apply [GitHub settings](standards/github-settings.md) (D12, D42). Done by the owner. Rules on `main` on public repos only, private ones after a paid plan | all | XS |
 | 7b | Prettier from the kit, then one formatting commit (D4) | all six Node repos | XS to S |
-| 7c | Dependabot from the kit (D11) | all six Node repos | XS |
+| 7c | Dependabot from the kit (D11) | easy-finances, Travel-OS, cobalt, setup-scripts, this handbook | XS |
 | 7d | Transfer into the `Q-Labs` organization (D32), then update Netlify's and local clones' remotes. A GitHub setting, done by the owner | cloud129-site, wish-list, and the untracked `dragonlily-splash` | XS |
 | 8 | Update the cloud environment's setup script to install one Node version, and to point every session at this handbook | setup-scripts | XS |
 | 8a | Install the handbook skills and run `/handbook-audit` to get the repo's exact list | all | XS |

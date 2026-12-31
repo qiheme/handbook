@@ -1,0 +1,16 @@
+# Weekly updates for the GitHub Actions this repo runs, in one pull request.
+# There is no package.json, so there is nothing else to update.
+# Standard: https://qiheme.github.io/handbook/#/standards/github-settings
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns:
+          - '*'
