@@ -69,6 +69,54 @@ const WITH_PAGES = ['static-site', 'web-app', 'full-stack-app']
 
 // --- the repo port -----------------------------------------------------------
 
+/**
+ * Read the plain YAML that config files are written in: nested keys and lists,
+ * comments, quotes and `[a, b]`. Not `{a: b}`, anchors or multi-line strings,
+ * which would need a real parser, and this script has no dependencies.
+ */
+export function readYaml(text) {
+  const lines = []
+  for (const raw of text.split(/\r?\n/)) {
+    let rest = raw.replace(/(^|\s)#.*/, '').trim()
+    let indent = raw.search(/\S/)
+    // `- key: value` is a list marker, then a key further in. Keep its column.
+    for (let mark; (mark = /^-( +|$)/.exec(rest)); rest = rest.slice(mark[0].length)) {
+      lines.push({ indent, text: '-' })
+      indent += mark[0].length
+    }
+    if (rest) lines.push({ indent, text: rest })
+  }
+  const scalar = (value) =>
+    /^\[.*\]$/.test(value)
+      ? value.slice(1, -1).split(',').map((item) => scalar(item.trim()))
+      : value.replace(/^(['"])(.*)\1$/, '$2')
+  const isItem = () => lines[0]?.text === '-'
+  const block = (least) => {
+    if (!(lines[0]?.indent >= least)) return null
+    const { indent } = lines[0]
+    const here = () => lines[0]?.indent === indent
+    if (isItem()) {
+      const list = []
+      while (here() && isItem()) {
+        lines.shift()
+        list.push(block(indent + 1))
+      }
+      return list
+    }
+    const pair = () => /^(['"]?)([^'":]+)\1:(?:\s+(.*))?$/.exec(lines[0].text)
+    if (!pair()) return scalar(lines.shift().text)
+    const map = {}
+    while (here() && pair()) {
+      const [, , key, value] = pair()
+      lines.shift()
+      // A list may sit at the same column as the key that owns it.
+      map[key] = value ? scalar(value) : block(isItem() ? indent : indent + 1)
+    }
+    return map
+  }
+  return block(0)
+}
+
 /** A repository held in memory: `{ 'path/to/file': 'contents' }`. For tests. */
 export function memoryRepo(files) {
   const paths = Object.keys(files)
@@ -631,41 +679,27 @@ const CHECKS = [
     run: ({ repo, deps }) => {
       const config = repo.read('.github/dependabot.yml')
       if (config === null) return fail('.github/dependabot.yml is missing')
-      const updates = config.split(/^updates:/m)[1] ?? ''
-      const indent = /^ *(?=- )/m.exec(updates)?.[0] ?? ''
-      const entries = updates.split(new RegExp(`^${indent}- `, 'm'))
-      const entryFor = (ecosystem) => {
-        const name = new RegExp(`^ *package-ecosystem:\\s*['"]?${ecosystem}['"]?\\s*(#.*)?$`, 'm')
-        return entries.find((text) => name.test(text))
-      }
+      const { registries, updates } = readYaml(config) ?? {}
+      const entries = Array.isArray(updates) ? updates : []
       const problems = []
       for (const ecosystem of ['npm', 'github-actions']) {
-        const entry = entryFor(ecosystem)
-        if (!entry) problems.push(`no \`${ecosystem}\` updates`)
-        else {
-          if (!/^\s*groups:/m.test(entry)) problems.push(`\`${ecosystem}\` updates are not grouped`)
-          if (!/^\s*interval:\s*['"]?weekly\b/m.test(entry)) problems.push(`\`${ecosystem}\` updates are not weekly`)
-        }
+        const matching = entries.filter((entry) => entry?.['package-ecosystem'] === ecosystem)
+        const name = `\`${ecosystem}\` updates`
+        if (matching.length === 0) problems.push(`no ${name}`)
+        if (matching.some(({ groups }) => !groups)) problems.push(`${name} are not grouped`)
+        if (matching.some(({ schedule }) => schedule?.interval !== 'weekly')) problems.push(`${name} are not weekly`)
       }
+      const npm = entries.filter((entry) => entry?.['package-ecosystem'] === 'npm')
       // One PR a week, and majors one at a time: a single group of minor and patch.
-      // Only the lines indented under `groups:` count: `ignore:` has update-types too.
-      const npm = `${entryFor('npm')}\n`.replace(/ *#.*/g, '').replace(/\n\s*\n/g, '\n')
-      const group = /^( *)groups:.*\n((?:\1 .*\n)*)/m.exec(npm)?.[2]
-      if (group !== undefined) {
-        const names = group.match(new RegExp(`^${/^ */.exec(group)[0]}\\S`, 'gm')) ?? []
-        const list = /update-types:.*(\n\s*- .*)*/.exec(group)?.[0] ?? ''
-        const types = new Set(list.match(/\b(major|minor|patch)\b/g))
-        if (names.length !== 1 || [...types].sort().join() !== 'minor,patch') {
-          problems.push('the `npm` updates are not one group of minor and patch only')
-        }
+      const types = ({ groups }) => Object.values(groups).map((group) => [group?.['update-types']].flat().sort().join())
+      if (npm.some((entry) => entry.groups && types(entry).join('|') !== 'minor,patch')) {
+        problems.push('the `npm` updates are not one group of minor and patch only')
       }
-      const registry = /^\s*registries:/m
+      // The definition alone does nothing: an npm entry has to use it too.
+      const used = npm.some((entry) => entry.registries)
       const cobalt = '@q-labs/cobalt' in deps
-      // The definition alone does nothing: the npm entry has to use it too.
-      if (cobalt && !(/^registries:/m.test(config) && registry.test(entryFor('npm')))) {
-        problems.push('no registry to install `@q-labs/cobalt` from')
-      }
-      if (!cobalt && registry.test(config)) problems.push('names a private registry the repo does not use')
+      if (cobalt && !(registries && used)) problems.push('no registry to install `@q-labs/cobalt` from')
+      if (!cobalt && (registries || used)) problems.push('names a private registry the repo does not use')
       return problems.length === 0 ? pass() : fail(problems.join('; '))
     },
   },

@@ -18,6 +18,7 @@ import {
   main,
   majorOf,
   memoryRepo,
+  readYaml,
   parseArgs,
   totalSize,
   readDeviations,
@@ -195,6 +196,17 @@ describe('detectBlueprint', () => {
   })
 })
 
+describe('readYaml', () => {
+  it('reads keys, lists, quotes, comments and inline lists', () => {
+    const text = '# top\r\na: 1 # one\r\n"b":\n- x\n-\n  y: \'z z\'\n\nc: [p, "q"]\nd:\ne:\n    - - f: g\n        h: i\n'
+    assert.deepEqual(readYaml(text), { a: '1', b: ['x', { y: 'z z' }], c: ['p', 'q'], d: null, e: [[{ f: 'g', h: 'i' }]] })
+  })
+
+  it('returns null for an empty file', () => {
+    assert.equal(readYaml('# nothing\n'), null)
+  })
+})
+
 describe('majorOf', () => {
   it('reads the major version out of a range', () => {
     assert.equal(majorOf('^8.3.4'), 8)
@@ -212,6 +224,22 @@ describe('majorOf', () => {
 
 describe('audit: a conforming web app', () => {
   const result = audit(conformingWebApp())
+
+  it('wants no private registry in a repo that installs nothing from one', () => {
+    const run = (config) =>
+      audit(memoryRepo({ 'package.json': json({}), '.github/dependabot.yml': config })).checks.find((c) => c.id === 'dependabot')
+    const defined = DEPENDABOT.replace('    registries:\n      - github-packages\n', '')
+    assert.match(run(DEPENDABOT).detail, /private registry the repo does not use/)
+    assert.match(run(defined).detail, /private registry the repo does not use/)
+    assert.equal(run(defined.replace(/^registries:[^]*(?=^updates:)/m, '')).status, 'pass')
+  })
+
+  it('accepts a Dependabot entry whose keys are in another order', () => {
+    const groups = '    groups:\n      minor-and-patch:\n        update-types:\n          - minor # and\n          - patch\n'
+    const config = DEPENDABOT.replace(groups, '').replace('  - directory: /\n', `${groups.replace('    ', '  - ')}    directory: /\n`)
+    assert.match(config, /- groups:/)
+    assert.equal(statusOf(audit(conformingWebApp({ '.github/dependabot.yml': config })), 'dependabot'), 'pass')
+  })
 
   it('detects the blueprint', () => {
     assert.equal(result.blueprint, 'web-app')
@@ -321,7 +349,10 @@ describe('audit: each rule fails when it is broken', () => {
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('- minor #', '- major #') }, 'not one group of minor and patch only'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('- patch', '- patch\n          - major') }, 'not one group of minor and patch only'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('          - patch', '      patch:\n        update-types:\n          - patch') }, 'not one group of minor and patch only'],
-    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace(/groups:[^]*?schedule:/, 'groups:\n    schedule:') }, 'not one group of minor and patch only'],
+    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace(/groups:[^]*?schedule:/, 'groups:\n    schedule:') }, '`npm` updates are not grouped'],
+    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace(/        update-types:[^]*?    schedule:/, '    schedule:') }, 'not one group of minor and patch only'],
+    ['dependabot', { '.github/dependabot.yml': `${DEPENDABOT}  - package-ecosystem: npm\n    directory: /web\n` }, '`npm` updates are not grouped; `npm` updates are not weekly'],
+    ['dependabot', { '.github/dependabot.yml': '# nothing yet\n' }, 'no `npm` updates'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('update-types:', 'patterns:') }, 'not one group of minor and patch only'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('    registries:', '    x:') }, 'no registry'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace(/^registries:/m, 'x:') }, 'no registry'],
