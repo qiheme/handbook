@@ -40,7 +40,10 @@ registries:
   github-packages:
     type: npm-registry
 updates:
-  - package-ecosystem: npm
+  - directory: /
+    package-ecosystem: npm
+    registries:
+      - github-packages
     groups:
       minor-and-patch:
   - package-ecosystem: "github-actions" # the workflows
@@ -304,6 +307,7 @@ describe('audit: each rule fails when it is broken', () => {
     ['dependabot', { '.github/dependabot.yml': null }, 'dependabot.yml'],
     ['dependabot', { '.github/dependabot.yml': 'version: 2\nregistries:\n' }, 'no `npm` updates; no `github-actions` updates'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('groups:', 'x:') }, '`npm` updates are not grouped'],
+    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('    registries:', '    x:') }, 'no registry'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace(/^registries:/m, 'x:') }, 'no registry'],
     [
       'config-names',

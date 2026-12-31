@@ -631,18 +631,26 @@ const CHECKS = [
     run: ({ repo, deps }) => {
       const config = repo.read('.github/dependabot.yml')
       if (config === null) return fail('.github/dependabot.yml is missing')
-      const entries = config.split(/^\s*- (?=package-ecosystem:)/m)
+      const updates = config.split(/^updates:/m)[1] ?? ''
+      const indent = /^ *(?=- )/m.exec(updates)?.[0] ?? ''
+      const entries = updates.split(new RegExp(`^${indent}- `, 'm'))
+      const entryFor = (ecosystem) => {
+        const name = new RegExp(`^ *package-ecosystem:\\s*['"]?${ecosystem}['"]?\\s*(#.*)?$`, 'm')
+        return entries.find((text) => name.test(text))
+      }
       const problems = []
       for (const ecosystem of ['npm', 'github-actions']) {
-        const name = new RegExp(`^package-ecosystem:\\s*['"]?${ecosystem}['"]?\\s*(#.*)?$`, 'm')
-        const entry = entries.find((text) => name.test(text))
+        const entry = entryFor(ecosystem)
         if (!entry) problems.push(`no \`${ecosystem}\` updates`)
         else if (!/^\s*groups:/m.test(entry)) problems.push(`\`${ecosystem}\` updates are not grouped`)
       }
-      const registry = /^registries:/m.test(config)
+      const registry = /^\s*registries:/m
       const cobalt = '@q-labs/cobalt' in deps
-      if (cobalt && !registry) problems.push('no registry to install `@q-labs/cobalt` from')
-      if (!cobalt && registry) problems.push('names a private registry the repo does not use')
+      // The definition alone does nothing: the npm entry has to use it too.
+      if (cobalt && !(/^registries:/m.test(config) && registry.test(entryFor('npm')))) {
+        problems.push('no registry to install `@q-labs/cobalt` from')
+      }
+      if (!cobalt && registry.test(config)) problems.push('names a private registry the repo does not use')
       return problems.length === 0 ? pass() : fail(problems.join('; '))
     },
   },
