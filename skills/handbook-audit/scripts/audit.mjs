@@ -628,8 +628,21 @@ const CHECKS = [
     title: 'Dependabot keeps dependencies moving',
     page: 'standards/ci-cd.md',
     node: true,
-    run: ({ repo }) =>
-      repo.exists('.github/dependabot.yml') ? pass() : fail('.github/dependabot.yml is missing'),
+    run: ({ repo, deps }) => {
+      const config = repo.read('.github/dependabot.yml')
+      if (config === null) return fail('.github/dependabot.yml is missing')
+      const uses = (ecosystem) =>
+        new RegExp(`^\\s*- package-ecosystem: ['"]?${ecosystem}['"]?\\s*$`, 'm').test(config)
+      const problems = ['npm', 'github-actions']
+        .filter((ecosystem) => !uses(ecosystem))
+        .map((ecosystem) => `no \`${ecosystem}\` updates`)
+      if (!/^\s*groups:/m.test(config)) problems.push('updates are not grouped')
+      const registry = /^registries:/m.test(config)
+      const cobalt = '@q-labs/cobalt' in deps
+      if (cobalt && !registry) problems.push('no registry to install `@q-labs/cobalt` from')
+      if (!cobalt && registry) problems.push('names a private registry the repo does not use')
+      return problems.length === 0 ? pass() : fail(problems.join('; '))
+    },
   },
 ]
 
@@ -878,8 +891,8 @@ export const GUIDANCE = {
     size: 'S',
   },
   dependabot: {
-    fix: 'Add `.github/dependabot.yml` from `kit/common/.github/`.',
-    why: 'Nothing else keeps the repos on the same framework versions.',
+    fix: 'Copy `.github/dependabot.yml` from `kit/common/.github/`. Without Cobalt, delete both `registries:` blocks.',
+    why: 'Nothing else keeps the repos on the same framework versions. A registry it cannot sign in to stops the npm updates.',
     size: 'XS',
   },
 }

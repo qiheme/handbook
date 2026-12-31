@@ -35,6 +35,17 @@ const propose = (result, ids) => {
   return { ...result, checks, summary, ok: summary.fail === 0 }
 }
 
+const DEPENDABOT = `version: 2
+registries:
+  github-packages:
+    type: npm-registry
+updates:
+  - package-ecosystem: npm
+    groups:
+      minor-and-patch:
+  - package-ecosystem: github-actions
+`
+
 const POINTER = '# Agent instructions\n\nRead [`CLAUDE.md`](CLAUDE.md) and follow it.\n'
 
 const CI = `
@@ -118,7 +129,7 @@ function conformingWebApp(overrides = {}) {
     'e2e/quality.spec.ts': '// spec\n',
     'public/_headers': '/*\n  X-Content-Type-Options: nosniff\n',
     '.prettierrc.json': '{}',
-    '.github/dependabot.yml': 'version: 2\n',
+    '.github/dependabot.yml': DEPENDABOT,
   }
   for (const [path, content] of Object.entries(overrides)) {
     if (content === null) delete files[path]
@@ -289,6 +300,8 @@ describe('audit: each rule fails when it is broken', () => {
     ['security-headers', { 'public/_headers': null }, '_headers'],
     ['prettier', { '.prettierrc.json': null }, 'Prettier'],
     ['dependabot', { '.github/dependabot.yml': null }, 'dependabot.yml'],
+    ['dependabot', { '.github/dependabot.yml': 'version: 2\nregistries:\n' }, 'no `npm` updates; no `github-actions` updates; updates are not grouped'],
+    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace(/^registries:/m, 'x:') }, 'no registry'],
     [
       'config-names',
       { '.github/workflows/release.yml': RELEASE.replace('vars.NETLIFY_SITE_ID', 'secrets.NETLIFY_SITE_ID') },
@@ -583,6 +596,13 @@ describe('audit: a rule is only as binding as its label in the handbook', () => 
       assert.equal(result.ok, false)
     })
   }
+
+  it('a repo without Cobalt fails when Dependabot names its registry (D11)', () => {
+    const repo = withPackage((pkg) => delete pkg.dependencies['@q-labs/cobalt'])
+    const check = audit(repo).checks.find((c) => c.id === 'dependabot')
+    assert.equal(check.status, 'fail')
+    assert.match(check.detail, /a private registry the repo does not use/)
+  })
 
   it('a repo on another Node version, pinned exactly, fails the Node rules (D2)', () => {
     const repo = withPackage((pkg) => (pkg.engines.node = '22.12.0'))
