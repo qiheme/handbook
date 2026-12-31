@@ -701,12 +701,15 @@ const CHECKS = [
       if (npm.some((entry) => entry.groups && !oneGroup(entry))) {
         problems.push('the `npm` updates are not one group of minor and patch only')
       }
-      // The definition alone does nothing: an npm entry has to name it, or all with `*`.
+      // The definition alone does nothing: the npm entry for the
+      // root, which installs Cobalt, has to name it, or all with `*`.
       const known = ['*', ...Object.keys(registries ?? {})]
-      const used = npm.flatMap((entry) => entry.registries ?? [])
+      const isRoot = (entry) => [entry.directory, entry.directories].flat().includes('/')
+      const used = npm.some((entry) => entry.registries)
+      const signedIn = npm.filter(isRoot).some((entry) => [entry.registries].flat().some((name) => known.includes(name)))
       const cobalt = '@q-labs/cobalt' in deps
-      if (cobalt && !(registries && used.some((name) => known.includes(name)))) problems.push('no registry to install `@q-labs/cobalt` from')
-      if (!cobalt && (registries || used.length > 0)) problems.push('names a private registry the repo does not use')
+      if (cobalt && !(registries && signedIn)) problems.push('no registry to install `@q-labs/cobalt` from')
+      if (!cobalt && (registries || used)) problems.push('names a private registry the repo does not use')
       return problems.length === 0 ? pass() : fail(problems.join('; '))
     },
   },
