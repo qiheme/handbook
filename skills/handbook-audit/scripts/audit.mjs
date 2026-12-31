@@ -77,7 +77,7 @@ const WITH_PAGES = ['static-site', 'web-app', 'full-stack-app']
 export function readYaml(text) {
   const lines = []
   for (const raw of text.split(/\r?\n/)) {
-    let rest = raw.replace(/(^|\s)#.*/, '').trim()
+    let rest = raw.replace(/(^|\s)#.*|^---\s*$/, '').trim()
     let indent = raw.search(/\S/)
     // `- key: value` is a list marker, then a key further in. Keep its column.
     for (let mark; (mark = /^-( +|$)/.exec(rest)); rest = rest.slice(mark[0].length)) {
@@ -695,11 +695,12 @@ const CHECKS = [
       if (npm.some((entry) => entry.groups && types(entry).join('|') !== 'minor,patch')) {
         problems.push('the `npm` updates are not one group of minor and patch only')
       }
-      // The definition alone does nothing: an npm entry has to use it too.
-      const used = npm.some((entry) => entry.registries)
+      // The definition alone does nothing: an npm entry has to name it, or all with `*`.
+      const known = ['*', ...Object.keys(registries ?? {})]
+      const used = npm.flatMap((entry) => entry.registries ?? [])
       const cobalt = '@q-labs/cobalt' in deps
-      if (cobalt && !(registries && used)) problems.push('no registry to install `@q-labs/cobalt` from')
-      if (!cobalt && (registries || used)) problems.push('names a private registry the repo does not use')
+      if (cobalt && !(registries && used.some((name) => known.includes(name)))) problems.push('no registry to install `@q-labs/cobalt` from')
+      if (!cobalt && (registries || used.length > 0)) problems.push('names a private registry the repo does not use')
       return problems.length === 0 ? pass() : fail(problems.join('; '))
     },
   },

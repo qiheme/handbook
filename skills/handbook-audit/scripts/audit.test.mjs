@@ -198,7 +198,7 @@ describe('detectBlueprint', () => {
 
 describe('readYaml', () => {
   it('reads keys, lists, quotes, comments and inline lists', () => {
-    const text = '# top\r\na: 1 # one\r\n"b":\n- x\n-\n  y: \'z z\'\n\nc: [p, "q"]\nd:\ne:\n    - - f: g\n        h: i\n'
+    const text = '# top\r\n---\r\na: 1 # one\r\n"b":\n- x\n-\n  y: \'z z\'\n\nc: [p, "q"]\nd:\ne:\n    - - f: g\n        h: i\n'
     assert.deepEqual(readYaml(text), { a: '1', b: ['x', { y: 'z z' }], c: ['p', 'q'], d: null, e: [[{ f: 'g', h: 'i' }]] })
   })
 
@@ -234,11 +234,14 @@ describe('audit: a conforming web app', () => {
     assert.equal(run(defined.replace(/^registries:[^]*(?=^updates:)/m, '')).status, 'pass')
   })
 
-  it('accepts a Dependabot entry whose keys are in another order', () => {
+  it('accepts a Dependabot entry with its keys in another order, or using every registry', () => {
     const groups = '    groups:\n      minor-and-patch:\n        update-types:\n          - minor # and\n          - patch\n'
     const config = DEPENDABOT.replace(groups, '').replace('  - directory: /\n', `${groups.replace('    ', '  - ')}    directory: /\n`)
     assert.match(config, /- groups:/)
-    assert.equal(statusOf(audit(conformingWebApp({ '.github/dependabot.yml': config })), 'dependabot'), 'pass')
+    const all = DEPENDABOT.replace(/registries:\n      - github-packages/, 'registries: "*"')
+    for (const text of [config, all]) {
+      assert.equal(statusOf(audit(conformingWebApp({ '.github/dependabot.yml': text })), 'dependabot'), 'pass')
+    }
   })
 
   it('detects the blueprint', () => {
@@ -352,6 +355,7 @@ describe('audit: each rule fails when it is broken', () => {
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace(/groups:[^]*?schedule:/, 'groups:\n    schedule:') }, '`npm` updates are not grouped'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace(/        update-types:[^]*?    schedule:/, '    schedule:') }, 'not one group of minor and patch only'],
     ['dependabot', { '.github/dependabot.yml': `${DEPENDABOT}  - package-ecosystem: npm\n    directory: /web\n` }, '`npm` updates are not grouped; `npm` updates are not weekly'],
+    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('- github-packages', '- other') }, 'no registry'],
     ['dependabot', { '.github/dependabot.yml': '# nothing yet\n' }, 'no `npm` updates'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('update-types:', 'patterns:') }, 'not one group of minor and patch only'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('    registries:', '    x:') }, 'no registry'],
