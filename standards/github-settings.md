@@ -6,6 +6,17 @@ Decided by the owner ([D42](../decisions.md)) unless a row says otherwise. Setti
 
 **Two groups.** Files in the repo (Dependabot) change by pull request. Settings on GitHub need the owner's admin rights: an agent's cloud session can read some of them and change none.
 
+## Check and apply
+
+Run from a clone of this handbook, with the `gh` CLI signed in as the owner:
+
+```bash
+node scripts/github-settings.mjs           # list what differs, change nothing
+node scripts/github-settings.mjs --apply   # fix it, then list what is left by hand
+```
+
+It covers every active repo. A new repo, or a renamed CI job, is a one-line change to the list at the top of the script. Change a value on this page and in the script together.
+
 ## What the plan allows
 
 Both the personal account and the `Q-Labs` organization stay on **GitHub Free** until a paid plan is needed ([D31](../decisions.md)). On Free, some settings exist on public repos only:
