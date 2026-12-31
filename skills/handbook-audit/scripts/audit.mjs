@@ -647,13 +647,17 @@ const CHECKS = [
           if (!/^\s*interval:\s*['"]?weekly\b/m.test(entry)) problems.push(`\`${ecosystem}\` updates are not weekly`)
         }
       }
-      // Majors arrive one at a time, so the npm group takes minor and patch only.
+      // One PR a week, and majors one at a time: a single group of minor and patch.
       // Only the lines indented under `groups:` count: `ignore:` has update-types too.
-      const group = /^( *)groups:.*\n((?:\1 .*\n|\s*\n)*)/m.exec(`${entryFor('npm')}\n`)?.[2]
-      const lists = group?.replace(/#.*/g, '').match(/update-types:.*(\n\s*- .*)*/g) ?? []
-      const types = new Set(lists.join('\n').match(/\b(major|minor|patch)\b/g))
-      if (group !== undefined && [...types].sort().join() !== 'minor,patch') {
-        problems.push('the `npm` group is not minor and patch updates only')
+      const npm = `${entryFor('npm')}\n`.replace(/ *#.*/g, '').replace(/\n\s*\n/g, '\n')
+      const group = /^( *)groups:.*\n((?:\1 .*\n)*)/m.exec(npm)?.[2]
+      if (group !== undefined) {
+        const names = group.match(new RegExp(`^${/^ */.exec(group)[0]}\\S`, 'gm')) ?? []
+        const list = /update-types:.*(\n\s*- .*)*/.exec(group)?.[0] ?? ''
+        const types = new Set(list.match(/\b(major|minor|patch)\b/g))
+        if (names.length !== 1 || [...types].sort().join() !== 'minor,patch') {
+          problems.push('the `npm` updates are not one group of minor and patch only')
+        }
       }
       const registry = /^\s*registries:/m
       const cobalt = '@q-labs/cobalt' in deps
