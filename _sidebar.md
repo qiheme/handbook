@@ -3,6 +3,7 @@
 - **Standards**
   - [The stack](/standards/stack.md)
   - [Repo contract](/standards/repo-contract.md)
+  - [GitHub settings](/standards/github-settings.md)
   - [Workflow](/standards/workflow.md)
   - [Testing](/standards/testing.md)
   - [CI/CD](/standards/ci-cd.md)
