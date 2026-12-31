@@ -691,8 +691,14 @@ const CHECKS = [
       }
       const npm = entries.filter((entry) => entry?.['package-ecosystem'] === 'npm')
       // One PR a week, and majors one at a time: a single group of minor and patch.
-      const types = ({ groups }) => Object.values(groups).map((group) => [group?.['update-types']].flat().sort().join())
-      if (npm.some((entry) => entry.groups && types(entry).join('|') !== 'minor,patch')) {
+      // Any other setting narrows the group, unless it only spells out the default.
+      const harmless = ['applies-to=version-updates', 'patterns=*', 'update-types=minor,patch']
+      const takesAll = (group) => {
+        const settings = Object.entries(group ?? {}).map(([key, value]) => `${key}=${[value].flat().sort()}`)
+        return settings.includes(harmless[2]) && settings.every((setting) => harmless.includes(setting))
+      }
+      const oneGroup = ({ groups }) => Object.keys(groups).length === 1 && takesAll(Object.values(groups)[0])
+      if (npm.some((entry) => entry.groups && !oneGroup(entry))) {
         problems.push('the `npm` updates are not one group of minor and patch only')
       }
       // The definition alone does nothing: an npm entry has to name it, or all with `*`.

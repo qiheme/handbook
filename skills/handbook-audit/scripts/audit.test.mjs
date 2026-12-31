@@ -234,12 +234,13 @@ describe('audit: a conforming web app', () => {
     assert.equal(run(defined.replace(/^registries:[^]*(?=^updates:)/m, '')).status, 'pass')
   })
 
-  it('accepts a Dependabot entry with its keys in another order, or using every registry', () => {
+  it('accepts a Dependabot entry with its keys in another order, or its defaults spelled out', () => {
     const groups = '    groups:\n      minor-and-patch:\n        update-types:\n          - minor # and\n          - patch\n'
     const config = DEPENDABOT.replace(groups, '').replace('  - directory: /\n', `${groups.replace('    ', '  - ')}    directory: /\n`)
     assert.match(config, /- groups:/)
     const all = DEPENDABOT.replace(/registries:\n      - github-packages/, 'registries: "*"')
-    for (const text of [config, all]) {
+    const explicit = DEPENDABOT.replace('        update', '        applies-to: version-updates\n        patterns: ["*"]\n        update')
+    for (const text of [config, all, explicit]) {
       assert.equal(statusOf(audit(conformingWebApp({ '.github/dependabot.yml': text })), 'dependabot'), 'pass')
     }
   })
@@ -357,6 +358,7 @@ describe('audit: each rule fails when it is broken', () => {
     ['dependabot', { '.github/dependabot.yml': `${DEPENDABOT}  - package-ecosystem: npm\n    directory: /web\n` }, '`npm` updates are not grouped; `npm` updates are not weekly'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('- github-packages', '- other') }, 'no registry'],
     ['dependabot', { '.github/dependabot.yml': '# nothing yet\n' }, 'no `npm` updates'],
+    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('        update', '        applies-to: security-updates\n        update') }, 'not one group of minor and patch only'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('update-types:', 'patterns:') }, 'not one group of minor and patch only'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('    registries:', '    x:') }, 'no registry'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace(/^registries:/m, 'x:') }, 'no registry'],
