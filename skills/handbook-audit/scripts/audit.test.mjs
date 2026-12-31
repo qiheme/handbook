@@ -46,7 +46,17 @@ updates:
       - github-packages
     groups:
       minor-and-patch:
+        update-types:
+          - minor # and
+          - patch
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions" # the workflows
+    schedule:
+      interval: weekly
     groups:
       actions:
 `
@@ -307,6 +317,10 @@ describe('audit: each rule fails when it is broken', () => {
     ['dependabot', { '.github/dependabot.yml': null }, 'dependabot.yml'],
     ['dependabot', { '.github/dependabot.yml': 'version: 2\nregistries:\n' }, 'no `npm` updates; no `github-actions` updates'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('groups:', 'x:') }, '`npm` updates are not grouped'],
+    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('weekly', 'daily') }, '`npm` updates are not weekly'],
+    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('- minor #', '- major #') }, 'not minor and patch updates only'],
+    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('- patch', '- patch\n          - major') }, 'not minor and patch updates only'],
+    ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('update-types:', 'patterns:') }, 'not minor and patch updates only'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace('    registries:', '    x:') }, 'no registry'],
     ['dependabot', { '.github/dependabot.yml': DEPENDABOT.replace(/^registries:/m, 'x:') }, 'no registry'],
     [

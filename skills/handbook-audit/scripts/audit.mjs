@@ -642,7 +642,18 @@ const CHECKS = [
       for (const ecosystem of ['npm', 'github-actions']) {
         const entry = entryFor(ecosystem)
         if (!entry) problems.push(`no \`${ecosystem}\` updates`)
-        else if (!/^\s*groups:/m.test(entry)) problems.push(`\`${ecosystem}\` updates are not grouped`)
+        else {
+          if (!/^\s*groups:/m.test(entry)) problems.push(`\`${ecosystem}\` updates are not grouped`)
+          if (!/^\s*interval:\s*['"]?weekly\b/m.test(entry)) problems.push(`\`${ecosystem}\` updates are not weekly`)
+        }
+      }
+      // Majors arrive one at a time, so the npm group takes minor and patch only.
+      // Only the lines indented under `groups:` count: `ignore:` has update-types too.
+      const group = /^( *)groups:.*\n((?:\1 .*\n|\s*\n)*)/m.exec(`${entryFor('npm')}\n`)?.[2]
+      const lists = group?.replace(/#.*/g, '').match(/update-types:.*(\n\s*- .*)*/g) ?? []
+      const types = new Set(lists.join('\n').match(/\b(major|minor|patch)\b/g))
+      if (group !== undefined && [...types].sort().join() !== 'minor,patch') {
+        problems.push('the `npm` group is not minor and patch updates only')
       }
       const registry = /^\s*registries:/m
       const cobalt = '@q-labs/cobalt' in deps
