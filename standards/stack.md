@@ -70,7 +70,7 @@ More: [Testing](testing.md).
 | Production deploys | **Every merge is tagged** (`v<version>+<n>` when not bumped) and production deploys only from the tag | Decided by the owner (D21) | No repo yet. The two with a release workflow deploy the merged commit, tagged or not |
 | Library releases | **Changesets**, published to GitHub Packages | In use (one repo) | Cobalt is the only library |
 | Docs and Storybook | GitHub Pages | Adopted | Cobalt's Storybook, this handbook |
-| Dependency updates | **Dependabot**, weekly, grouped | Decided by the owner (D11). No repo has it yet | Vitest is on four different majors across the repos. Nothing keeps them moving together |
+| Dependency updates | **Dependabot**, weekly, grouped | Decided by the owner (D11). [Config](github-settings.md#dependabot) | Vitest is on four different majors across the repos. Nothing keeps them moving together |
 
 More: [CI/CD](ci-cd.md).
 
@@ -82,7 +82,7 @@ More: [CI/CD](ci-cd.md).
 | Method | Test first: red, green, refactor | Adopted | Every repo with a rulebook |
 | Commits | Conventional commits: `type(scope): description (#issue)` | Adopted | Two repos use this exact shape |
 | Default branch | `main` | Adopted. Decided by the owner for all (D9); the last three repos were renamed on 2026-12-27 | One name means one set of workflow files |
-| Branch protection | `main` requires the CI check, and nobody pushes to it directly | Decided by the owner (D12). Not checked in any repo | The gate that cannot be skipped should not be skippable |
+| Branch protection | `main` requires the CI check, and nobody pushes to it directly | Decided by the owner (D12). Public repos; private repos once a plan allows it. [Settings](github-settings.md#rules-on-main) | The gate that cannot be skipped should not be skippable |
 | Agent rulebook | `CLAUDE.md` in every repo | Adopted in four repos | See [Agents](agents.md) |
 | Other agent files | `AGENTS.md` and Copilot's file are one-line pointers to `CLAUDE.md`, not copies | Decided by the owner (D19). No repo has it yet | Three repos keep copies today, and none has `AGENTS.md`. A pointer cannot go stale |
 

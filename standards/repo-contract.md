@@ -24,7 +24,7 @@ What every repo contains, and what every repo's commands are called. If these ar
 | `.github/workflows/deploy-preview.yml`, `release.yml` | Anything that deploys | [`kit/workflows/`](../kit/workflows/release.yml) |
 | `.github/pull_request_template.md` | | [`kit/common/.github/pull_request_template.md`](../kit/common/.github/pull_request_template.md) |
 | `.github/ISSUE_TEMPLATE/` | Feature, Bug, Task forms | [`kit/common/.github/ISSUE_TEMPLATE/`](../kit/common/.github/ISSUE_TEMPLATE/feature.yml) |
-| `.github/dependabot.yml` | Weekly grouped updates (D11) | [`kit/common/.github/dependabot.yml`](../kit/common/.github/dependabot.yml) |
+| `.github/dependabot.yml` | Weekly grouped updates (D11). [Which parts to keep](github-settings.md#dependabot) | [`kit/common/.github/dependabot.yml`](../kit/common/.github/dependabot.yml) |
 | `.claude/skills/verify/SKILL.md` | How to prove a change works in the running app | [`kit/common/claude-skill-verify/SKILL.template.md`](../kit/common/claude-skill-verify/SKILL.template.md) |
 | `docs/architecture.md` | The system as built: what runs where, the data model, the pipeline, the gaps. Needed once the README can't hold it. Sections: [Architecture](architecture.md#the-as-built-page) (D22) | [`kit/common/docs/architecture.template.md`](../kit/common/docs/architecture.template.md) |
 | `docs/architecture/<issue>-<slug>.md` | The target for one epic that changes data, server code, hosting, a service or a dependency (D22) | [`kit/common/docs/architecture-target.template.md`](../kit/common/docs/architecture-target.template.md) |
@@ -89,15 +89,9 @@ Moving a repo between the two is a GitHub transfer, done by the owner. GitHub re
 
 ## Repository settings
 
-| Setting | Value | Status |
-| --- | --- | --- |
-| Default branch | `main` | Adopted. Decided by the owner for every repo (D9) |
-| Branch protection on `main` | Require the CI check. No direct pushes | Decided by the owner (D12) |
-| Merge method | Squash merge. The PR title becomes the commit, so it follows conventional commits | Adopted in practice |
-| Issue types | Feature, Bug, Task enabled | Adopted |
-| Actions secrets and variables | Named and leveled as [Secrets and variables](secrets.md) says. `COBALT_PACKAGES_TOKEN` is the token for installing Cobalt | Name: Adopted. Organization level: decided by the owner ([D30](../decisions.md)) |
-| Environment `production` | Holds deploy secrets. Add required reviewers to gate production behind a click (a private repo needs GitHub Enterprise for this) | Adopted |
-| Netlify Git integration | Off. Builds are stopped in the Netlify project | Adopted |
+Every setting, its value and the reason are on [GitHub settings](github-settings.md): merge options, the rules on `main`, Actions permissions, security features, Dependabot and labels. Names and levels of secrets are on [Secrets and variables](secrets.md).
+
+One setting is outside GitHub: Netlify's Git integration is off, with builds stopped in the Netlify project. Adopted.
 
 ## Folder names
 
