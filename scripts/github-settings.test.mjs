@@ -63,7 +63,6 @@ describe('differences', () => {
   it('finds nothing on a repo that matches', () => {
     assert.deepEqual(differences(NAME, REPOS[NAME], fakeGitHub().gh), [])
   })
-
   const repo = (change) => ({ '': [200, { ...GENERAL, private: false, ...change }] })
   const ON = { security_and_analysis: { secret_scanning: on, secret_scanning_push_protection: on } }
 
@@ -92,13 +91,14 @@ describe('differences', () => {
     assert.deepEqual(found.fix[2], { has_wiki: false })
   })
 
-  it('leaves a missing secret and older branch protection to the owner', () => {
+  it('leaves a missing secret, paused updates and older branch protection to the owner', () => {
     const { gh } = fakeGitHub({
       '/dependabot/secrets/COBALT_PACKAGES_TOKEN': [404, null],
       '/branches/main/protection': [200, {}],
+      '/automated-security-fixes': [200, { enabled: true, paused: true }],
     })
     const found = differences(NAME, REPOS[NAME], gh)
-    assert.deepEqual(found.map((item) => item.fix), [undefined, undefined])
+    assert.deepEqual(found.map((item) => item.fix), [undefined, undefined, undefined])
   })
 
   it('skips what GitHub Free does not offer on a private repo', () => {

@@ -141,9 +141,11 @@ export function differences(name, { checks = [], cobalt = false }, gh) {
   if (read('/vulnerability-alerts', [204, 404]).status === 404) {
     found.push({ what: 'Dependabot alerts: off', fix: ['PUT', `${base}/vulnerability-alerts`] })
   }
-  if (read('/automated-security-fixes', [404]).body?.enabled !== true) {
-    const fix = ['PUT', `${base}/automated-security-fixes`]
-    found.push({ what: 'Dependabot security updates: off', fix })
+  const updates = read('/automated-security-fixes', [404]).body
+  if (updates?.enabled !== true) {
+    found.push({ what: 'Dependabot security updates: off', fix: ['PUT', `${base}/automated-security-fixes`] })
+  } else if (updates.paused) {
+    found.push({ what: 'Dependabot security updates: paused, resume them on GitHub' })
   }
 
   const labels = read('/labels?per_page=100').body.map((label) => label.name)
@@ -183,7 +185,6 @@ export function differences(name, { checks = [], cobalt = false }, gh) {
 
 const USAGE = 'node scripts/github-settings.mjs [owner/repo ...] [--apply]'
 
-/** @param io.gh see `differences`. @param io.print line -> void */
 export function main(argv, io) {
   const apply = argv.includes('--apply')
   const names = argv.filter((arg) => arg !== '--apply')
