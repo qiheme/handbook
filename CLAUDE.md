@@ -31,6 +31,7 @@ kit/                Files other repos copy. Not active in this repo
   workflows/        ci.yml, deploy-preview.yml, release.yml, pr-size.yml
   e2e/              quality.spec.ts: the automated part of the Front-End Checklist
   netlify/ ui/ db/  Netlify config and headers, the Tailwind + Cobalt stylesheet, SQL for CI
+scripts/            github-settings.mjs: checks every repo's GitHub settings and applies the standard (owner only)
 adoption.md         Where each existing repo stands
 decisions.md        What is proposed, open or settled
 llms.txt            Index for agents
@@ -86,7 +87,7 @@ The readers are a new developer and an agent. Both read every word.
 
 Before opening a PR:
 
-0. **The conformance script:** `node --test 'skills/**/*.test.mjs'`. It is the one piece of logic here and it is tested like any other: test first, 100% coverage, enforced in CI. A new rule gets a test that passes on the conforming fixture and fails when the rule is broken.
+0. **The scripts:** `node --test 'skills/**/*.test.mjs' 'scripts/*.test.mjs'`. The conformance script and the GitHub settings script are the only logic here and are tested like any other: test first, 100% coverage, enforced in CI. A new rule gets a test that passes on the conforming fixture and fails when the rule is broken.
 
 1. **Links:** every relative link resolves. CI runs a link checker; locally, open the changed pages on GitHub or in the viewer and click them.
 2. **Workflows:** `actionlint kit/workflows/*.yml .github/workflows/*.yml`.
