@@ -69,6 +69,54 @@ const WITH_PAGES = ['static-site', 'web-app', 'full-stack-app']
 
 // --- the repo port -----------------------------------------------------------
 
+/**
+ * Read the plain YAML that config files are written in: nested keys and lists,
+ * comments, quotes and `[a, b]`. Not `{a: b}`, anchors or multi-line strings,
+ * which would need a real parser, and this script has no dependencies.
+ */
+export function readYaml(text) {
+  const lines = []
+  for (const raw of text.split(/\r?\n/)) {
+    let rest = raw.replace(/(^|\s)#.*|^---\s*$/, '').trim()
+    let indent = raw.search(/\S/)
+    // `- key: value` is a list marker, then a key further in. Keep its column.
+    for (let mark; (mark = /^-( +|$)/.exec(rest)); rest = rest.slice(mark[0].length)) {
+      lines.push({ indent, text: '-' })
+      indent += mark[0].length
+    }
+    if (rest) lines.push({ indent, text: rest })
+  }
+  const scalar = (value) =>
+    /^\[.*\]$/.test(value)
+      ? value.slice(1, -1).split(',').map((item) => scalar(item.trim()))
+      : value.replace(/^(['"])(.*)\1$/, '$2')
+  const isItem = () => lines[0]?.text === '-'
+  const block = (least) => {
+    if (!(lines[0]?.indent >= least)) return null
+    const { indent } = lines[0]
+    const here = () => lines[0]?.indent === indent
+    if (isItem()) {
+      const list = []
+      while (here() && isItem()) {
+        lines.shift()
+        list.push(block(indent + 1))
+      }
+      return list
+    }
+    const pair = () => /^(['"]?)([^'":]+)\1:(?:\s+(.*))?$/.exec(lines[0].text)
+    if (!pair()) return scalar(lines.shift().text)
+    const map = {}
+    while (here() && pair()) {
+      const [, , key, value] = pair()
+      lines.shift()
+      // A list may sit at the same column as the key that owns it.
+      map[key] = value ? scalar(value) : block(isItem() ? indent : indent + 1)
+    }
+    return map
+  }
+  return block(0)
+}
+
 /** A repository held in memory: `{ 'path/to/file': 'contents' }`. For tests. */
 export function memoryRepo(files) {
   const paths = Object.keys(files)
@@ -628,8 +676,44 @@ const CHECKS = [
     title: 'Dependabot keeps dependencies moving',
     page: 'standards/ci-cd.md',
     node: true,
-    run: ({ repo }) =>
-      repo.exists('.github/dependabot.yml') ? pass() : fail('.github/dependabot.yml is missing'),
+    run: ({ repo, deps }) => {
+      const config = repo.read('.github/dependabot.yml')
+      if (config === null) return fail('.github/dependabot.yml is missing')
+      const { registries, updates } = readYaml(config) ?? {}
+      const entries = Array.isArray(updates) ? updates : []
+      const of = (ecosystem) => entries.filter((entry) => entry?.['package-ecosystem'] === ecosystem)
+      const npm = of('npm')
+      // Exactly one group, holding `needed`. Any other setting narrows it, unless
+      // it only spells out a default.
+      const oneGroup = ({ groups }, needed) => {
+        const settings = Object.entries(Object.values(groups)[0] ?? {}).map(([key, value]) => `${key}=${[value].flat().sort()}`)
+        const harmless = [needed, 'applies-to=version-updates', 'patterns=*']
+        return Object.keys(groups).length === 1 && settings.includes(needed) && settings.every((setting) => harmless.includes(setting))
+      }
+      const problems = []
+      // Majors of a package arrive one at a time. Actions all share one PR.
+      for (const [ecosystem, needed, group] of [
+        ['npm', 'update-types=minor,patch', 'minor and patch only'],
+        ['github-actions', 'patterns=*', 'every action'],
+      ]) {
+        const matching = of(ecosystem)
+        const name = `\`${ecosystem}\` updates`
+        if (matching.length === 0) problems.push(`no ${name}`)
+        if (matching.some(({ groups }) => !groups)) problems.push(`${name} are not grouped`)
+        if (matching.some((entry) => entry.groups && !oneGroup(entry, needed))) problems.push(`the ${name} are not one group of ${group}`)
+        if (matching.some(({ schedule }) => schedule?.interval !== 'weekly')) problems.push(`${name} are not weekly`)
+      }
+      // The definition alone does nothing: the npm entry for the
+      // root, which installs Cobalt, has to name it, or all with `*`.
+      const known = ['*', ...Object.keys(registries ?? {})]
+      const isRoot = (entry) => [entry.directory, entry.directories].flat().includes('/')
+      const used = npm.some((entry) => entry.registries)
+      const signedIn = npm.filter(isRoot).some((entry) => [entry.registries].flat().some((name) => known.includes(name)))
+      const cobalt = '@q-labs/cobalt' in deps
+      if (cobalt && !(registries && signedIn)) problems.push('no registry to install `@q-labs/cobalt` from')
+      if (!cobalt && (registries || used)) problems.push('names a private registry the repo does not use')
+      return problems.length === 0 ? pass() : fail(problems.join('; '))
+    },
   },
 ]
 
@@ -878,8 +962,8 @@ export const GUIDANCE = {
     size: 'S',
   },
   dependabot: {
-    fix: 'Add `.github/dependabot.yml` from `kit/common/.github/`.',
-    why: 'Nothing else keeps the repos on the same framework versions.',
+    fix: 'Copy `.github/dependabot.yml` from `kit/common/.github/`. Without Cobalt, delete both `registries:` blocks.',
+    why: 'Nothing else keeps the repos on the same framework versions. A registry it cannot sign in to stops the npm updates.',
     size: 'XS',
   },
 }
