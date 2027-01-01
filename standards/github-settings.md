@@ -28,7 +28,7 @@ Both the personal account and the `Q-Labs` organization stay on **GitHub Free** 
 | `production` environment | Yes | No ([Secrets and variables](secrets.md#which-level-and-what-the-plan-allows)) |
 | Everything else on this page | Yes | Yes |
 
-A private repo has no gate on GitHub's side. Its rule is the same, kept by hand: open a pull request, and merge only when CI is green.
+A private repo has no gate on GitHub's side. Its rules are the same, kept by hand: open a pull request, press **Update branch** when it is behind `main`, and merge only when CI is green on the result. GitHub shows that button because [Always suggest updating branches](#general) is on, but it does not block the merge.
 
 ## General
 
